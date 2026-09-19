@@ -122,10 +122,13 @@ export function Footer() {
               WhatsApp: +212 705 221 916
             </a>
 
-            <div className="flex items-center gap-2 text-black/60">
+            <a
+              href="tel:+212705221916"
+              className="flex items-center gap-2 text-black/70 hover:text-black font-semibold transition-colors"
+            >
               <Phone className="size-3.5 text-black/40" />
-              +212 5 20 00 00 00
-            </div>
+              +212 705 221 916 (07 05 22 19 16)
+            </a>
 
             <div className="flex items-start gap-2 text-black/60 pt-1">
               <MapPin className="size-3.5 text-black/40 mt-1 shrink-0" />

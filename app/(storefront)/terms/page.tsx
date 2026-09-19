@@ -137,7 +137,17 @@ export default function TermsPage() {
             <div className="rounded-lg border border-black/10 bg-white p-4 text-xs space-y-1.5">
               <p><strong>ODORA Parfums</strong></p>
               <p>Email : <a href="mailto:contact@parfumodora.com" className="text-[#d71920] underline">contact@parfumodora.com</a></p>
-              <p>WhatsApp Concierge : +212 705 221 916</p>
+              <p>
+                WhatsApp Concierge :{" "}
+                <a
+                  href="https://wa.me/212705221916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-emerald-700 underline"
+                >
+                  +212 705 221 916 (07 05 22 19 16)
+                </a>
+              </p>
               <p>Siège : Casablanca, Maroc</p>
             </div>
           </div>

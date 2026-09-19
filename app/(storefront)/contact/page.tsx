@@ -137,8 +137,13 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-black">Service Client</p>
-                    <p className="text-black/60">+212 705 221 916 (07 05 22 19 16)</p>
+                    <p className="font-semibold text-black">Service Client & WhatsApp</p>
+                    <a href="tel:+212705221916" className="text-black/70 hover:text-black font-medium block">
+                      +212 705 221 916
+                    </a>
+                    <a href="https://wa.me/212705221916" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:text-emerald-800 text-xs font-semibold block mt-0.5">
+                      Écrire sur WhatsApp (07 05 22 19 16) →
+                    </a>
                   </div>
                 </div>
 

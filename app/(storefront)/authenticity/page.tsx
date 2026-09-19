@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Ban, Award, PackageCheck, ThermometerSnowflake, Sparkles, ArrowRight } from "lucide-react";
+import { ShieldCheck, Ban, Award, PackageCheck, ThermometerSnowflake, Sparkles, ArrowRight, MessageSquare } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Garantie 100% Authenticité & Stock Direct | ODORA Parfums",
@@ -145,9 +145,20 @@ export default function AuthenticityPage() {
 
             <div className="border-t border-black/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-black/60">
               <span>Une question sur un lot de parfum spécifique ?</span>
-              <a href="mailto:contact@parfumodora.com" className="font-semibold text-black underline hover:text-[#d71920]">
-                Écrivez à contact@parfumodora.com
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://wa.me/212705221916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 transition-colors"
+                >
+                  <MessageSquare className="size-3.5 text-emerald-600" />
+                  <span>WhatsApp : 07 05 22 19 16</span>
+                </a>
+                <a href="mailto:contact@parfumodora.com" className="font-semibold text-black underline hover:text-[#d71920]">
+                  contact@parfumodora.com
+                </a>
+              </div>
             </div>
           </div>
         </div>

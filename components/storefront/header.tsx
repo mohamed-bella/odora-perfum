@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Menu, X, ShieldCheck, Mail } from "lucide-react";
+import { Sparkles, Menu, X, ShieldCheck, Mail, MessageSquare, Phone } from "lucide-react";
 
 import { CartIndicator } from "@/components/storefront/cart-indicator";
 import { RequestPerfumeModal } from "@/components/storefront/request-perfume-modal";
@@ -19,9 +19,19 @@ export function Header() {
           <div className="page-shell flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.14em] text-white/80">
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-3.5 text-[#d71920]" />
-              <span>Stock Direct · Parfums 100% Originaux · Prix Justes Sans Intermédiaires</span>
+              <span>Stock Direct · Parfums 100% Originaux · Prix Justes</span>
             </div>
             <div className="hidden sm:flex items-center gap-4 text-white/70">
+              <a
+                href="https://wa.me/212705221916"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
+              >
+                <MessageSquare className="size-3 text-emerald-400" />
+                <span>WhatsApp: 07 05 22 19 16</span>
+              </a>
+              <span className="text-white/30">|</span>
               <a
                 href="mailto:contact@parfumodora.com"
                 className="flex items-center gap-1.5 hover:text-white transition-colors lowercase"
@@ -30,7 +40,7 @@ export function Header() {
                 contact@parfumodora.com
               </a>
               <span className="text-white/30">|</span>
-              <span>Livraison gratuite au Maroc dès 700 MAD</span>
+              <span>Livraison 48h partout au Maroc</span>
             </div>
           </div>
         </div>
@@ -155,8 +165,24 @@ export function Header() {
                 Demander un parfum
               </button>
 
-              <div className="text-center pt-2 text-[11px] text-black/50">
-                <a href="mailto:contact@parfumodora.com" className="hover:text-black">
+              <div className="pt-2 text-center text-xs space-y-2">
+                <a
+                  href="https://wa.me/212705221916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 py-2.5 font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                >
+                  <MessageSquare className="size-4 text-emerald-600" />
+                  <span>WhatsApp : 07 05 22 19 16</span>
+                </a>
+                <a
+                  href="tel:+212705221916"
+                  className="flex items-center justify-center gap-2 text-[11px] font-semibold text-black/70 hover:text-black"
+                >
+                  <Phone className="size-3.5 text-black/50" />
+                  <span>+212 705 221 916</span>
+                </a>
+                <a href="mailto:contact@parfumodora.com" className="block text-[11px] text-black/50 hover:text-black">
                   contact@parfumodora.com
                 </a>
               </div>
