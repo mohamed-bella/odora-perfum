@@ -1,0 +1,86 @@
+[
+  {
+    "customerName": "MOHAMED BELLA",
+    "phone": "+212704969534",
+    "email": "mohamedbella235@gmail.com",
+    "city": "Casablanca",
+    "address": "ساحة باب الحد",
+    "paymentMethod": "CASH_ON_DELIVERY",
+    "items": [
+      {
+        "productId": "demo-santal",
+        "name": "Santal Doré",
+        "size": "100 ml",
+        "price": 1150,
+        "quantity": 1,
+        "image": "/images/odora-bottle-real.png"
+      }
+    ],
+    "subtotal": 1150,
+    "deliveryFee": 0,
+    "total": 1150,
+    "status": "PENDING",
+    "id": "ord-1789853652376",
+    "orderNumber": "OD-2376-8180",
+    "createdAt": "2026-09-19T21:34:12.376Z",
+    "updatedAt": "2026-09-19T21:34:12.376Z"
+  },
+  {
+    "customerName": "MOHAMED BELLA",
+    "phone": "+212704969534",
+    "email": "mohamedbella235@gmail.com",
+    "city": "Casablanca",
+    "address": "ساحة باب الحد",
+    "paymentMethod": "CASH_ON_DELIVERY",
+    "items": [
+      {
+        "productId": "demo-neroli",
+        "name": "Néroli Serein",
+        "size": "75 ml",
+        "price": 980,
+        "quantity": 4,
+        "image": "/images/neroli-serein.svg"
+      },
+      {
+        "productId": "demo-night",
+        "name": "Nuit Rouge",
+        "size": "75 ml",
+        "price": 1190,
+        "quantity": 1,
+        "image": "/images/odora-bottle-real.png"
+      },
+      {
+        "productId": "demo-santal",
+        "name": "Santal Doré",
+        "size": "100 ml",
+        "price": 1150,
+        "quantity": 2,
+        "image": "/images/odora-bottle-real.png"
+      },
+      {
+        "productId": "demo-velours",
+        "name": "Velours Noir",
+        "size": "100 ml",
+        "price": 1290,
+        "quantity": 6,
+        "image": "/images/odora-bottle-real.png"
+      },
+      {
+        "productId": "demo-ambre",
+        "name": "Ambre Silencieux new",
+        "size": "100 ml",
+        "price": 1390,
+        "quantity": 4,
+        "image": "/images/odora-bottle-real.png"
+      }
+    ],
+    "subtotal": 20710,
+    "deliveryFee": 0,
+    "total": 20710,
+    "status": "PENDING",
+    "id": "ord-1789852848999",
+    "orderNumber": "OD-8999-6667",
+    "createdAt": "2026-09-19T21:20:48.999Z",
+    "updatedAt": "2026-09-19T21:20:48.999Z"
+  }
+]

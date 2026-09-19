@@ -1,0 +1,307 @@
+[
+  {
+    "id": "demo-velours",
+    "slug": "velours-noir",
+    "name": "Velours Noir",
+    "subtitle": "Amber · Woods · Midnight",
+    "description": "A dark, enveloping composition where saffron and black rose settle into warm oud and smoked vanilla.",
+    "price": 1290,
+    "compareAtPrice": null,
+    "stock": 12,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Extrait de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Saffron",
+      "Pink pepper"
+    ],
+    "heartNotes": [
+      "Black rose",
+      "Incense"
+    ],
+    "baseNotes": [
+      "Oud",
+      "Smoked vanilla"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-santal",
+    "slug": "santal-dore",
+    "name": "Santal Doré",
+    "subtitle": "Sandalwood · Iris · Skin",
+    "description": "Creamy sandalwood and luminous iris, softened with musk for an intimate, quietly magnetic trail.",
+    "price": 1150,
+    "compareAtPrice": null,
+    "stock": 7,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Bergamot",
+      "Cardamom"
+    ],
+    "heartNotes": [
+      "Iris",
+      "Violet leaf"
+    ],
+    "baseNotes": [
+      "Sandalwood",
+      "White musk"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-neroli",
+    "slug": "neroli-serein",
+    "name": "Néroli Serein",
+    "subtitle": "Citrus · Blossom · Light",
+    "description": "<p><strong><em><u>Sunlit neroli, petitgrain and orange blossom carried by clean cedar and mineral musk.</u></em></strong></p>",
+    "price": 980,
+    "compareAtPrice": null,
+    "stock": 18,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "75 ml",
+    "topNotes": [
+      "Neroli",
+      "Petitgrain"
+    ],
+    "heartNotes": [
+      "Orange blossom",
+      "Jasmine"
+    ],
+    "baseNotes": [
+      "Cedar",
+      "Mineral musk"
+    ],
+    "featured": true,
+    "active": true,
+    "categoryId": "cat-unisex",
+    "categoryName": "cat-unisex"
+  },
+  {
+    "id": "demo-ambre",
+    "slug": "ambre-silencieux",
+    "name": "Ambre Silencieux new",
+    "subtitle": "Resin · Tobacco · Gold",
+    "description": "<p>A restrained amber with tobacco leaf, benzoin and a dry whisper of cacao.</p>",
+    "price": 1390,
+    "compareAtPrice": 1490,
+    "stock": 4,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png",
+      "https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789848498/odora/products/ljjtjzqhavibaahuwvuq.jpg"
+    ],
+    "category": "Extrait de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Cinnamon",
+      "Elemi"
+    ],
+    "heartNotes": [
+      "Tobacco leaf",
+      "Cacao"
+    ],
+    "baseNotes": [
+      "Amber",
+      "Benzoin"
+    ],
+    "featured": true,
+    "active": true,
+    "categoryId": null,
+    "categoryName": null
+  },
+  {
+    "id": "demo-rose",
+    "slug": "rose-lumiere",
+    "name": "Rose Lumière",
+    "subtitle": "Rose · Peony · Cashmere",
+    "description": "A bright rose composition softened by peony petals and a smooth cashmere musk trail.",
+    "price": 1090,
+    "compareAtPrice": null,
+    "stock": 15,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Pink pepper",
+      "Pear"
+    ],
+    "heartNotes": [
+      "Rose",
+      "Peony"
+    ],
+    "baseNotes": [
+      "Cashmere musk",
+      "Amber"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-oud",
+    "slug": "oud-majeste",
+    "name": "Oud Majesté",
+    "subtitle": "Oud · Saffron · Leather",
+    "description": "Precious oud and saffron wrapped in polished leather for an opulent evening signature.",
+    "price": 1490,
+    "compareAtPrice": 1590,
+    "stock": 6,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Extrait de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Saffron",
+      "Nutmeg"
+    ],
+    "heartNotes": [
+      "Oud",
+      "Rosewood"
+    ],
+    "baseNotes": [
+      "Leather",
+      "Amber"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-citrus",
+    "slug": "citrus-atelier",
+    "name": "Citrus Atelier",
+    "subtitle": "Bergamot · Lemon · Vetiver",
+    "description": "Sparkling citrus over aromatic herbs and clean vetiver, made for bright everyday wear.",
+    "price": 890,
+    "compareAtPrice": null,
+    "stock": 22,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "75 ml",
+    "topNotes": [
+      "Bergamot",
+      "Lemon"
+    ],
+    "heartNotes": [
+      "Basil",
+      "Neroli"
+    ],
+    "baseNotes": [
+      "Vetiver",
+      "White woods"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-musk",
+    "slug": "musk-blanc",
+    "name": "Musk Blanc",
+    "subtitle": "Cotton · Iris · Clean musk",
+    "description": "An airy skin scent where powdery iris meets soft cotton and transparent white musk.",
+    "price": 950,
+    "compareAtPrice": null,
+    "stock": 19,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Aldehydes",
+      "Bergamot"
+    ],
+    "heartNotes": [
+      "Iris",
+      "Cotton flower"
+    ],
+    "baseNotes": [
+      "White musk",
+      "Sandalwood"
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": "demo-night",
+    "slug": "nuit-rouge",
+    "name": "Nuit Rouge",
+    "subtitle": "Cherry · Rose · Tonka",
+    "description": "Dark cherry and velvet rose melt into tonka bean for a bold, addictive evening scent.",
+    "price": 1190,
+    "compareAtPrice": 1290,
+    "stock": 9,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Extrait de Parfum",
+    "size": "75 ml",
+    "topNotes": [
+      "Black cherry",
+      "Pepper"
+    ],
+    "heartNotes": [
+      "Velvet rose",
+      "Plum"
+    ],
+    "baseNotes": [
+      "Tonka",
+      "Vanilla"
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": "demo-atlas",
+    "slug": "fleur-d-atlas",
+    "name": "Fleur d'Atlas",
+    "subtitle": "Orange blossom · Cedar · Musk",
+    "description": "Orange blossom carried on Atlas cedar and gentle musk, radiant from morning to night.",
+    "price": 1050,
+    "compareAtPrice": null,
+    "stock": 13,
+    "image": "/images/odora-bottle-real.png",
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
+    "category": "Eau de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Mandarin",
+      "Petitgrain"
+    ],
+    "heartNotes": [
+      "Orange blossom",
+      "Jasmine"
+    ],
+    "baseNotes": [
+      "Atlas cedar",
+      "Musk"
+    ],
+    "featured": false,
+    "active": true
+  }
+]

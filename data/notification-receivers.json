@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rec-1789852832561-58t4e",
+    "email": "mohamedbella235@gmail.com",
+    "name": "Store Owner",
+    "active": true,
+    "createdAt": "2026-09-19T21:20:32.561Z"
+  },
+  {
+    "id": "rec-contact-odora",
+    "email": "contact@parfumodora.com",
+    "name": "ODORA Inquiries",
+    "active": true,
+    "createdAt": "2026-09-19T21:25:00.000Z"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cat-men",
+    "slug": "men",
+    "name": "Men",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-women",
+    "slug": "women",
+    "name": "Women",
+    "image": null,
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "id": "cat-arabic",
+    "slug": "arabic",
+    "name": "Arabic",
+    "image": null,
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "id": "cat-unisex",
+    "slug": "unisex",
+    "name": "Unisex",
+    "image": null,
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "id": "cat-gifts",
+    "slug": "gift-sets",
+    "name": "Gift Sets",
+    "image": null,
+    "sortOrder": 4,
+    "active": true
+  },
+  {
+    "id": "cat-edp",
+    "slug": "eau-de-parfum",
+    "name": "Eau de Parfum",
+    "image": null,
+    "sortOrder": 5,
+    "active": true
+  },
+  {
+    "id": "cat-extrait",
+    "slug": "extrait-de-parfum",
+    "name": "Extrait de Parfum",
+    "image": null,
+    "sortOrder": 6,
+    "active": true
+  }
+]
