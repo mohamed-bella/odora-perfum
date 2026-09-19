@@ -5,24 +5,24 @@ import { resolve } from "node:path";
 import { z } from "zod";
 
 const perfumeRequestSchema = z.object({
-  name: z.string().trim().min(2, "Please provide your full name (at least 2 characters)."),
+  name: z.string().trim().min(2, "Veuillez indiquer votre nom complet (au moins 2 caractères)."),
   whatsapp: z
     .string()
     .trim()
-    .min(8, "Please enter a valid WhatsApp phone number.")
-    .regex(/^[+0-9\s-]{8,20}$/, "Invalid phone format (e.g. +212 600 000000)."),
+    .min(8, "Veuillez entrer un numéro WhatsApp valide.")
+    .regex(/^[+0-9\s-]{8,20}$/, "Format de téléphone invalide (ex: +212 600 000000)."),
   message: z
     .string()
     .trim()
-    .min(3, "Please describe the perfume you are looking for (brand, name, size)."),
+    .min(3, "Veuillez décrire le parfum recherché (marque, nom, contenance)."),
 });
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please provide your name."),
-  email: z.string().trim().email("Please provide a valid email address."),
+  name: z.string().trim().min(2, "Veuillez indiquer votre nom."),
+  email: z.string().trim().email("Veuillez fournir une adresse e-mail valide."),
   whatsapp: z.string().trim().optional(),
-  subject: z.string().trim().min(3, "Please enter a subject."),
-  message: z.string().trim().min(10, "Please enter a message (at least 10 characters)."),
+  subject: z.string().trim().min(3, "Veuillez indiquer un objet."),
+  message: z.string().trim().min(10, "Veuillez rédiger un message d'au moins 10 caractères."),
 });
 
 export type PerfumeRequestInput = z.infer<typeof perfumeRequestSchema>;
@@ -49,7 +49,7 @@ export async function submitPerfumeRequest(input: PerfumeRequestInput): Promise<
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid form information.",
+      message: parsed.error.issues[0]?.message ?? "Informations de formulaire invalides.",
     };
   }
 
@@ -89,24 +89,24 @@ export async function submitPerfumeRequest(input: PerfumeRequestInput): Promise<
 
     // Build WhatsApp click-to-chat link
     const waText = encodeURIComponent(
-      `*ODORA - Perfume Request*\n` +
+      `*ODORA - Demande de Parfum Spécifique*\n` +
       `*Client:* ${name}\n` +
       `*WhatsApp:* ${whatsapp}\n` +
-      `*Requested Perfume / Message:* ${message}\n\n` +
-      `_Looking for original direct stock with best price._`
+      `*Parfum recherché / Message:* ${message}\n\n` +
+      `_Recherche de stock direct original au meilleur prix._`
     );
     const whatsappUrl = `https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${waText}`;
 
     return {
       ok: true,
-      message: "Thank you! Your fragrance request has been recorded. Our team will verify direct stock availability.",
+      message: "Merci ! Votre demande de parfum a bien été enregistrée. Notre équipe vérifie la disponibilité en stock direct.",
       whatsappUrl,
     };
   } catch (err) {
     console.error("Failed to store perfume request", err);
     return {
       ok: false,
-      message: "We could not save your request at this moment. Please try contacting us via WhatsApp.",
+      message: "Nous n'avons pas pu enregistrer votre demande pour le moment. Veuillez nous contacter directement via WhatsApp.",
     };
   }
 }
@@ -116,7 +116,7 @@ export async function submitContactMessage(input: ContactInput): Promise<ActionR
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid message details.",
+      message: parsed.error.issues[0]?.message ?? "Détails du message invalides.",
     };
   }
 
@@ -159,24 +159,24 @@ export async function submitContactMessage(input: ContactInput): Promise<ActionR
     writeFileSync(filePath, JSON.stringify(current, null, 2), "utf-8");
 
     const waText = encodeURIComponent(
-      `*ODORA - Customer Inquiry*\n` +
-      `*From:* ${name} (${email})\n` +
-      (whatsapp ? `*Phone:* ${whatsapp}\n` : "") +
-      `*Subject:* ${subject}\n` +
+      `*ODORA - Demande de Renseignement*\n` +
+      `*De:* ${name} (${email})\n` +
+      (whatsapp ? `*Téléphone:* ${whatsapp}\n` : "") +
+      `*Sujet:* ${subject}\n` +
       `*Message:* ${message}`
     );
     const whatsappUrl = `https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${waText}`;
 
     return {
       ok: true,
-      message: "Your message has been sent. We typically reply to contact@parfumodora.com inquiries within 24 hours.",
+      message: "Votre message a été envoyé avec succès. Nous répondons généralement aux demandes à contact@parfumodora.com sous 24 heures.",
       whatsappUrl,
     };
   } catch (err) {
     console.error("Failed to store contact message", err);
     return {
       ok: false,
-      message: "Could not send message. Please email contact@parfumodora.com directly.",
+      message: "Impossible d'envoyer le message. Veuillez écrire directement à contact@parfumodora.com.",
     };
   }
 }

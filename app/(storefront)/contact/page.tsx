@@ -16,9 +16,9 @@ import {
 import { ContactForm } from "@/components/storefront/contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Authenticity Support | ODORA Parfums",
+  title: "Contactez-nous & Support Authenticité | ODORA Parfums",
   description:
-    "Contact ODORA Parfums at contact@parfumodora.com. Direct manufacturer stock, 100% genuine fragrances, fair consumer pricing, and anti-reseller protection in Morocco.",
+    "Contactez ODORA Parfums à contact@parfumodora.com. Stock direct certifié, parfums 100% originaux, prix équitables et protection anti-revendeur au Maroc.",
 };
 
 export default function ContactPage() {
@@ -27,12 +27,12 @@ export default function ContactPage() {
       {/* Hero Header */}
       <section className="border-b border-black/10 bg-white py-14 sm:py-20">
         <div className="page-shell max-w-4xl text-center">
-          <p className="eyebrow text-[#d71920]">Direct Client Concierge</p>
+          <p className="eyebrow text-[#d71920]">Concierge & Service Client Direct</p>
           <h1 className="display-title mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-            We are here to assist you.
+            Nous sommes à votre écoute.
           </h1>
           <p className="mt-4 text-sm sm:text-base text-black/60 leading-relaxed max-w-2xl mx-auto">
-            At ODORA, we supply 100% original fragrances straight from certified European stock directly to private consumers across Morocco at honest prices—shielded from middleman speculation and unauthorized resellers.
+            Chez ODORA, nous proposons des parfums 100% originaux issus directement des stocks distributeurs européens certifiés aux particuliers partout au Maroc, à prix juste — à l'abri de la spéculation et des revendeurs non autorisés.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs">
@@ -50,7 +50,7 @@ export default function ContactPage() {
               className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
             >
               <MessageSquare className="size-3.5 text-emerald-600" />
-              WhatsApp: +212 600 000 000
+              WhatsApp : +212 600 000 000
             </a>
           </div>
         </div>
@@ -65,13 +65,13 @@ export default function ContactPage() {
             <div>
               <div className="flex items-center gap-2 text-[#d71920]">
                 <ShieldCheck className="size-5" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em]">Our Founding Mission</span>
+                <span className="text-xs font-bold uppercase tracking-[0.2em]">Notre Mission Fondatrice</span>
               </div>
               <h2 className="mt-2 font-sans text-3xl font-extrabold tracking-tight text-black">
-                Direct Stock. Fair Price. Zero Resellers.
+                Stock Direct. Prix Juste. Zéro Revendeur.
               </h2>
               <p className="mt-3 text-xs sm:text-sm text-black/65 leading-relaxed">
-                The perfume industry is rife with inflated retail markups, gray-market dilutions, and scalpers who buy out inventory to resell at double the price. ODORA was built to counter this broken ecosystem.
+                L'industrie du parfum souffre de marges excessives en boutique, de circuits parallèles opaques et de revendeurs qui accaparent les stocks pour doubler les prix. ODORA a été créé pour transformer ce modèle.
               </p>
             </div>
 
@@ -83,9 +83,9 @@ export default function ContactPage() {
                     <CheckCircle className="size-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-black">100% Original Certified Bottles</h3>
+                    <h3 className="text-sm font-bold text-black">Flacons 100% Originaux Certifiés</h3>
                     <p className="mt-1 text-xs text-black/60 leading-relaxed">
-                      Every bottle carries verified manufacturer batch codes matching its outer carton. Original cellophane seals remain intact.
+                      Chaque bouteille porte un code de lot officiel vérifiable, rigoureusement identique à celui de l'emballage. Le cellophane d'origine demeure scellé et intact.
                     </p>
                   </div>
                 </div>
@@ -97,9 +97,9 @@ export default function ContactPage() {
                     <Sparkles className="size-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-black">Direct Stock Sourcing</h3>
+                    <h3 className="text-sm font-bold text-black">Approvisionnement Direct d'Usine</h3>
                     <p className="mt-1 text-xs text-black/60 leading-relaxed">
-                      We negotiate directly with certified fragrance suppliers. By cutting out distributor intermediaries, we pass savings directly to you.
+                      Nous nous approvisionnons directement auprès des dépositaires européens officiels. Sans intermédiaire superflu, les économies vous profitent directement.
                     </p>
                   </div>
                 </div>
@@ -111,9 +111,9 @@ export default function ContactPage() {
                     <Ban className="size-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-black">Strict Anti-Reseller Policy</h3>
+                    <h3 className="text-sm font-bold text-black">Politique Anti-Revendeurs Stricte</h3>
                     <p className="mt-1 text-xs text-black/60 leading-relaxed">
-                      To ensure true perfume enthusiasts can always access authentic bottles at honest prices, we limit purchase quantities and cancel unauthorized commercial reseller orders.
+                      Pour garantir que chaque amateur de parfum puisse accéder à des flacons authentiques à prix équitable, nous plafonnons les quantités par commande et annulons les achats spéculatifs en gros.
                     </p>
                   </div>
                 </div>
@@ -122,12 +122,12 @@ export default function ContactPage() {
 
             {/* Direct Contact Details Cards */}
             <div className="rounded-xl border border-black/10 bg-white p-6 shadow-xs space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-black/40">Direct Contact Information</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-black/40">Coordonnées Directes</h3>
               <div className="grid gap-4 sm:grid-cols-2 text-xs">
                 <div className="flex items-start gap-3">
                   <Mail className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-black">Official Email</p>
+                    <p className="font-semibold text-black">Email Officiel</p>
                     <a href="mailto:contact@parfumodora.com" className="text-black/60 hover:text-[#d71920]">
                       contact@parfumodora.com
                     </a>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-black">Customer Service</p>
+                    <p className="font-semibold text-black">Service Client</p>
                     <p className="text-black/60">+212 5 20 00 00 00</p>
                   </div>
                 </div>
@@ -145,16 +145,16 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <MapPin className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-black">Distribution Center</p>
-                    <p className="text-black/60">Casablanca, Morocco</p>
+                    <p className="font-semibold text-black">Centre de Distribution</p>
+                    <p className="text-black/60">Casablanca, Maroc</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Clock className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-black">Hours of Operation</p>
-                    <p className="text-black/60">Mon – Sat: 09:00 – 19:00</p>
+                    <p className="font-semibold text-black">Horaires d'Ouverture</p>
+                    <p className="text-black/60">Lun – Sam : 09h00 – 19h00</p>
                   </div>
                 </div>
               </div>
@@ -174,9 +174,9 @@ export default function ContactPage() {
       <section className="border-t border-black/10 bg-white py-16">
         <div className="page-shell max-w-4xl">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d71920]">Transparency First</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d71920]">Transparence Totale</p>
             <h2 className="mt-1 font-sans text-3xl font-extrabold tracking-tight text-black">
-              Frequently Asked Questions
+              Foire Aux Questions
             </h2>
           </div>
 
@@ -184,51 +184,51 @@ export default function ContactPage() {
             <div className="rounded-lg border border-black/8 bg-[#faf8f5] p-5">
               <h4 className="font-bold text-black text-sm flex items-center gap-2">
                 <HelpCircle className="size-4 text-[#d71920] shrink-0" />
-                Are your perfumes 100% original?
+                Vos parfums sont-ils 100% originaux ?
               </h4>
               <p className="mt-2 text-black/65 leading-relaxed">
-                Yes, without exception. Every single flacon is imported directly from official European distributors. You can inspect the packaging, original cellophanes, and check the laser-etched batch code on cosmetic databases upon delivery.
+                Absolument, sans aucune exception. Chaque flacon provient des distributeurs officiels européens agréés. Vous pouvez vérifier le conditionnement d'origine, le cellophane scellé et le code de lot gravé sur les bases de données cosmétiques dès réception.
               </p>
             </div>
 
             <div className="rounded-lg border border-black/8 bg-[#faf8f5] p-5">
               <h4 className="font-bold text-black text-sm flex items-center gap-2">
                 <HelpCircle className="size-4 text-[#d71920] shrink-0" />
-                How do you offer competitive prices?
+                Comment proposez-vous des prix aussi compétitifs ?
               </h4>
               <p className="mt-2 text-black/65 leading-relaxed">
-                Traditional boutiques spend astronomical budgets on luxury boutique leases and middlemen margins. By holding direct supplier contracts and operating a streamlined direct-to-consumer model in Morocco, we eliminate unnecessary markup.
+                Les boutiques traditionnelles répercutent des coûts de loyers luxueux exorbitants et les marges de multiples grossistes. En nous approvisionnant directement et en fonctionnant en vente directe au consommateur au Maroc, nous supprimons tous les coûts inutiles.
               </p>
             </div>
 
             <div className="rounded-lg border border-black/8 bg-[#faf8f5] p-5">
               <h4 className="font-bold text-black text-sm flex items-center gap-2">
                 <HelpCircle className="size-4 text-[#d71920] shrink-0" />
-                Why do you prevent resellers?
+                Pourquoi interdisez-vous les revendeurs ?
               </h4>
               <p className="mt-2 text-black/65 leading-relaxed">
-                When desirable fragrances are offered at fair prices, gray-market resellers attempt to buy out stock in bulk and resell it to consumers at inflated rates. We restrict quantities per customer so our authentic inventory remains accessible to real customers.
+                Dès que des parfums convoités sont proposés à un tarif équitable, des revendeurs opportunistes tentent d'acheter l'intégralité du stock pour le revendre à des prix exorbitants. Nous limitons les volumes par client afin de préserver l'accès pour nos véritables clients.
               </p>
             </div>
 
             <div className="rounded-lg border border-black/8 bg-[#faf8f5] p-5">
               <h4 className="font-bold text-black text-sm flex items-center gap-2">
                 <HelpCircle className="size-4 text-[#d71920] shrink-0" />
-                How does Cash on Delivery (COD) work?
+                Comment se déroule le paiement à la livraison ?
               </h4>
               <p className="mt-2 text-black/65 leading-relaxed">
-                We deliver nationwide across Morocco. You inspect your sealed parcel directly with the courier before paying in cash. No prepayment or credit card risk required.
+                Nous livrons partout au Maroc. Vous vérifiez votre colis scellé directement en présence du livreur avant de payer en espèces. Aucun paiement par carte bancaire préalable n'est requis.
               </p>
             </div>
           </div>
 
           <div className="mt-12 text-center">
             <p className="text-xs text-black/50">
-              Need a specific fragrance sourced? Use our{" "}
+              Vous recherchez un parfum particulier ? Consultez notre{" "}
               <Link href="/store" className="font-semibold text-[#d71920] hover:underline">
-                Fragrance Catalogue
+                Catalogue de Parfums
               </Link>{" "}
-              or send an email to{" "}
+              ou écrivez-nous à{" "}
               <a href="mailto:contact@parfumodora.com" className="font-semibold text-black underline">
                 contact@parfumodora.com
               </a>

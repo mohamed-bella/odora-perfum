@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CheckCircle2, Sliders, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | ODORA Parfums",
+  title: "Politique des Cookies | ODORA Parfums",
   description:
-    "ODORA Parfums Cookie Policy. Learn about essential cookies, session storage, and how we protect your browsing experience with minimal, privacy-first tracking.",
+    "Politique relative aux cookies de ODORA Parfums. Découvrez nos cookies essentiels, la gestion de session et notre engagement pour le respect de votre vie privée.",
 };
 
 export default function CookiesPage() {
@@ -13,12 +13,12 @@ export default function CookiesPage() {
       {/* Header */}
       <section className="border-b border-black/10 bg-white py-14 sm:py-16">
         <div className="page-shell max-w-3xl">
-          <p className="eyebrow text-[#d71920]">Transparency & Tracking</p>
+          <p className="eyebrow text-[#d71920]">Transparence & Données</p>
           <h1 className="display-title mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Cookie Policy
+            Politique des Cookies
           </h1>
           <p className="mt-3 text-xs sm:text-sm text-black/60">
-            Last revised: September 2026 · ODORA Parfums
+            Dernière mise à jour : Septembre 2026 · ODORA Parfums
           </p>
         </div>
       </section>
@@ -28,62 +28,62 @@ export default function CookiesPage() {
         <div className="page-shell max-w-3xl space-y-10 text-xs sm:text-sm text-black/75 leading-relaxed">
           
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">1. What are Cookies?</h2>
+            <h2 className="font-sans text-xl font-bold text-black">1. Que sont les Cookies ?</h2>
             <p>
-              Cookies are small alphanumeric files placed on your browser or device when accessing websites. They allow web platforms to remember your preferences (such as items added to your shopping cart), enable secure transactions, and maintain session continuity.
+              Les cookies sont de petits fichiers texte déposés sur votre navigateur ou appareil lors de la consultation de sites web. Ils permettent à notre plateforme de mémoriser vos préférences (telles que les articles placés dans votre panier), de sécuriser vos transactions et d'assurer la continuité de votre session.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">2. Cookies We Utilize</h2>
+            <h2 className="font-sans text-xl font-bold text-black">2. Cookies Utilisés par ODORA</h2>
             <p>
-              ODORA operates on a clean, privacy-conscious philosophy. We do not use intrusive ad-tech tracking networks or invasive behavioral tracking. We only deploy:
+              ODORA applique une philosophie stricte de respect de la vie privée. Nous n'utilisons aucun réseau publicitaire intrusif ni traçage comportemental invasif. Nous déployons uniquement :
             </p>
 
             <div className="space-y-3 pt-2">
               <div className="rounded-lg border border-black/10 bg-white p-4">
                 <div className="flex items-center gap-2 font-bold text-black">
                   <CheckCircle2 className="size-4 text-emerald-600" />
-                  <span>Strictly Essential & Operational Cookies</span>
+                  <span>Cookies Strictement Nécessaires & Opérationnels</span>
                 </div>
                 <p className="mt-1.5 text-xs text-black/65">
-                  Required for our website to operate properly. These preserve your shopping cart state, maintain admin authentication sessions, and defend our infrastructure against automated bot abuse and scalper scraping.
+                  Indispensables au bon fonctionnement de la boutique. Ils conservent le contenu de votre panier, maintiennent les sessions d'authentification sécurisées et protègent notre infrastructure contre les robots malveillants et le pillage de stocks.
                 </p>
               </div>
 
               <div className="rounded-lg border border-black/10 bg-white p-4">
                 <div className="flex items-center gap-2 font-bold text-black">
                   <Sliders className="size-4 text-blue-600" />
-                  <span>Preference & Functional Cookies</span>
+                  <span>Cookies de Préférences & de Fonctionnalité</span>
                 </div>
                 <p className="mt-1.5 text-xs text-black/65">
-                  Remember your browsing selections, filter preferences in our perfume catalogue, and ensure seamless navigation between flacons.
+                  Mémorisent vos sélections de navigation, vos filtres dans le catalogue de parfums et fluidifient l'exploration de nos flacons.
                 </p>
               </div>
 
               <div className="rounded-lg border border-black/10 bg-white p-4">
                 <div className="flex items-center gap-2 font-bold text-black">
                   <Shield className="size-4 text-[#d71920]" />
-                  <span>Anti-Reseller Security Diagnostics</span>
+                  <span>Diagnostics de Sécurité Anti-Revendeurs</span>
                 </div>
                 <p className="mt-1.5 text-xs text-black/65">
-                  Protective mechanisms that safeguard our stock from automated purchasing scripts and bulk reseller scraping.
+                  Mécanismes de protection visant à préserver notre stock des scripts d'achats automatisés et de la spéculation en gros.
                 </p>
               </div>
             </div>
           </div>
 
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">3. How to Manage or Disable Cookies</h2>
+            <h2 className="font-sans text-xl font-bold text-black">3. Comment Gérer ou Désactiver les Cookies</h2>
             <p>
-              You can control or disable cookies at any time via your browser settings (Chrome, Safari, Firefox, Edge). Please note that disabling essential cookies may impact your ability to add fragrances to your shopping bag or complete an order.
+              Vous pouvez paramétrer ou désactiver les cookies à tout moment via les réglages de votre navigateur (Chrome, Safari, Firefox, Edge). Veuillez noter que la désactivation des cookies essentiels peut perturber l'ajout de parfums à votre panier ou la finalisation de votre commande.
             </p>
           </div>
 
           <div className="space-y-3 border-t border-black/10 pt-6">
-            <h2 className="font-sans text-xl font-bold text-black">4. Questions & Inquiries</h2>
+            <h2 className="font-sans text-xl font-bold text-black">4. Contact & Renseignements</h2>
             <p>
-              For further clarification about our privacy practices or cookie guidelines, write to us at{" "}
+              Pour toute question relative à notre utilisation des cookies ou à notre politique de confidentialité, écrivez-nous à{" "}
               <a href="mailto:contact@parfumodora.com" className="font-semibold text-[#d71920] underline">
                 contact@parfumodora.com
               </a>.

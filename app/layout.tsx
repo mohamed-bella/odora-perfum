@@ -11,10 +11,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "ODORA — Fine Fragrance",
+    default: "ODORA — Haute Parfumerie",
     template: "%s — ODORA",
   },
-  description: "Quietly distinctive perfumes, composed in Morocco and made to linger.",
+  description: "Parfums d'exception, composés au Maroc et conçus pour laisser un sillage inoubliable.",
   applicationName: "ODORA",
   appleWebApp: {
     capable: true,
@@ -39,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
+    <html lang="fr" className={plusJakartaSans.variable} suppressHydrationWarning>
       <body className={`${plusJakartaSans.className} font-sans antialiased`} suppressHydrationWarning>
         {children}
       </body>

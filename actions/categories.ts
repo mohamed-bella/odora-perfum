@@ -18,10 +18,10 @@ function revalidate() {
 
 export async function createCategory(input: CategoryInput): Promise<CategoryActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré. Veuillez vous reconnecter." };
 
   const parsed = categorySchema.safeParse(input);
-  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid data." };
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Données invalides." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     const cat: StoreCategory = {
@@ -34,7 +34,7 @@ export async function createCategory(input: CategoryInput): Promise<CategoryActi
     };
     upsertPreviewCategory(cat);
     revalidate();
-    return { ok: true, message: "Category created.", category: cat };
+    return { ok: true, message: "Catégorie créée avec succès.", category: cat };
   }
 
   try {
@@ -50,27 +50,27 @@ export async function createCategory(input: CategoryInput): Promise<CategoryActi
     revalidate();
     return {
       ok: true,
-      message: "Category created.",
+      message: "Catégorie créée avec succès.",
       category: { id: row.id, slug: row.slug, name: row.name, image: row.image, sortOrder: row.sortOrder, active: row.active },
     };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not create category. Check the slug is unique." };
+    return { ok: false, message: "Impossible de créer la catégorie. Vérifiez que le slug est unique." };
   }
 }
 
 export async function updateCategory(id: string, input: CategoryInput): Promise<CategoryActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré. Veuillez vous reconnecter." };
 
   const parsed = categorySchema.safeParse(input);
-  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid data." };
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Données invalides." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     const cat: StoreCategory = { id, ...parsed.data, image: parsed.data.image ?? null };
     upsertPreviewCategory(cat);
     revalidate();
-    return { ok: true, message: "Category updated.", category: cat };
+    return { ok: true, message: "Catégorie mise à jour.", category: cat };
   }
 
   try {
@@ -87,31 +87,31 @@ export async function updateCategory(id: string, input: CategoryInput): Promise<
     revalidate();
     return {
       ok: true,
-      message: "Category updated.",
+      message: "Catégorie mise à jour.",
       category: { id: row.id, slug: row.slug, name: row.name, image: row.image, sortOrder: row.sortOrder, active: row.active },
     };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not update category." };
+    return { ok: false, message: "Impossible de mettre à jour la catégorie." };
   }
 }
 
 export async function deleteCategory(id: string): Promise<CategoryActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré. Veuillez vous reconnecter." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     deletePreviewCategory(id);
     revalidate();
-    return { ok: true, message: "Category deleted." };
+    return { ok: true, message: "Catégorie supprimée." };
   }
 
   try {
     await db.category.delete({ where: { id } });
     revalidate();
-    return { ok: true, message: "Category deleted." };
+    return { ok: true, message: "Catégorie supprimée." };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not delete category. It may still have products assigned." };
+    return { ok: false, message: "Impossible de supprimer la catégorie. Des produits y sont peut-être encore rattachés." };
   }
 }

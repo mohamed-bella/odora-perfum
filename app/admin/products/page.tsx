@@ -5,7 +5,7 @@ import { ProductsManager } from "@/components/admin/products-manager";
 import { getProducts } from "@/lib/db/products";
 import { getCategories } from "@/lib/db/categories";
 
-export const metadata: Metadata = { title: "Products" };
+export const metadata: Metadata = { title: "Produits" };
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
@@ -21,10 +21,10 @@ export default async function ProductsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-              Products Catalogue
+              Catalogue des Produits
             </h1>
             <p className="mt-1 text-xs text-slate-500">
-              Manage fragrance items, prices, inventory, and media.
+              Gérez les parfums, tarifs, stocks et visuels.
             </p>
           </div>
         </div>

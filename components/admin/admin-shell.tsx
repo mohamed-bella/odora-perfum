@@ -20,7 +20,7 @@ import { PwaInstallButton } from "@/components/admin/pwa-install-button";
 const navLinks = [
   {
     href: "/admin/dashboard",
-    label: "Dashboard",
+    label: "Tableau de bord",
     icon: LayoutDashboard,
     bg: "bg-[#eef4ff]",
     border: "border-[#c7dbfd]",
@@ -29,7 +29,7 @@ const navLinks = [
   },
   {
     href: "/admin/orders",
-    label: "Orders",
+    label: "Commandes",
     icon: ShoppingBag,
     bg: "bg-[#ecfdf5]",
     border: "border-[#a7f3d0]",
@@ -38,7 +38,7 @@ const navLinks = [
   },
   {
     href: "/admin/products",
-    label: "Products",
+    label: "Produits",
     icon: Package,
     bg: "bg-[#faf5ff]",
     border: "border-[#e9d5ff]",
@@ -47,7 +47,7 @@ const navLinks = [
   },
   {
     href: "/admin/categories",
-    label: "Categories",
+    label: "Catégories",
     icon: Tag,
     bg: "bg-[#fffbeb]",
     border: "border-[#fde68a]",
@@ -56,7 +56,7 @@ const navLinks = [
   },
   {
     href: "/admin/reviews",
-    label: "Reviews",
+    label: "Avis clients",
     icon: MessageSquareShare,
     bg: "bg-[#fff1f2]",
     border: "border-[#fecdd3]",
@@ -65,7 +65,7 @@ const navLinks = [
   },
   {
     href: "/admin/notifications",
-    label: "Alerts",
+    label: "Alertes",
     icon: BellRing,
     bg: "bg-[#f0f9ff]",
     border: "border-[#bae6fd]",
@@ -102,7 +102,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 hover:text-black"
             >
               <ExternalLink className="size-3.5 text-slate-500" />
-              <span>View Store</span>
+              <span>Voir la boutique</span>
             </Link>
 
             <form action={logoutAction}>
@@ -113,7 +113,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 className="text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600 cursor-pointer h-8 rounded-lg"
               >
                 <LogOut className="mr-1.5 size-3.5" />
-                Sign out
+                Déconnexion
               </Button>
             </form>
           </div>

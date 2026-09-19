@@ -24,17 +24,17 @@ export function Footer() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.16em] flex items-center justify-center md:justify-start gap-2">
               <ShieldCheck className="size-4 text-[#d71920]" />
-              Direct Stock Club
+              Club Stock Direct
             </p>
             <p className="mt-1 text-xs text-white/60">
-              Be notified of rare bottle drops, direct warehouse arrivals, and private client allotments.
+              Soyez informé en avant-première des arrivages rares, réassorts d&apos;entrepôt et allocations privées.
             </p>
           </div>
 
           {subscribed ? (
             <div className="flex items-center gap-2 rounded bg-emerald-950/80 border border-emerald-500/40 px-5 py-3 text-xs text-emerald-300">
               <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
-              <span>Thank you! You are now subscribed to our private fragrance list.</span>
+              <span>Merci ! Vous êtes maintenant inscrit à notre liste privée de parfums.</span>
             </div>
           ) : (
             <form onSubmit={handleSubscribe} className="flex w-full max-w-md">
@@ -43,15 +43,15 @@ export function Footer() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                aria-label="Email address"
-                placeholder="Enter your email address"
+                aria-label="Adresse e-mail"
+                placeholder="Entrez votre adresse e-mail"
                 className="h-11 flex-1 bg-white px-4 text-xs text-black outline-none placeholder:text-black/40"
               />
               <button
                 type="submit"
                 className="h-11 bg-[#d71920] px-6 text-[10px] font-bold uppercase tracking-[0.18em] text-white hover:bg-[#b5141a] transition-colors cursor-pointer"
               >
-                Subscribe
+                S&apos;inscrire
               </button>
             </form>
           )}
@@ -66,37 +66,37 @@ export function Footer() {
             <span className="display-title text-2xl font-bold tracking-[0.12em]">ODORA</span>
           </Link>
           <p className="max-w-xs text-xs leading-relaxed text-black/60">
-            100% original fine fragrances directly from verified European stock at honest prices. Safeguarded from middleman inflation and commercial resellers.
+            Parfums fins 100% originaux provenant directement des stocks européens vérifiés à prix équitables. Protégés contre les marges intermédiaires et la revente abusive.
           </p>
           <div className="pt-1 text-[11px] font-medium text-emerald-800 flex items-center gap-1.5">
             <ShieldCheck className="size-3.5" />
-            <span>Anti-Reseller Guarantee</span>
+            <span>Garantie Anti-Revendeurs</span>
           </div>
         </div>
 
         {/* Quick Links */}
         <div className="text-xs leading-8 text-black/60">
-          <p className="mb-3 font-bold uppercase tracking-wider text-black">Fragrances</p>
-          <Link href="/store" className="block hover:text-[#d71920] transition-colors">All Perfumes</Link>
-          <Link href="/store?category=cat-women" className="block hover:text-[#d71920] transition-colors">Women&apos;s Collection</Link>
-          <Link href="/store?category=cat-men" className="block hover:text-[#d71920] transition-colors">Men&apos;s Collection</Link>
-          <Link href="/authenticity" className="block hover:text-[#d71920] transition-colors font-medium text-black/80">Authenticity Guarantee</Link>
-          <Link href="/contact" className="block hover:text-[#d71920] transition-colors">Request a Perfume</Link>
+          <p className="mb-3 font-bold uppercase tracking-wider text-black">Parfums</p>
+          <Link href="/store" className="block hover:text-[#d71920] transition-colors">Tous les parfums</Link>
+          <Link href="/store?category=women" className="block hover:text-[#d71920] transition-colors">Collection Femme</Link>
+          <Link href="/store?category=men" className="block hover:text-[#d71920] transition-colors">Collection Homme</Link>
+          <Link href="/authenticity" className="block hover:text-[#d71920] transition-colors font-medium text-black/80">Garantie d&apos;authenticité</Link>
+          <Link href="/contact" className="block hover:text-[#d71920] transition-colors">Demander un parfum</Link>
         </div>
 
         {/* Legal & Policies */}
         <div className="text-xs leading-8 text-black/60">
-          <p className="mb-3 font-bold uppercase tracking-wider text-black">Legal & Policies</p>
-          <Link href="/terms" className="block hover:text-[#d71920] transition-colors">Terms of Service</Link>
-          <Link href="/terms" className="block hover:text-[#d71920] transition-colors">Anti-Reseller Sales Policy</Link>
-          <Link href="/privacy" className="block hover:text-[#d71920] transition-colors">Privacy Policy</Link>
-          <Link href="/cookies" className="block hover:text-[#d71920] transition-colors">Cookie Policy</Link>
-          <Link href="/authenticity" className="block hover:text-[#d71920] transition-colors">Direct Stock Standards</Link>
+          <p className="mb-3 font-bold uppercase tracking-wider text-black">Mentions & Politiques</p>
+          <Link href="/terms" className="block hover:text-[#d71920] transition-colors">Conditions Générales de Vente</Link>
+          <Link href="/terms" className="block hover:text-[#d71920] transition-colors">Politique Anti-Revendeurs</Link>
+          <Link href="/privacy" className="block hover:text-[#d71920] transition-colors">Politique de Confidentialité</Link>
+          <Link href="/cookies" className="block hover:text-[#d71920] transition-colors">Gestion des Cookies</Link>
+          <Link href="/authenticity" className="block hover:text-[#d71920] transition-colors">Normes Stock Direct</Link>
         </div>
 
         {/* Customer Care & Location */}
         <div className="text-xs leading-7 text-black/60 space-y-3">
-          <p className="font-bold uppercase tracking-wider text-black">Customer Concierge</p>
+          <p className="font-bold uppercase tracking-wider text-black">Service Clientèle</p>
           
           <div className="space-y-1.5">
             <a
@@ -124,7 +124,7 @@ export function Footer() {
 
             <div className="flex items-start gap-2 text-black/60 pt-1">
               <MapPin className="size-3.5 text-black/40 mt-1 shrink-0" />
-              <span>Casablanca, Morocco · Cash on Delivery nationwide</span>
+              <span>Casablanca, Maroc · Paiement à la livraison partout au Maroc</span>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export function Footer() {
               href="/admin/login"
               className="text-[10px] text-black/35 hover:text-black transition-colors"
             >
-              Admin Access
+              Espace Administrateur
             </Link>
           </div>
         </div>
@@ -142,15 +142,15 @@ export function Footer() {
       {/* Sub-footer */}
       <div className="border-t border-black/10 py-6">
         <div className="page-shell flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] uppercase tracking-[0.16em] text-black/40">
-          <p>© 2026 ODORA Parfums Morocco · All Rights Reserved.</p>
+          <p>© 2026 ODORA Parfums Maroc · Tous droits réservés.</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-black">Privacy</Link>
+            <Link href="/privacy" className="hover:text-black">Confidentialité</Link>
             <span>·</span>
             <Link href="/cookies" className="hover:text-black">Cookies</Link>
             <span>·</span>
-            <Link href="/terms" className="hover:text-black">Terms</Link>
+            <Link href="/terms" className="hover:text-black">Conditions</Link>
             <span>·</span>
-            <Link href="/authenticity" className="hover:text-black">Authenticity</Link>
+            <Link href="/authenticity" className="hover:text-black">Authenticité</Link>
           </div>
         </div>
       </div>

@@ -14,21 +14,21 @@ import { sendOrderNotificationEmail } from "@/lib/email/resend";
 
 const orderItemSchema = z.object({
   productId: z.string().optional(),
-  name: z.string().min(1, "Product name is required."),
+  name: z.string().min(1, "Le nom du produit est requis."),
   size: z.string().optional(),
-  price: z.number().positive("Price must be greater than 0."),
-  quantity: z.number().int().min(1, "Quantity must be at least 1."),
+  price: z.number().positive("Le prix doit être supérieur à 0."),
+  quantity: z.number().int().min(1, "La quantité doit être d'au moins 1."),
   image: z.string().optional(),
 });
 
 const createOrderSchema = z.object({
-  customerName: z.string().trim().min(2, "Please enter your name."),
-  email: z.string().trim().email("Please enter a valid email address.").optional().or(z.literal("")),
+  customerName: z.string().trim().min(2, "Veuillez entrer votre nom complet."),
+  email: z.string().trim().email("Veuillez entrer une adresse e-mail valide.").optional().or(z.literal("")),
   phone: z.string().trim().optional().or(z.literal("")),
   city: z.string().trim().optional(),
   address: z.string().trim().optional(),
   notes: z.string().trim().optional(),
-  items: z.array(orderItemSchema).min(1, "Your cart is empty."),
+  items: z.array(orderItemSchema).min(1, "Votre panier est vide."),
 });
 
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
@@ -44,7 +44,7 @@ export async function createOrderAction(rawInput: unknown): Promise<OrderActionR
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid order details.",
+      message: parsed.error.issues[0]?.message ?? "Détails de commande invalides.",
     };
   }
 
@@ -52,16 +52,16 @@ export async function createOrderAction(rawInput: unknown): Promise<OrderActionR
 
   try {
     const subtotal = items.reduce((sum, it) => sum + it.price * it.quantity, 0);
-    const deliveryFee = 0; // Complimentary direct delivery
+    const deliveryFee = 0; // Livraison offerte
     const total = subtotal + deliveryFee;
 
-    // 1. Save order to database
+    // 1. Enregistrer la commande
     const order = addOrder({
       customerName,
       phone: phone || email || "Non renseigné",
       email: email || undefined,
-      city: city || "Morocco",
-      address: address || "A confirmer par WhatsApp",
+      city: city || "Maroc",
+      address: address || "À confirmer par WhatsApp",
       notes: notes || undefined,
       paymentMethod: "CASH_ON_DELIVERY",
       items,
@@ -71,27 +71,27 @@ export async function createOrderAction(rawInput: unknown): Promise<OrderActionR
       status: "PENDING",
     });
 
-    // 2. Send instant Resend email alert to all owners / receivers
+    // 2. Envoyer l'alerte email Resend
     try {
       await sendOrderNotificationEmail(order);
     } catch (emailErr) {
       console.error("Failed to send order email notification via Resend", emailErr);
     }
 
-    // 3. Revalidate admin dashboard and orders page
+    // 3. Revalider le dashboard admin et les commandes
     revalidatePath("/admin/orders");
     revalidatePath("/admin/dashboard");
 
     return {
       ok: true,
-      message: "Order placed successfully! We will prepare your fragrance for delivery.",
+      message: "Commande enregistrée avec succès ! Nous préparons votre parfum pour la livraison.",
       order,
     };
   } catch (err) {
     console.error("Failed to process order", err);
     return {
       ok: false,
-      message: "We encountered an issue saving your order. Please try contacting us on WhatsApp.",
+      message: "Une erreur est survenue lors de l'enregistrement de votre commande. Veuillez nous contacter sur WhatsApp.",
     };
   }
 }
@@ -102,7 +102,7 @@ export async function updateOrderStatusAction(
 ): Promise<OrderActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired." };
+    return { ok: false, message: "Session admin expirée." };
   }
 
   try {
@@ -110,19 +110,19 @@ export async function updateOrderStatusAction(
     if (updated) {
       revalidatePath("/admin/orders");
       revalidatePath("/admin/dashboard");
-      return { ok: true, message: `Order marked as ${status}.`, order: updated };
+      return { ok: true, message: `Commande mise à jour : ${status}.`, order: updated };
     }
-    return { ok: false, message: "Order not found." };
+    return { ok: false, message: "Commande introuvable." };
   } catch (err) {
     console.error("Failed to update order status", err);
-    return { ok: false, message: "Could not update order status." };
+    return { ok: false, message: "Impossible de mettre à jour le statut de la commande." };
   }
 }
 
 export async function deleteOrderAction(id: string): Promise<OrderActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired." };
+    return { ok: false, message: "Session admin expirée." };
   }
 
   try {
@@ -130,11 +130,11 @@ export async function deleteOrderAction(id: string): Promise<OrderActionResult> 
     if (success) {
       revalidatePath("/admin/orders");
       revalidatePath("/admin/dashboard");
-      return { ok: true, message: "Order deleted." };
+      return { ok: true, message: "Commande supprimée." };
     }
-    return { ok: false, message: "Order not found." };
+    return { ok: false, message: "Commande introuvable." };
   } catch (err) {
     console.error("Failed to delete order", err);
-    return { ok: false, message: "Could not delete order." };
+    return { ok: false, message: "Impossible de supprimer la commande." };
   }
 }

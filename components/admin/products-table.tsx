@@ -115,7 +115,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
 
   // ── Delete ─────────────────────────────────────────────────────────────────
   function handleDelete(p: StoreProduct) {
-    if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
+    if (!confirm(`Supprimer "${p.name}" ? Cette action est irréversible.`)) return;
     startTransition(async () => {
       try {
         const res = await deleteProduct(p.id);
@@ -133,14 +133,14 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
 
   return (
     <div className="space-y-4">
-      {/* 2012 Era Toolbar */}
+      {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-300 bg-gradient-to-b from-[#fdfdfd] to-[#f4f5f7] p-3 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
           {/* Search */}
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products by name or category…"
+            placeholder="Rechercher par nom ou catégorie…"
             className="h-8 w-60 rounded border border-slate-300 bg-white px-3 text-xs text-slate-800 shadow-inner outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {/* Category filter */}
@@ -149,7 +149,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
             onChange={(e) => setFilterCategory(e.target.value)}
             className="h-8 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 shadow-xs outline-none focus:border-blue-500"
           >
-            <option value="all">All Categories</option>
+            <option value="all">Toutes les catégories</option>
             {categories.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
@@ -160,17 +160,17 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
             onChange={(e) => setFilterStatus(e.target.value as typeof filterStatus)}
             className="h-8 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 shadow-xs outline-none focus:border-blue-500"
           >
-            <option value="all">All Statuses</option>
-            <option value="active">Active only</option>
-            <option value="hidden">Hidden only</option>
-            <option value="featured">Featured only</option>
-            <option value="out-of-stock">Out of stock</option>
+            <option value="all">Tous les statuts</option>
+            <option value="active">Actifs uniquement</option>
+            <option value="hidden">Masqués uniquement</option>
+            <option value="featured">En vedette uniquement</option>
+            <option value="out-of-stock">En rupture de stock</option>
           </select>
         </div>
 
         <div className="flex items-center gap-3">
           <span className="text-xs font-bold text-slate-500">
-            {visible.length} of {products.length} Items
+            {visible.length} sur {products.length} articles
           </span>
           <Button
             size="sm"
@@ -181,33 +181,33 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
             }}
             className="bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold h-8 px-3.5 shadow-xs border border-[#b5141a]"
           >
-            <Plus className="mr-1 size-3.5" /> Add Product
+            <Plus className="mr-1 size-3.5" /> Ajouter un produit
           </Button>
         </div>
       </div>
 
-      {/* 2012 Era Table with Large Images & Crisp Borders */}
+      {/* Table */}
       <div className="overflow-x-auto rounded border-2 border-slate-300 bg-white shadow-sm">
         <table className="w-full text-xs">
           <thead>
             <tr className="border-b-2 border-slate-300 bg-gradient-to-b from-[#f8f9fa] to-[#e9ecef] text-slate-800">
               <Th className="w-28 text-center">Image</Th>
               <Th sortable onClick={() => toggleSort("name")}>
-                Product Info <SortIcon k="name" />
+                Produit <SortIcon k="name" />
               </Th>
               <Th sortable onClick={() => toggleSort("category")}>
-                Category <SortIcon k="category" />
+                Catégorie <SortIcon k="category" />
               </Th>
               <Th sortable onClick={() => toggleSort("price")}>
-                Price <SortIcon k="price" />
+                Prix <SortIcon k="price" />
               </Th>
               <Th sortable onClick={() => toggleSort("stock")}>
                 Stock <SortIcon k="stock" />
               </Th>
               <Th sortable onClick={() => toggleSort("status")}>
-                Status <SortIcon k="status" />
+                Statut <SortIcon k="status" />
               </Th>
-              <Th className="text-center">Featured</Th>
+              <Th className="text-center">En vedette</Th>
               <Th className="text-center">Actions</Th>
             </tr>
           </thead>
@@ -215,7 +215,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
             {visible.length === 0 ? (
               <tr>
                 <td colSpan={8} className="py-16 text-center text-xs font-medium text-slate-400">
-                  No products match your filters.
+                  Aucun produit ne correspond à vos filtres.
                 </td>
               </tr>
             ) : (
@@ -263,7 +263,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                   {/* Category */}
                   <td className="border-r border-slate-200 px-4 py-3 align-middle whitespace-nowrap">
                     <span className="inline-block rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs">
-                      {p.categoryName ?? "Uncategorized"}
+                      {p.categoryName ?? "Non catégorisé"}
                     </span>
                   </td>
 
@@ -309,7 +309,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                             commitStockEdit(p);
                           }}
                           className="rounded border border-emerald-400 bg-emerald-50 p-1 text-emerald-700 hover:bg-emerald-100"
-                          title="Save Stock"
+                          title="Enregistrer le stock"
                         >
                           <Check className="size-3.5" />
                         </button>
@@ -321,7 +321,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                             setEditingStock(null);
                           }}
                           className="rounded border border-slate-300 bg-slate-50 p-1 text-slate-600 hover:bg-slate-100"
-                          title="Cancel"
+                          title="Annuler"
                         >
                           <X className="size-3.5" />
                         </button>
@@ -341,9 +341,9 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                             ? "border-amber-300 bg-amber-50 text-amber-800"
                             : "border-slate-300 bg-slate-50 text-slate-800"
                         }`}
-                        title="Click to edit stock"
+                        title="Cliquer pour modifier le stock"
                       >
-                        <span>{p.stock} units</span>
+                        <span>{p.stock} unités</span>
                         <Pencil className="size-2.5 text-slate-400 opacity-60 group-hover:opacity-100" />
                       </button>
                     )}
@@ -359,15 +359,15 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                         handleToggleActive(p);
                       }}
                       disabled={isPending}
-                      title={p.active ? "Click to deactivate" : "Click to activate"}
+                      title={p.active ? "Cliquer pour masquer" : "Cliquer pour activer"}
                     >
                       {p.active ? (
                         <span className="inline-flex items-center gap-1 rounded border border-emerald-400 bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 shadow-2xs hover:bg-emerald-200 cursor-pointer">
-                          <Eye className="size-3" /> Active
+                          <Eye className="size-3" /> Actif
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 shadow-2xs hover:bg-slate-200 cursor-pointer">
-                          <EyeOff className="size-3" /> Hidden
+                          <EyeOff className="size-3" /> Masqué
                         </span>
                       )}
                     </button>
@@ -383,7 +383,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                         handleToggleFeatured(p);
                       }}
                       disabled={isPending}
-                      title={p.featured ? "Featured on homepage" : "Not featured"}
+                      title={p.featured ? "En vedette sur l'accueil" : "Non mis en avant"}
                       className={`rounded p-1.5 transition-colors cursor-pointer ${
                         p.featured
                           ? "text-amber-500 hover:text-amber-600"
@@ -394,7 +394,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                     </button>
                   </td>
 
-                  {/* 2012 Era Action Buttons */}
+                  {/* Action Buttons */}
                   <td className="px-4 py-3 align-middle text-center whitespace-nowrap">
                     <div className="inline-flex items-center gap-1.5">
                       <button
@@ -405,10 +405,10 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                           onEdit(p);
                         }}
                         className="inline-flex items-center gap-1 rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-200 hover:border-slate-400 cursor-pointer"
-                        title="Edit product"
+                        title="Modifier le produit"
                       >
                         <Pencil className="size-3" />
-                        <span>Edit</span>
+                        <span>Modifier</span>
                       </button>
                       <button
                         type="button"
@@ -419,10 +419,10 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                         }}
                         disabled={isPending}
                         className="inline-flex items-center gap-1 rounded border border-red-300 bg-gradient-to-b from-white to-red-50 px-2.5 py-1 text-xs font-bold text-red-700 shadow-2xs hover:bg-red-100 hover:border-red-400 cursor-pointer"
-                        title="Delete product"
+                        title="Supprimer le produit"
                       >
                         <Trash2 className="size-3" />
-                        <span>Delete</span>
+                        <span>Supprimer</span>
                       </button>
                     </div>
                   </td>

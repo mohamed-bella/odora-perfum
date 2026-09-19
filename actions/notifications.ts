@@ -12,7 +12,7 @@ import {
 import { sendTestNotificationEmail } from "@/lib/email/resend";
 
 const receiverSchema = z.object({
-  email: z.string().trim().email("Please provide a valid email address."),
+  email: z.string().trim().email("Veuillez fournir une adresse e-mail valide."),
   name: z.string().trim().optional(),
 });
 
@@ -32,14 +32,14 @@ export async function addNotificationReceiverAction(
 ): Promise<NotificationActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired. Please log in again." };
+    return { ok: false, message: "Session admin expirée. Veuillez vous reconnecter." };
   }
 
   const parsed = receiverSchema.safeParse(rawInput);
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid receiver details.",
+      message: parsed.error.issues[0]?.message ?? "Coordonnées de notification invalides.",
     };
   }
 
@@ -52,12 +52,12 @@ export async function addNotificationReceiverAction(
     revalidateNotificationPages();
     return {
       ok: true,
-      message: `Receiver ${receiver.email} added successfully.`,
+      message: `Destinataire ${receiver.email} ajouté avec succès.`,
       receiver,
     };
   } catch (err) {
     console.error("Failed to add receiver", err);
-    return { ok: false, message: "Could not add notification receiver." };
+    return { ok: false, message: "Impossible d'ajouter le destinataire de notification." };
   }
 }
 
@@ -66,19 +66,19 @@ export async function deleteNotificationReceiverAction(
 ): Promise<NotificationActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired." };
+    return { ok: false, message: "Session admin expirée." };
   }
 
   try {
     const success = deleteNotificationReceiver(id);
     if (success) {
       revalidateNotificationPages();
-      return { ok: true, message: "Receiver removed." };
+      return { ok: true, message: "Destinataire supprimé." };
     }
-    return { ok: false, message: "Receiver not found." };
+    return { ok: false, message: "Destinataire introuvable." };
   } catch (err) {
     console.error("Failed to delete receiver", err);
-    return { ok: false, message: "Could not delete receiver." };
+    return { ok: false, message: "Impossible de supprimer le destinataire." };
   }
 }
 
@@ -87,30 +87,30 @@ export async function toggleNotificationReceiverActiveAction(
 ): Promise<NotificationActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired." };
+    return { ok: false, message: "Session admin expirée." };
   }
 
   try {
     const success = toggleNotificationReceiverActive(id);
     if (success) {
       revalidateNotificationPages();
-      return { ok: true, message: "Receiver status updated." };
+      return { ok: true, message: "Statut du destinataire mis à jour." };
     }
-    return { ok: false, message: "Receiver not found." };
+    return { ok: false, message: "Destinataire introuvable." };
   } catch (err) {
     console.error("Failed to toggle receiver", err);
-    return { ok: false, message: "Could not update receiver status." };
+    return { ok: false, message: "Impossible de mettre à jour le statut du destinataire." };
   }
 }
 
 export async function sendTestEmailAction(email: string): Promise<NotificationActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Admin session expired." };
+    return { ok: false, message: "Session admin expirée." };
   }
 
   if (!email || !email.includes("@")) {
-    return { ok: false, message: "Please provide a valid destination email." };
+    return { ok: false, message: "Veuillez fournir une adresse e-mail de destination valide." };
   }
 
   try {
@@ -121,6 +121,6 @@ export async function sendTestEmailAction(email: string): Promise<NotificationAc
     };
   } catch (err) {
     console.error("Test email exception", err);
-    return { ok: false, message: "Failed to send test email." };
+    return { ok: false, message: "Échec de l'envoi de l'e-mail de test." };
   }
 }

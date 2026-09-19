@@ -6,8 +6,6 @@ import {
   PackageCheck,
   ShoppingBag,
   Clock,
-  CheckCircle2,
-  Truck,
   Package,
   Plus,
   ExternalLink,
@@ -23,8 +21,16 @@ import { getCategories } from "@/lib/db/categories";
 import { getOrders } from "@/lib/db/orders";
 import { formatMoney } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Admin Dashboard · Control Panel" };
+export const metadata: Metadata = { title: "Tableau de bord · Panneau d'administration" };
 export const dynamic = "force-dynamic";
+
+const STATUS_LABELS: Record<string, string> = {
+  PENDING: "En attente",
+  CONFIRMED: "Confirmée",
+  SHIPPED: "En livraison",
+  DELIVERED: "Livrée & Payée",
+  CANCELLED: "Annulée",
+};
 
 export default async function DashboardPage() {
   const [products, categories, orders] = await Promise.all([
@@ -42,7 +48,7 @@ export default async function DashboardPage() {
   return (
     <AdminShell>
       <div className="space-y-6">
-        {/* 2012 Era Breadcrumb / Header Bar */}
+        {/* Breadcrumb / Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-300 bg-gradient-to-b from-[#fefefe] to-[#f1f3f5] px-4 py-3 shadow-xs">
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded border border-slate-300 bg-white font-bold text-slate-700 shadow-2xs">
@@ -50,10 +56,10 @@ export default async function DashboardPage() {
             </span>
             <div>
               <h1 className="text-base font-bold uppercase tracking-wider text-slate-900 sm:text-lg">
-                ODORA Management Console
+                Console d'administration ODORA
               </h1>
               <p className="text-[11px] font-medium text-slate-500">
-                Administration Control Panel · v2.0 (Classic Mode)
+                Panneau de contrôle d'administration · v2.0
               </p>
             </div>
           </div>
@@ -62,12 +68,12 @@ export default async function DashboardPage() {
             {process.env.USE_DEMO_DATA === "true" ? (
               <span className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs">
                 <Server className="size-3 text-slate-500" />
-                <span>Preview Mode</span>
+                <span>Mode Aperçu</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded border border-emerald-500 bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
                 <ShieldCheck className="size-3" />
-                <span>Live Database</span>
+                <span>Base connectée</span>
               </span>
             )}
             <Link
@@ -75,19 +81,19 @@ export default async function DashboardPage() {
               className="inline-flex items-center gap-1 rounded border border-[#b5141a] bg-gradient-to-b from-[#e52d34] to-[#b5141a] px-3 py-1 text-xs font-bold text-white shadow-xs hover:from-[#d71920] hover:to-[#9f0f15]"
             >
               <Plus className="size-3" />
-              <span>New Product</span>
+              <span>Nouveau produit</span>
             </Link>
           </div>
         </div>
 
-        {/* 2012 Era 4 Key Metric Widgets */}
+        {/* 4 Key Metric Widgets */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Total Orders Widget */}
           <div className="overflow-hidden rounded border-2 border-[#2563eb] bg-white shadow-sm">
             <div className="flex items-center justify-between bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] p-4 text-white">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                  Total Orders
+                  Total Commandes
                 </p>
                 <p className="text-3xl font-black">{orders.length}</p>
               </div>
@@ -97,7 +103,7 @@ export default async function DashboardPage() {
               href="/admin/orders"
               className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 transition-colors"
             >
-              <span>View all orders</span>
+              <span>Voir toutes les commandes</span>
               <ChevronRight className="size-3.5" />
             </Link>
           </div>
@@ -107,7 +113,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between bg-gradient-to-b from-[#f59e0b] to-[#b45309] p-4 text-white">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-amber-100">
-                  Pending Orders
+                  Commandes en attente
                 </p>
                 <p className="text-3xl font-black">{pendingOrders}</p>
               </div>
@@ -117,7 +123,7 @@ export default async function DashboardPage() {
               href="/admin/orders"
               className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-amber-800 hover:bg-amber-50 transition-colors"
             >
-              <span>Process pending</span>
+              <span>Traiter les commandes</span>
               <ChevronRight className="size-3.5" />
             </Link>
           </div>
@@ -127,7 +133,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between bg-gradient-to-b from-[#10b981] to-[#047857] p-4 text-white">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-100">
-                  Fragrances
+                  Parfums au catalogue
                 </p>
                 <p className="text-3xl font-black">{products.length}</p>
               </div>
@@ -137,7 +143,7 @@ export default async function DashboardPage() {
               href="/admin/products"
               className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-colors"
             >
-              <span>Catalogue items</span>
+              <span>Voir les références</span>
               <ChevronRight className="size-3.5" />
             </Link>
           </div>
@@ -147,7 +153,7 @@ export default async function DashboardPage() {
             <div className="flex items-center justify-between bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] p-4 text-white">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-purple-100">
-                  Total Bottles
+                  Unités en stock
                 </p>
                 <p className="text-3xl font-black">{stockUnits}</p>
               </div>
@@ -157,26 +163,26 @@ export default async function DashboardPage() {
               href="/admin/products"
               className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-purple-700 hover:bg-purple-50 transition-colors"
             >
-              <span>Inventory count</span>
+              <span>Gérer le stock</span>
               <ChevronRight className="size-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Inventory Notice Alert (2012 Classic Banner) */}
+        {/* Inventory Notice Alert */}
         {(lowStock > 0 || outOfStock > 0) && (
           <div className="flex items-center justify-between rounded border-2 border-amber-400 bg-[#fffbeb] p-3.5 text-xs font-bold text-amber-900 shadow-xs">
             <div className="flex items-center gap-2.5">
               <AlertCircle className="size-5 shrink-0 text-amber-600" />
               <span>
-                [INVENTORY WARNING] &nbsp;
+                [ALERTE STOCK] &nbsp;
                 {outOfStock > 0 && (
                   <span className="text-red-700 font-extrabold underline mr-2">
-                    {outOfStock} fragrance(s) OUT OF STOCK!
+                    {outOfStock} parfum(s) EN RUPTURE DE STOCK !
                   </span>
                 )}
                 {lowStock > 0 && (
-                  <span>{lowStock} fragrance(s) running low (≤ 5 units).</span>
+                  <span>{lowStock} parfum(s) en stock faible (≤ 5 unités).</span>
                 )}
               </span>
             </div>
@@ -184,12 +190,12 @@ export default async function DashboardPage() {
               href="/admin/products"
               className="rounded border border-amber-400 bg-white px-3 py-1 text-xs font-bold text-amber-900 shadow-2xs hover:bg-amber-100"
             >
-              Review Stock →
+              Vérifier le stock →
             </Link>
           </div>
         )}
 
-        {/* 2012 Era Main Grid: Recent Orders (2/3) + System / Quick Panel (1/3) */}
+        {/* Main Grid: Recent Orders + System Status */}
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Recent Orders Panel */}
           <div className="lg:col-span-2 overflow-hidden rounded border-2 border-slate-300 bg-white shadow-sm">
@@ -198,27 +204,27 @@ export default async function DashboardPage() {
               <div className="flex items-center gap-2">
                 <ShoppingBag className="size-4 text-slate-700" />
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Recent Customer Orders
+                  Commandes Clients Récentes
                 </h2>
               </div>
               <Link
                 href="/admin/orders"
                 className="rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-2xs hover:bg-slate-100"
               >
-                All Orders ({orders.length}) →
+                Toutes les commandes ({orders.length}) →
               </Link>
             </div>
 
-            {/* 2012 Era Orders Table */}
+            {/* Orders Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-slate-300 bg-slate-100 text-slate-700 font-bold uppercase text-[10px]">
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Order #</th>
+                    <th className="border-r border-slate-200 px-3 py-2 text-left">N° Commande</th>
                     <th className="border-r border-slate-200 px-3 py-2 text-left">Client</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">City</th>
+                    <th className="border-r border-slate-200 px-3 py-2 text-left">Ville</th>
                     <th className="border-r border-slate-200 px-3 py-2 text-left">Total</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Status</th>
+                    <th className="border-r border-slate-200 px-3 py-2 text-left">Statut</th>
                     <th className="px-3 py-2 text-center">Action</th>
                   </tr>
                 </thead>
@@ -226,7 +232,7 @@ export default async function DashboardPage() {
                   {recentOrders.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-10 text-center text-slate-400 font-medium">
-                        No orders recorded yet.
+                        Aucune commande enregistrée pour le moment.
                       </td>
                     </tr>
                   ) : (
@@ -261,7 +267,7 @@ export default async function DashboardPage() {
                                   : "border-blue-300 bg-blue-50 text-blue-800"
                               }`}
                             >
-                              {order.status}
+                              {STATUS_LABELS[order.status] || order.status}
                             </span>
                           </td>
                           <td className="px-3 py-2.5 text-center">
@@ -269,7 +275,7 @@ export default async function DashboardPage() {
                               href="/admin/orders"
                               className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-2xs hover:bg-slate-200"
                             >
-                              Details
+                              Détails
                             </Link>
                           </td>
                         </tr>
@@ -288,34 +294,34 @@ export default async function DashboardPage() {
               <div className="border-b-2 border-slate-300 bg-gradient-to-b from-[#fbfbfb] to-[#eceff1] px-4 py-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
                   <Server className="size-3.5 text-slate-600" />
-                  <span>System Diagnostics</span>
+                  <span>Diagnostics du Système</span>
                 </h3>
               </div>
               <div className="divide-y divide-slate-200 text-xs">
                 <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Storefront Status</span>
+                  <span className="font-semibold text-slate-600">État de la Boutique</span>
                   <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
                     <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Online
+                    En ligne
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Active Categories</span>
+                  <span className="font-semibold text-slate-600">Catégories Actives</span>
                   <span className="rounded bg-slate-100 border border-slate-300 px-2 py-0.5 font-bold font-mono text-slate-800">
-                    {categories.filter((c) => c.active).length} categories
+                    {categories.filter((c) => c.active).length} catégories
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Email Gateway (Resend)</span>
+                  <span className="font-semibold text-slate-600">Passerelle Email (Resend)</span>
                   <span className="inline-flex items-center gap-1 font-bold text-slate-700">
                     <Mail className="size-3 text-emerald-600" />
                     parfumodora.com
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Data Persistence</span>
+                  <span className="font-semibold text-slate-600">Persistance des Données</span>
                   <span className="font-mono text-[11px] font-bold text-slate-700">
-                    {process.env.USE_DEMO_DATA === "true" ? "JSON File Store" : "PostgreSQL"}
+                    {process.env.USE_DEMO_DATA === "true" ? "Fichiers JSON" : "PostgreSQL"}
                   </span>
                 </div>
               </div>
@@ -325,7 +331,7 @@ export default async function DashboardPage() {
             <div className="overflow-hidden rounded border-2 border-slate-300 bg-white shadow-sm">
               <div className="border-b-2 border-slate-300 bg-gradient-to-b from-[#fbfbfb] to-[#eceff1] px-4 py-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Quick Actions
+                  Actions Rapides
                 </h3>
               </div>
               <div className="p-3.5 space-y-2">
@@ -335,7 +341,7 @@ export default async function DashboardPage() {
                 >
                   <span className="flex items-center gap-2">
                     <Package className="size-4 text-[#d71920]" />
-                    <span>Manage Products & Pricing</span>
+                    <span>Gérer les produits & tarifs</span>
                   </span>
                   <span>→</span>
                 </Link>
@@ -345,7 +351,7 @@ export default async function DashboardPage() {
                 >
                   <span className="flex items-center gap-2">
                     <span className="text-sm">🏷️</span>
-                    <span>Manage Categories & Cloudinary</span>
+                    <span>Gérer les catégories & visuels</span>
                   </span>
                   <span>→</span>
                 </Link>
@@ -356,7 +362,7 @@ export default async function DashboardPage() {
                 >
                   <span className="flex items-center gap-2">
                     <ExternalLink className="size-4 text-blue-600" />
-                    <span>Open Live Storefront</span>
+                    <span>Ouvrir la boutique en ligne</span>
                   </span>
                   <span>↗</span>
                 </Link>

@@ -60,7 +60,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
         }
       } catch (err) {
         console.error("Add receiver error", err);
-        setToast({ ok: false, message: "Failed to add email receiver." });
+        setToast({ ok: false, message: "Impossible d'ajouter le destinataire email." });
       }
     });
   }
@@ -73,7 +73,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
           setReceivers((prev) =>
             prev.map((r) => (r.id === id ? { ...r, active: !r.active } : r))
           );
-          setToast({ ok: true, message: "Receiver status updated." });
+          setToast({ ok: true, message: "Statut du destinataire mis à jour." });
         } else {
           setToast({ ok: false, message: res.message });
         }
@@ -84,14 +84,14 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
   }
 
   function handleDelete(id: string, email: string) {
-    if (!confirm(`Remove ${email} from receiving order notifications?`)) return;
+    if (!confirm(`Supprimer ${email} de la liste des notifications de commande ?`)) return;
 
     startTransition(async () => {
       try {
         const res = await deleteNotificationReceiverAction(id);
         if (res.ok) {
           setReceivers((prev) => prev.filter((r) => r.id !== id));
-          setToast({ ok: true, message: `Removed ${email}.` });
+          setToast({ ok: true, message: `${email} a été supprimé.` });
         } else {
           setToast({ ok: false, message: res.message });
         }
@@ -111,7 +111,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       setToast({ ok: res.ok, message: res.message });
     } catch (err) {
       console.error("Test email error", err);
-      setToast({ ok: false, message: "Error triggering test email." });
+      setToast({ ok: false, message: "Erreur lors de l'envoi de l'email de test." });
     } finally {
       setIsTesting(null);
     }
@@ -146,35 +146,35 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="rounded-xl border border-black/10 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Email Service</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Service Email</span>
             <ShieldCheck className="size-4 text-emerald-600" />
           </div>
           <p className="mt-2 text-xl font-extrabold text-black">Resend.com</p>
           <div className="mt-2 flex items-center gap-1.5">
             <span className="inline-block size-2 rounded-full bg-emerald-500"></span>
-            <span className="text-xs text-emerald-700 font-semibold">API Key Connected</span>
+            <span className="text-xs text-emerald-700 font-semibold">Clé API Connectée</span>
           </div>
         </div>
 
         <div className="rounded-xl border border-black/10 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Active Receivers</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Destinataires Actifs</span>
             <Bell className="size-4 text-[#d71920]" />
           </div>
           <p className="mt-2 text-xl font-extrabold text-black">
-            {receivers.filter((r) => r.active).length} of {receivers.length}
+            {receivers.filter((r) => r.active).length} sur {receivers.length}
           </p>
-          <p className="mt-2 text-xs text-black/50">Will receive instant order alerts</p>
+          <p className="mt-2 text-xs text-black/50">Recevront les alertes instantanées de commande</p>
         </div>
 
         <div className="rounded-xl border border-black/10 bg-white p-5 shadow-xs sm:col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Order Dispatch</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-black/50">Envoi des Alertes</span>
             <Mail className="size-4 text-blue-600" />
           </div>
-          <p className="mt-2 text-xs font-semibold text-black">Instant Real-Time Alert</p>
+          <p className="mt-2 text-xs font-semibold text-black">Alerte Instantanée en Temps Réel</p>
           <p className="mt-1 text-[11px] text-black/55 leading-relaxed">
-            Includes customer name, WhatsApp contact, delivery address, ordered items, and order total.
+            Comprend le nom du client, le contact WhatsApp, l'adresse de livraison, les articles commandés et le total.
           </p>
         </div>
       </div>
@@ -183,37 +183,37 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       <div className="rounded-xl border border-black/10 bg-white p-6 shadow-xs space-y-4">
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wider text-black">
-            Add New Order Notification Receiver
+            Ajouter un destinataire de notification de commande
           </h2>
           <p className="mt-1 text-xs text-black/55">
-            Add store owner, partner, or logistics email addresses to receive notification whenever a customer places an order.
+            Ajoutez l'email du gérant, d'un associé ou de la logistique pour être notifié par email dès qu'un client passe une commande.
           </p>
         </div>
 
         <form onSubmit={handleAddReceiver} className="grid gap-3 sm:grid-cols-[1.5fr_1fr_auto]">
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1">
-              Email Address <span className="text-[#d71920]">*</span>
+              Adresse Email <span className="text-[#d71920]">*</span>
             </label>
             <input
               type="email"
               required
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
-              placeholder="e.g. owner@parfumodora.com"
+              placeholder="ex. contact@parfumodora.com"
               className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
             />
           </div>
 
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1">
-              Owner Name / Label <span className="text-black/40 font-normal">(Optional)</span>
+              Nom du responsable / Libellé <span className="text-black/40 font-normal">(Optionnel)</span>
             </label>
             <input
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              placeholder="e.g. Monir (Founder) or Warehouse"
+              placeholder="ex. Monir (Fondateur) ou Entrepôt"
               className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
             />
           </div>
@@ -225,7 +225,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
               className="h-10 w-full sm:w-auto bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold uppercase tracking-wider gap-1.5 px-5"
             >
               {isPending ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
-              <span>Add Receiver</span>
+              <span>Ajouter le destinataire</span>
             </Button>
           </div>
         </form>
@@ -235,15 +235,15 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-black/60">
-            Notification Receivers ({receivers.length})
+            Destinataires configurés ({receivers.length})
           </h3>
         </div>
 
         {receivers.length === 0 ? (
           <div className="rounded-xl border border-dashed border-black/15 bg-white p-12 text-center">
             <Mail className="mx-auto size-8 text-black/30" />
-            <p className="mt-2 text-xs font-semibold text-black/70">No receiver emails configured yet.</p>
-            <p className="mt-1 text-[11px] text-black/40">Add your email above to get notified of new orders.</p>
+            <p className="mt-2 text-xs font-semibold text-black/70">Aucun email de notification configuré pour le moment.</p>
+            <p className="mt-1 text-[11px] text-black/40">Ajoutez votre adresse email ci-dessus pour recevoir les nouvelles commandes.</p>
           </div>
         ) : (
           <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-xs">
@@ -269,17 +269,17 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
                         <span className="text-xs font-bold text-black">{rec.email}</span>
                         {rec.active ? (
                           <Badge className="bg-emerald-100 text-emerald-800 text-[9px] py-0 px-1.5">
-                            Active
+                            Actif
                           </Badge>
                         ) : (
                           <Badge variant="secondary" className="text-[9px] py-0 px-1.5">
-                            Inactive
+                            Inactif
                           </Badge>
                         )}
                       </div>
                       <p className="text-[11px] text-black/50">
-                        {rec.name || "Store Owner"} · Added on{" "}
-                        {new Date(rec.createdAt).toLocaleDateString("en-US", {
+                        {rec.name || "Responsable boutique"} · Ajouté le{" "}
+                        {new Date(rec.createdAt).toLocaleDateString("fr-FR", {
                           month: "short",
                           day: "numeric",
                           year: "numeric",
@@ -301,12 +301,12 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
                       {isTesting === rec.email ? (
                         <>
                           <Loader2 className="size-3 animate-spin text-[#d71920]" />
-                          <span>Sending…</span>
+                          <span>Envoi…</span>
                         </>
                       ) : (
                         <>
                           <Send className="size-3" />
-                          <span>Send Test</span>
+                          <span>Tester l'envoi</span>
                         </>
                       )}
                     </Button>
@@ -317,7 +317,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
                       size="sm"
                       onClick={() => handleToggleActive(rec.id)}
                       disabled={isPending}
-                      title={rec.active ? "Deactivate alerts for this email" : "Activate alerts for this email"}
+                      title={rec.active ? "Désactiver les alertes pour cet email" : "Activer les alertes pour cet email"}
                       className="h-8 text-[11px] text-black/60 hover:text-black"
                     >
                       {rec.active ? <Eye className="size-3.5 text-emerald-700" /> : <EyeOff className="size-3.5 text-amber-700" />}
@@ -329,7 +329,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
                       size="sm"
                       onClick={() => handleDelete(rec.id, rec.email)}
                       disabled={isPending}
-                      title="Delete receiver"
+                      title="Supprimer le destinataire"
                       className="h-8 text-black/40 hover:text-red-600"
                     >
                       <Trash2 className="size-3.5" />
@@ -346,9 +346,9 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       <div className="rounded-xl border border-blue-150 bg-blue-50/40 p-4 text-xs text-blue-900 flex gap-3">
         <Info className="size-4 text-blue-600 shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="font-bold">Resend Domain Notice</p>
+          <p className="font-bold">Information relative au domaine Resend</p>
           <p className="text-[11px] text-blue-800 leading-relaxed">
-            When using Resend with the default sandbox address (<code className="font-mono text-[10px] bg-blue-100 px-1 py-0.5 rounded">onboarding@resend.dev</code>), Resend delivers emails directly to the account owner&apos;s registered email. To deliver to any custom external email address, connect your verified custom domain (e.g. <code className="font-mono text-[10px] bg-blue-100 px-1 py-0.5 rounded">parfumodora.com</code>) inside your Resend dashboard.
+            Lors de l'utilisation de Resend avec l'adresse bac à sable par défaut (<code className="font-mono text-[10px] bg-blue-100 px-1 py-0.5 rounded">onboarding@resend.dev</code>), Resend délivre les emails directement à l'adresse enregistrée du compte. Pour envoyer vers n'importe quelle adresse personnalisée, associez votre nom de domaine vérifié (ex. <code className="font-mono text-[10px] bg-blue-100 px-1 py-0.5 rounded">parfumodora.com</code>) dans la console Resend.
           </p>
         </div>
       </div>

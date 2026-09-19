@@ -7,7 +7,6 @@ import {
   Pencil,
   Plus,
   Trash2,
-  X,
   Loader2,
   UploadCloud,
   CheckCircle2,
@@ -162,7 +161,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
   });
 
   function handleDelete(cat: StoreCategory) {
-    if (!confirm(`Delete category "${cat.name}"? Products in this category will become uncategorised.`)) return;
+    if (!confirm(`Supprimer la catégorie "${cat.name}" ? Les parfums associés deviendront non catégorisés.`)) return;
     startTransition(async () => {
       const res = await deleteCategory(cat.id);
       if (res.ok) setCategories((prev) => prev.filter((c) => c.id !== cat.id));
@@ -176,14 +175,14 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-            Categories
+            Catégories
           </h2>
           <p className="mt-1 text-xs text-slate-500">
-            Manage fragrance categories — upload Cloudinary cover images and customize names.
+            Gérez les catégories de parfums — importez des visuels Cloudinary et personnalisez les libellés.
           </p>
         </div>
         <Button onClick={openCreate} className="bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold h-9 px-4 rounded-lg shadow-xs cursor-pointer">
-          <Plus className="mr-1.5 size-3.5" /> Add Category
+          <Plus className="mr-1.5 size-3.5" /> Ajouter une catégorie
         </Button>
       </div>
 
@@ -208,12 +207,12 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
               ) : (
                 <div className="flex h-full flex-col items-center justify-center bg-radial from-white to-[#ede8df] text-black/25">
                   <span className="text-3xl font-extrabold uppercase">{cat.name.charAt(0)}</span>
-                  <span className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-black/35">No Image</span>
+                  <span className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-black/35">Sans image</span>
                 </div>
               )}
               {!cat.active && (
                 <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                  Hidden
+                  Masquée
                 </span>
               )}
               {cat.image?.includes("cloudinary.com") && (
@@ -228,7 +227,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
               <p className="truncate text-sm font-bold text-black">{cat.name}</p>
               <p className="text-[10px] text-black/40 font-mono mt-0.5">/{cat.slug}</p>
               {cat._count !== undefined && (
-                <p className="mt-1 text-[10px] text-black/50 font-medium">{cat._count.products} fragrances</p>
+                <p className="mt-1 text-[10px] text-black/50 font-medium">{cat._count.products} parfums</p>
               )}
             </div>
 
@@ -238,7 +237,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                 type="button"
                 onClick={() => openEdit(cat)}
                 className="rounded-full bg-white/95 p-2 shadow hover:bg-white text-black/80 hover:text-black cursor-pointer"
-                title="Edit Category"
+                title="Modifier la catégorie"
               >
                 <Pencil className="size-3.5" />
               </button>
@@ -247,7 +246,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                 onClick={() => handleDelete(cat)}
                 disabled={isPending}
                 className="rounded-full bg-white/95 p-2 shadow hover:bg-red-50 text-black/80 hover:text-red-600 cursor-pointer"
-                title="Delete Category"
+                title="Supprimer la catégorie"
               >
                 <Trash2 className="size-3.5" />
               </button>
@@ -257,7 +256,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
 
         {categories.length === 0 && (
           <div className="col-span-full rounded-lg border border-dashed border-black/15 p-12 text-center text-xs text-black/40">
-            No categories created yet. Click &quot;Add Category&quot; above to create your first category.
+            Aucune catégorie créée pour le moment. Cliquez sur « Ajouter une catégorie » ci-dessus.
           </div>
         )}
       </div>
@@ -278,14 +277,14 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                   {editing ? "✎" : "+"}
                 </span>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">
-                  {editing ? `Edit: ${editing.name}` : "Add Category"}
+                  {editing ? `Modifier : ${editing.name}` : "Ajouter une catégorie"}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={closePanel}
                 className="flex size-7 items-center justify-center rounded border border-slate-300 bg-white text-slate-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300 cursor-pointer shadow-2xs font-bold text-sm"
-                title="Close"
+                title="Fermer"
               >
                 ✕
               </button>
@@ -294,10 +293,10 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
             {/* Form */}
             <form onSubmit={onSubmit} className="flex flex-1 flex-col overflow-y-auto">
               <div className="space-y-5 px-5 py-5 overflow-y-auto">
-                <Field label="Category name *" error={errors.name?.message}>
+                <Field label="Nom de la catégorie *" error={errors.name?.message}>
                   <Input
                     {...register("name")}
-                    placeholder="e.g. Men, Women, Arabic, Gift sets…"
+                    placeholder="Ex. Hommes, Femmes, Oriental & Arabe, Coffrets…"
                     className="h-9 text-xs border-slate-300 bg-white shadow-inner font-semibold"
                     onChange={(e) => {
                       register("name").onChange(e);
@@ -306,21 +305,21 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                   />
                 </Field>
 
-                <Field label="Slug *" error={errors.slug?.message}>
-                  <Input {...register("slug")} placeholder="men" className="font-mono text-xs h-9 border-slate-300 bg-white shadow-inner" />
+                <Field label="Identifiant d'URL (Slug) *" error={errors.slug?.message}>
+                  <Input {...register("slug")} placeholder="hommes" className="font-mono text-xs h-9 border-slate-300 bg-white shadow-inner" />
                 </Field>
 
                 {/* Cloudinary Image Upload */}
                 <div className="space-y-2 rounded border border-slate-300 bg-[#fafafa] p-3.5 shadow-2xs">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold text-slate-800">Cover image (Cloudinary)</Label>
+                    <Label className="text-xs font-bold text-slate-800">Image de couverture (Cloudinary)</Label>
                     {currentImage && (
                       <button
                         type="button"
                         onClick={() => setValue("image", null, { shouldValidate: true })}
                         className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer"
                       >
-                        Remove image
+                        Supprimer l'image
                       </button>
                     )}
                   </div>
@@ -342,14 +341,14 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={currentImage}
-                            alt="Category preview"
+                            alt="Aperçu catégorie"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-700">
                             <CheckCircle2 className="size-3.5" />
-                            {currentImage.includes("cloudinary.com") ? "Cloudinary Verified" : "Image Selected"}
+                            {currentImage.includes("cloudinary.com") ? "Vérifié sur Cloudinary" : "Image sélectionnée"}
                           </div>
                           <p className="mt-0.5 truncate text-[10px] text-slate-500 font-mono">
                             {currentImage}
@@ -361,7 +360,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                               onClick={() => fileInputRef.current?.click()}
                               className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700 shadow-2xs hover:bg-slate-200 cursor-pointer"
                             >
-                              {isUploading ? "Uploading…" : "Change Image"}
+                              {isUploading ? "Téléversement…" : "Changer l'image"}
                             </button>
                             <a
                               href={currentImage}
@@ -369,7 +368,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                               rel="noreferrer"
                               className="inline-flex items-center text-[10px] font-bold text-slate-600 hover:text-black hover:underline"
                             >
-                              <ExternalLink className="mr-1 size-3" /> View
+                              <ExternalLink className="mr-1 size-3" /> Voir
                             </a>
                           </div>
                         </div>
@@ -387,7 +386,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                       {isUploading ? (
                         <div className="py-2 text-center">
                           <Loader2 className="mx-auto size-6 animate-spin text-[#d71920]" />
-                          <p className="mt-1.5 text-xs font-bold text-slate-800">Uploading to Cloudinary…</p>
+                          <p className="mt-1.5 text-xs font-bold text-slate-800">Téléversement vers Cloudinary en cours…</p>
                         </div>
                       ) : (
                         <>
@@ -395,10 +394,10 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                             <UploadCloud className="size-4.5" />
                           </div>
                           <p className="mt-1.5 text-xs font-bold text-slate-800">
-                            Upload image to Cloudinary
+                            Téléverser une image sur Cloudinary
                           </p>
                           <p className="text-[10px] text-slate-500">
-                            Click or drag and drop JPG, PNG, WebP
+                            Cliquez ou glissez-déposez un fichier JPG, PNG, WebP
                           </p>
                         </>
                       )}
@@ -420,10 +419,10 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                         onClick={() => setShowUrlInput(!showUrlInput)}
                         className="text-slate-600 hover:text-black hover:underline cursor-pointer font-medium"
                       >
-                        {showUrlInput ? "Hide direct URL" : "Enter direct URL"}
+                        {showUrlInput ? "Masquer l'URL directe" : "Saisir une URL directe"}
                       </button>
                       <div className="flex items-center gap-1 text-[10px] text-slate-500">
-                        <span>Presets:</span>
+                        <span>Préréglages :</span>
                         {PRESET_IMAGES.map((preset) => (
                           <button
                             key={preset.url}
@@ -441,7 +440,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                       <div className="mt-2">
                         <Input
                           {...register("image")}
-                          placeholder="https://res.cloudinary.com/… or /images/…"
+                          placeholder="https://res.cloudinary.com/… ou /images/…"
                           className="font-mono text-xs h-8 border-slate-300 bg-white shadow-inner"
                         />
                       </div>
@@ -449,17 +448,17 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                   </div>
                 </div>
 
-                <Field label="Sort order" error={errors.sortOrder?.message}>
+                <Field label="Ordre d'affichage" error={errors.sortOrder?.message}>
                   <Input {...register("sortOrder", { valueAsNumber: true })} type="number" min="0" className="h-9 border-slate-300 bg-white shadow-inner font-mono font-bold" />
                 </Field>
 
                 <label className="flex cursor-pointer items-center gap-2 rounded border border-slate-300 bg-white p-2.5 shadow-2xs hover:bg-slate-50">
                   <input {...register("active")} type="checkbox" defaultChecked className="size-4 accent-[#d71920]" />
-                  <span className="text-xs font-bold text-slate-800">Active (visible in store)</span>
+                  <span className="text-xs font-bold text-slate-800">Active (visible dans la boutique)</span>
                 </label>
               </div>
 
-              {/* 2012 Era Modal Footer */}
+              {/* Modal Footer */}
               <div className="flex items-center justify-between gap-4 border-t-2 border-slate-200 bg-[#f8f9fa] px-5 py-3.5 shadow-inner">
                 {toast ? (
                   <p className={`text-xs font-bold ${toast.ok ? "text-emerald-700" : "text-red-600"}`}>
@@ -474,7 +473,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                     onClick={closePanel}
                     className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-4 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-200 hover:border-slate-400 cursor-pointer"
                   >
-                    Cancel
+                    Annuler
                   </button>
                   <button
                     type="submit"
@@ -483,12 +482,12 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                   >
                     {isPending ? (
                       <>
-                        <Loader2 className="mr-1.5 size-3.5 animate-spin" /> Saving…
+                        <Loader2 className="mr-1.5 size-3.5 animate-spin" /> Enregistrement…
                       </>
                     ) : editing ? (
-                      "Save Changes"
+                      "Enregistrer les modifications"
                     ) : (
-                      "Create Category"
+                      "Créer la catégorie"
                     )}
                   </button>
                 </div>

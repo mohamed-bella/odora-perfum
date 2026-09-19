@@ -24,15 +24,15 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
     setError(null);
 
     if (!name.trim()) {
-      setError("Please enter your name.");
+      setError("Veuillez entrer votre nom.");
       return;
     }
     if (!whatsapp.trim() || whatsapp.trim().length < 8) {
-      setError("Please enter a valid WhatsApp number.");
+      setError("Veuillez entrer un numéro WhatsApp valide.");
       return;
     }
     if (!message.trim() || message.trim().length < 3) {
-      setError("Please describe the perfume you want us to source.");
+      setError("Veuillez décrire le parfum que vous souhaitez que nous trouvions.");
       return;
     }
 
@@ -54,7 +54,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
         }
       } catch (err) {
         console.error("Perfume request error", err);
-        setError("An unexpected error occurred. Please try again or message us on WhatsApp.");
+        setError("Une erreur inattendue est survenue. Veuillez réessayer ou nous contacter sur WhatsApp.");
       }
     });
   }
@@ -88,13 +88,13 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
           <div>
             <div className="flex items-center gap-1.5 text-[#d71920]">
               <Sparkles className="size-4" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Special Sourcing</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Recherche Sur-Mesure</span>
             </div>
             <h3 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-black">
-              Request a Perfume
+              Demander un Parfum
             </h3>
             <p className="mt-1 text-xs text-black/55">
-              Cannot find your signature scent? We source authentic bottles directly from certified stock at fair prices.
+              Vous ne trouvez pas votre fragrance préférée ? Nous trouvons pour vous des flacons authentiques directement auprès de nos stocks certifiés à prix juste.
             </p>
           </div>
           <button
@@ -105,7 +105,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
               handleResetAndClose();
             }}
             className="rounded-full p-1.5 text-black/40 hover:bg-black/5 hover:text-black cursor-pointer"
-            aria-label="Close dialog"
+            aria-label="Fermer"
           >
             <X className="size-5" />
           </button>
@@ -115,7 +115,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
         <div className="bg-[#faf8f5] px-6 py-3 border-b border-black/5 flex items-center gap-2.5 text-[11px] text-black/70">
           <ShieldCheck className="size-4 text-emerald-700 shrink-0" />
           <span>
-            <strong className="font-semibold text-black">Direct Stock Guarantee:</strong> 100% original flacons. Anti-reseller fair pricing direct to you.
+            <strong className="font-semibold text-black">Garantie Stock Direct :</strong> Flacons 100% originaux. Prix justes anti-spéculation directement pour vous.
           </span>
         </div>
 
@@ -127,7 +127,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                 <CheckCircle2 className="size-7" />
               </div>
               <div>
-                <h4 className="font-sans text-lg font-bold text-black">Request Received!</h4>
+                <h4 className="font-sans text-lg font-bold text-black">Demande bien reçue !</h4>
                 <p className="mt-2 text-xs text-black/60 leading-relaxed max-w-sm mx-auto">
                   {successInfo.message}
                 </p>
@@ -142,10 +142,10 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                     className="inline-flex items-center justify-center gap-2 rounded bg-[#25D366] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#1EBE5D] transition-colors"
                   >
                     <MessageCircle className="size-4" />
-                    Open in WhatsApp
+                    Ouvrir sur WhatsApp
                   </a>
                   <p className="mt-2 text-[10px] text-black/40">
-                    Get an instant quote and real-time inventory check on WhatsApp
+                    Obtenez une confirmation immédiate du prix et des disponibilités sur WhatsApp
                   </p>
                 </div>
               )}
@@ -156,7 +156,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                   onClick={handleResetAndClose}
                   className="text-xs font-medium text-black/50 hover:text-black cursor-pointer"
                 >
-                  Close this window
+                  Fermer cette fenêtre
                 </button>
               </div>
             </div>
@@ -171,14 +171,14 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
               {/* Full Name */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  Your Full Name <span className="text-[#d71920]">*</span>
+                  Votre nom complet <span className="text-[#d71920]">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Yassine Bennani"
+                  placeholder="ex: Yassine Bennani"
                   className="mt-1.5 h-10 w-full rounded border border-black/15 bg-white px-3.5 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black"
                 />
               </div>
@@ -186,7 +186,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
               {/* WhatsApp Number */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  WhatsApp Phone Number <span className="text-[#d71920]">*</span>
+                  Numéro de téléphone WhatsApp <span className="text-[#d71920]">*</span>
                 </label>
                 <input
                   type="tel"
@@ -197,28 +197,28 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                   className="mt-1.5 h-10 w-full rounded border border-black/15 bg-white px-3.5 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black"
                 />
                 <p className="mt-1 text-[10px] text-black/40">
-                  We will contact you via WhatsApp with price confirmation and batch availability.
+                  Nous vous contacterons sur WhatsApp pour confirmer le prix et le numéro de lot.
                 </p>
               </div>
 
               {/* Perfume Details */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  Perfume Name & Details <span className="text-[#d71920]">*</span>
+                  Nom du parfum & Détails <span className="text-[#d71920]">*</span>
                 </label>
                 <textarea
                   required
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="e.g. Dior Sauvage Elixir 100ml, Tom Ford Ombré Leather, or Creed Aventus..."
+                  placeholder="ex: Dior Sauvage Elixir 100ml, Tom Ford Ombré Leather, ou Creed Aventus..."
                   className="mt-1.5 w-full rounded border border-black/15 bg-white p-3 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black resize-none"
                 />
               </div>
 
               {/* Anti-reseller disclaimer */}
               <p className="text-[10px] text-black/45 italic">
-                * Odora reserves stock exclusively for individual consumers and personal enjoyment. Bulk reseller orders are restricted.
+                * Odora réserve ses stocks exclusivement aux particuliers et aux passionnés. Les commandes en gros destinées à la revente sont systématiquement annulées.
               </p>
 
               {/* Buttons */}
@@ -228,7 +228,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                   onClick={handleResetAndClose}
                   className="h-10 rounded border border-black/15 px-4 text-xs font-semibold text-black/70 hover:bg-black/5 transition-colors cursor-pointer"
                 >
-                  Cancel
+                  Annuler
                 </button>
                 <button
                   type="submit"
@@ -238,12 +238,12 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
                   {isPending ? (
                     <>
                       <Loader2 className="size-3.5 animate-spin" />
-                      Sending Request…
+                      Envoi en cours…
                     </>
                   ) : (
                     <>
                       <Send className="size-3.5" />
-                      Send Perfume Request
+                      Envoyer la Demande
                     </>
                   )}
                 </button>

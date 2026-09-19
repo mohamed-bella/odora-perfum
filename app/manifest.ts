@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ODORA Admin & Boutique",
+    name: "ODORA Administration & Boutique",
     short_name: "ODORA Admin",
-    description: "ODORA Luxury Fragrance Dashboard & Store Control Panel",
+    description: "ODORA Haute Parfumerie · Tableau de bord et gestion de boutique",
     start_url: "/admin",
     display: "standalone",
     background_color: "#f3f4f6",

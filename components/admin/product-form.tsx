@@ -141,14 +141,14 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
       }}
     >
       <div className="relative my-auto flex w-full max-w-3xl flex-col max-h-[92vh] rounded-lg border-2 border-slate-400 bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        {/* 2012 Era Modal Header */}
+        {/* Modal Header */}
         <div className="flex items-center justify-between border-b-2 border-slate-300 bg-gradient-to-b from-[#fdfdfd] to-[#eceff1] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span className="flex size-6 items-center justify-center rounded bg-[#d71920] text-xs font-bold text-white shadow-2xs">
               {isEdit ? "✎" : "+"}
             </span>
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">
-              {isEdit ? `Edit: ${product!.name}` : "Add New Product"}
+              {isEdit ? `Modifier : ${product!.name}` : "Ajouter un nouveau produit"}
             </h2>
           </div>
           <button
@@ -159,7 +159,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
               onClose();
             }}
             className="flex size-7 items-center justify-center rounded border border-slate-300 bg-white text-slate-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300 cursor-pointer shadow-2xs font-bold text-sm"
-            title="Close"
+            title="Fermer"
           >
             ✕
           </button>
@@ -170,18 +170,18 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
           <div className="space-y-5 px-5 py-5 overflow-y-auto">
 
             {/* — Section: Identity — */}
-            <Section title="Identity">
-              <Field label="Product name *" error={errors.name?.message}>
+            <Section title="Identité">
+              <Field label="Nom du produit *" error={errors.name?.message}>
                 <Input
                   {...register("name")}
-                  placeholder="e.g. Velours Noir"
+                  placeholder="Ex. Velours Noir"
                   className="border-slate-300 bg-white shadow-inner font-medium"
                 />
               </Field>
             </Section>
 
             {/* — Section: Category — */}
-            <Section title="Category">
+            <Section title="Catégorie">
               <Controller
                 name="categoryId"
                 control={control}
@@ -192,7 +192,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                       onChange={(e) => field.onChange(e.target.value || null)}
                       className="h-10 w-full appearance-none rounded border border-slate-300 bg-white pl-3 pr-8 text-xs font-semibold outline-none focus:border-blue-500 shadow-xs"
                     >
-                      <option value="">No category (Unassigned)</option>
+                      <option value="">Aucune catégorie (Non assignée)</option>
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.name}
@@ -214,7 +214,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                   <RichTextEditor
                     value={field.value}
                     onChange={field.onChange}
-                    placeholder="Write a rich product description…"
+                    placeholder="Rédigez une description détaillée du parfum…"
                     minHeight="180px"
                   />
                 )}
@@ -223,8 +223,8 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             </Section>
 
             {/* — Section: Gallery — */}
-            <Section title="Gallery">
-              <p className="mb-3 text-[11px] text-slate-500">First image is the cover. Drag to reorder.</p>
+            <Section title="Galerie de visuels">
+              <p className="mb-3 text-[11px] text-slate-500">La première image est la couverture. Glissez pour réordonner.</p>
               <Controller
                 name="images"
                 control={control}
@@ -235,12 +235,12 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             </Section>
 
             {/* — Section: Pricing & Inventory — */}
-            <Section title="Pricing & Inventory">
+            <Section title="Tarifs & Inventaire">
               <div className="grid gap-3.5 sm:grid-cols-3">
-                <Field label="Price (MAD) *" error={errors.price?.message}>
+                <Field label="Prix (MAD) *" error={errors.price?.message}>
                   <Input {...register("price", { valueAsNumber: true })} type="number" min="1" step="0.01" className="border-slate-300 bg-white shadow-inner font-mono font-bold" />
                 </Field>
-                <Field label="Compare-at price" error={errors.compareAtPrice?.message}>
+                <Field label="Prix d'origine (barré)" error={errors.compareAtPrice?.message}>
                   <Input
                     {...register("compareAtPrice", {
                       setValueAs: (v) => (v === "" || v === null ? null : Number(v)),
@@ -248,7 +248,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                     type="number"
                     min="1"
                     step="0.01"
-                    placeholder="Optional"
+                    placeholder="Optionnel"
                     className="border-slate-300 bg-white shadow-inner font-mono"
                   />
                 </Field>
@@ -257,7 +257,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                 </Field>
               </div>
               <div className="mt-3.5">
-                <Field label="Size" error={errors.size?.message}>
+                <Field label="Contenance / Format" error={errors.size?.message}>
                   <Controller
                     name="size"
                     control={control}
@@ -278,9 +278,8 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
               </div>
             </Section>
 
-
             {/* — Section: Flags — */}
-            <Section title="Visibility & Promotion">
+            <Section title="Visibilité & Promotion">
               <div className="flex flex-wrap gap-6 pt-1">
                 <Controller
                   name="featured"
@@ -293,7 +292,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                         onChange={field.onChange}
                         className="size-4 accent-[#d71920]"
                       />
-                      <span className="text-xs font-bold text-slate-800">Featured product</span>
+                      <span className="text-xs font-bold text-slate-800">Produit en vedette</span>
                     </label>
                   )}
                 />
@@ -308,7 +307,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                         onChange={field.onChange}
                         className="size-4 accent-[#d71920]"
                       />
-                      <span className="text-xs font-bold text-slate-800">Active (visible in store)</span>
+                      <span className="text-xs font-bold text-slate-800">Actif (visible dans la boutique)</span>
                     </label>
                   )}
                 />
@@ -316,7 +315,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             </Section>
           </div>
 
-          {/* 2012 Era Modal Footer */}
+          {/* Modal Footer */}
           <div className="flex items-center justify-between gap-4 border-t-2 border-slate-200 bg-[#f8f9fa] px-5 py-3.5 shadow-inner">
             {toast ? (
               <p className={`text-xs font-bold ${toast.ok ? "text-emerald-700" : "text-red-600"}`}>
@@ -335,7 +334,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
                 }}
                 className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-4 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-200 hover:border-slate-400 cursor-pointer"
               >
-                Cancel
+                Annuler
               </button>
               <button
                 type="submit"
@@ -344,12 +343,12 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
               >
                 {isPending ? (
                   <>
-                    <Loader2 className="size-3.5 animate-spin" /> Saving…
+                    <Loader2 className="size-3.5 animate-spin" /> Enregistrement…
                   </>
                 ) : isEdit ? (
-                  "Save Changes"
+                  "Enregistrer les modifications"
                 ) : (
-                  "Create Product"
+                  "Créer le produit"
                 )}
               </button>
             </div>

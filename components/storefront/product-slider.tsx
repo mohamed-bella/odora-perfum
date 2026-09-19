@@ -133,7 +133,7 @@ export function ProductSlider({
             href={viewAllHref}
             className="group inline-flex items-center gap-2.5 rounded-full border-2 border-black bg-white px-7 py-3 text-xs font-extrabold uppercase tracking-[0.15em] text-black shadow-xs transition-all hover:bg-black hover:text-white hover:shadow-md active:scale-98"
           >
-            <span>{viewAllLabel ?? `View all in ${title}`}</span>
+            <span>{viewAllLabel ?? `Tout voir dans ${title}`}</span>
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

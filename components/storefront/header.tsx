@@ -19,7 +19,7 @@ export function Header() {
           <div className="page-shell flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.14em] text-white/80">
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-3.5 text-[#d71920]" />
-              <span>Direct Stock · 100% Original Perfumes · Anti-Reseller Fair Prices</span>
+              <span>Stock Direct · Parfums 100% Originaux · Prix Justes Sans Intermédiaires</span>
             </div>
             <div className="hidden sm:flex items-center gap-4 text-white/70">
               <a
@@ -30,7 +30,7 @@ export function Header() {
                 contact@parfumodora.com
               </a>
               <span className="text-white/30">|</span>
-              <span>Free Delivery in Morocco over 700 MAD</span>
+              <span>Livraison gratuite au Maroc dès 700 MAD</span>
             </div>
           </div>
         </div>
@@ -42,24 +42,24 @@ export function Header() {
             <Link
               href="/"
               className="grid h-[46px] w-[74px] place-items-center bg-[#d71920] text-white shadow-xs transition-transform hover:scale-[1.02]"
-              aria-label="ODORA home"
+              aria-label="Accueil ODORA"
             >
               <span className="display-title text-xl font-bold tracking-[0.12em]">ODORA</span>
             </Link>
 
             {/* Desktop Simple Navigation */}
-            <nav className="hidden items-center gap-7 text-[11px] font-bold uppercase tracking-[0.16em] lg:flex" aria-label="Main navigation">
+            <nav className="hidden items-center gap-7 text-[11px] font-bold uppercase tracking-[0.16em] lg:flex" aria-label="Navigation principale">
               <Link href="/store" className="text-black/80 hover:text-[#d71920] transition-colors">
-                All Perfumes
+                Tous les parfums
               </Link>
-              <Link href="/store?category=cat-women" className="text-black/80 hover:text-[#d71920] transition-colors">
-                Women
+              <Link href="/store?category=women" className="text-black/80 hover:text-[#d71920] transition-colors">
+                Femmes
               </Link>
-              <Link href="/store?category=cat-men" className="text-black/80 hover:text-[#d71920] transition-colors">
-                Men
+              <Link href="/store?category=men" className="text-black/80 hover:text-[#d71920] transition-colors">
+                Hommes
               </Link>
               <Link href="/authenticity" className="text-black/80 hover:text-[#d71920] transition-colors flex items-center gap-1">
-                <span>Authenticity</span>
+                <span>Authenticité</span>
                 <span className="rounded-full bg-emerald-100 text-emerald-800 px-1.5 py-0.2 text-[8px] font-semibold">100%</span>
               </Link>
               <Link href="/contact" className="text-black/80 hover:text-[#d71920] transition-colors">
@@ -70,14 +70,14 @@ export function Header() {
 
           {/* Right Section: CTA Button + Cart + Mobile Hamburger */}
           <div className="flex items-center gap-3">
-            {/* Prominent CTA Button: "Request a Perfume" */}
+            {/* Prominent CTA Button: "Demander un parfum" */}
             <button
               type="button"
               onClick={() => setRequestModalOpen(true)}
               className="group flex items-center gap-2 rounded-full border border-black/15 bg-[#faf8f5] px-4 py-2 text-xs font-bold uppercase tracking-wider text-black shadow-xs transition-all hover:border-[#d71920] hover:bg-[#d71920] hover:text-white cursor-pointer"
             >
               <Sparkles className="size-3.5 text-[#d71920] transition-colors group-hover:text-white" />
-              <span>Request a Perfume</span>
+              <span>Demander un parfum</span>
             </button>
 
             {/* Shopping Cart Indicator */}
@@ -88,7 +88,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-black lg:hidden cursor-pointer"
-              aria-label="Toggle navigation menu"
+              aria-label="Ouvrir le menu de navigation"
             >
               {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -104,36 +104,36 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >
-                All Perfumes
+                Tous les parfums
               </Link>
               <Link
-                href="/store?category=cat-women"
+                href="/store?category=women"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >
-                Women&apos;s Collection
+                Collection Femme
               </Link>
               <Link
-                href="/store?category=cat-men"
+                href="/store?category=men"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >
-                Men&apos;s Collection
+                Collection Homme
               </Link>
               <Link
                 href="/authenticity"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920] flex items-center justify-between"
               >
-                <span>Authenticity & Direct Stock</span>
-                <span className="rounded bg-emerald-100 px-2 py-0.5 text-[9px] text-emerald-800">Guaranteed</span>
+                <span>Authenticité & Stock Direct</span>
+                <span className="rounded bg-emerald-100 px-2 py-0.5 text-[9px] text-emerald-800">Garantie</span>
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >
-                Contact Us
+                Nous contacter
               </Link>
             </nav>
 
@@ -147,7 +147,7 @@ export function Header() {
                 className="flex w-full items-center justify-center gap-2 rounded bg-[#d71920] py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xs"
               >
                 <Sparkles className="size-4" />
-                Request a Perfume
+                Demander un parfum
               </button>
 
               <div className="text-center pt-2 text-[11px] text-black/50">

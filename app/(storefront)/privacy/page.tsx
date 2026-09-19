@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | ODORA Parfums",
+  title: "Politique de Confidentialité | ODORA Parfums",
   description:
-    "ODORA Parfums privacy policy. How we handle your personal information, secure delivery details, and respect consumer privacy under Moroccan and international standards.",
+    "Politique de confidentialité de ODORA Parfums. Gestion de vos données personnelles, sécurité des livraisons et respect de la vie privée selon la loi marocaine 09-08.",
 };
 
 export default function PrivacyPage() {
@@ -14,12 +14,12 @@ export default function PrivacyPage() {
       {/* Header */}
       <section className="border-b border-black/10 bg-white py-14 sm:py-16">
         <div className="page-shell max-w-3xl">
-          <p className="eyebrow text-[#d71920]">Legal & Compliance</p>
+          <p className="eyebrow text-[#d71920]">Mentions Légales & Conformité</p>
           <h1 className="display-title mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Privacy Policy
+            Politique de Confidentialité
           </h1>
           <p className="mt-3 text-xs sm:text-sm text-black/60">
-            Last revised: September 2026 · ODORA Parfums (Casablanca, Morocco)
+            Dernière mise à jour : Septembre 2026 · ODORA Parfums (Casablanca, Maroc)
           </p>
         </div>
       </section>
@@ -30,31 +30,31 @@ export default function PrivacyPage() {
           
           {/* Introduction */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">1. Overview and Commitment</h2>
+            <h2 className="font-sans text-xl font-bold text-black">1. Aperçu & Engagement</h2>
             <p>
-              ODORA Parfums (&quot;ODORA&quot;, &quot;we&quot;, &quot;our&quot;) values your trust above all. We are dedicated to providing 100% original, luxury fragrances through direct stock channels across Morocco. As part of our customer-first model, we treat your personal data with uncompromising confidentiality and security.
+              ODORA Parfums (« ODORA », « nous », « notre ») accorde une importance primordiale à votre confiance. Nous nous engageons à fournir des parfums de luxe 100% authentiques via des circuits directs d'approvisionnement au Maroc. Dans ce cadre, nous traitons vos données personnelles avec une stricte confidentialité et sécurité.
             </p>
             <p>
-              This Privacy Policy explains how your information is collected, utilized, and guarded when visiting{" "}
-              <Link href="/" className="font-semibold text-black underline">parfumodora.com</Link> or ordering products from our catalogue.
+              Cette politique explique comment vos données sont collectées, utilisées et protégées lorsque vous visitez{" "}
+              <Link href="/" className="font-semibold text-black underline">parfumodora.com</Link> ou commandez sur notre catalogue.
             </p>
           </div>
 
           {/* Data Collected */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">2. Information We Collect</h2>
+            <h2 className="font-sans text-xl font-bold text-black">2. Informations Collectées</h2>
             <p>
-              We only collect data strictly necessary to fulfill your fragrance order, verify authenticity requests, and coordinate delivery:
+              Nous collectons uniquement les données strictement nécessaires à l'acheminement de votre commande, à la vérification de vos demandes et à la coordination de la livraison :
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong>Order & Delivery Data:</strong> Your full name, delivery address, city, and mobile / WhatsApp telephone number required by our courier partner to deliver your parcel.
+                <strong>Données de commande & de livraison :</strong> Nom complet, adresse précise, ville et numéro de téléphone mobile / WhatsApp indispensables à nos transporteurs partenaires pour assurer la livraison.
               </li>
               <li>
-                <strong>Communication Records:</strong> Correspondence submitted via our contact forms, perfume request inquiries, or emails directed to <a href="mailto:contact@parfumodora.com" className="font-semibold text-[#d71920]">contact@parfumodora.com</a>.
+                <strong>Correspondances :</strong> Échanges transmis via nos formulaires de contact, demandes de parfums ou emails adressés à <a href="mailto:contact@parfumodora.com" className="font-semibold text-[#d71920]">contact@parfumodora.com</a>.
               </li>
               <li>
-                <strong>Technical Diagnostics:</strong> Standard non-identifying server logs (IP address, browser type, page visits) utilized solely for website security, bot mitigation, and anti-reseller abuse prevention.
+                <strong>Données techniques de navigation :</strong> Journaux serveurs anonymisés (adresse IP, type de navigateur, pages visitées) utilisés exclusivement pour la sécurité de la boutique, la prévention des fraudes et la lutte contre les robots d'achats spéculatifs.
               </li>
             </ul>
           </div>
@@ -63,32 +63,32 @@ export default function PrivacyPage() {
           <div className="rounded-lg border border-black/10 bg-white p-5 space-y-2">
             <div className="flex items-center gap-2 text-[#d71920] font-bold">
               <ShieldCheck className="size-4" />
-              <span>Anti-Reseller Verification Notice</span>
+              <span>Notification de Vérification Anti-Revendeurs</span>
             </div>
             <p className="text-xs text-black/70">
-              Because ODORA provides genuine stock at fair direct pricing, we actively monitor high-frequency bulk order attempts. Order details may be verified to prevent unauthorized automated bots, black-market hoarding, and predatory reselling.
+              Parce qu'ODORA propose des flacons authentiques à prix direct équitable, nous surveillons activement les tentatives d'achats massifs à visée spéculative. Les informations de commande peuvent faire l'objet de vérifications pour contrer les robots automatisés et le détournement de stocks.
             </p>
           </div>
 
           {/* How We Use Your Data */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">3. How Your Information is Used</h2>
-            <p>Your data is processed strictly for the following purposes:</p>
+            <h2 className="font-sans text-xl font-bold text-black">3. Utilisation de Vos Données</h2>
+            <p>Vos informations sont traitées exclusivement pour les finalités suivantes :</p>
             <div className="grid gap-3 sm:grid-cols-2 pt-2">
               <div className="rounded border border-black/8 bg-white p-4">
                 <p className="font-bold text-black flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-emerald-600" /> Order Dispatch
+                  <CheckCircle2 className="size-3.5 text-emerald-600" /> Expédition des Commandes
                 </p>
                 <p className="mt-1 text-xs text-black/60">
-                  Coordinating fast door-to-door delivery with local couriers across Moroccan cities.
+                  Coordination de la livraison rapide à domicile avec nos transporteurs partenaires partout au Maroc.
                 </p>
               </div>
               <div className="rounded border border-black/8 bg-white p-4">
                 <p className="font-bold text-black flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-emerald-600" /> Customer Support
+                  <CheckCircle2 className="size-3.5 text-emerald-600" /> Service Clientèle
                 </p>
                 <p className="mt-1 text-xs text-black/60">
-                  Responding to fragrance requests, batch checks, and status updates on WhatsApp.
+                  Réponses à vos demandes de parfums, vérification des numéros de lot et suivi de livraison sur WhatsApp.
                 </p>
               </div>
             </div>
@@ -96,28 +96,28 @@ export default function PrivacyPage() {
 
           {/* Never Sold */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">4. No Commercial Sale of Customer Data</h2>
+            <h2 className="font-sans text-xl font-bold text-black">4. Aucune Cession Commerciale de Données</h2>
             <p>
-              We <strong>never sell, rent, or trade your personal information</strong> to third-party marketing companies, advertisers, or data brokers. Your information is shared only with certified Moroccan logistics couriers solely to complete physical delivery.
+              Nous <strong>ne vendons, ne louons et ne cédons en aucun cas vos informations personnelles</strong> à des régies publicitaires ou à des tiers. Vos données sont exclusivement partagées avec nos transporteurs agréés au Maroc dans le seul but d'effectuer la livraison physique.
             </p>
           </div>
 
           {/* Security */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">5. Data Security</h2>
+            <h2 className="font-sans text-xl font-bold text-black">5. Sécurité des Données</h2>
             <p>
-              We implement industry-standard SSL encryption and secure databases to protect your sensitive records against unauthorized access, loss, or alteration.
+              Nous appliquons les protocoles de chiffrement SSL standard et des bases de données sécurisées afin de prémunir vos informations contre tout accès non autorisé, perte ou altération.
             </p>
           </div>
 
           {/* Your Rights */}
           <div className="space-y-3">
-            <h2 className="font-sans text-xl font-bold text-black">6. Your Rights</h2>
+            <h2 className="font-sans text-xl font-bold text-black">6. Vos Droits (Loi 09-08)</h2>
             <p>
-              Under applicable data protection legislation (including Moroccan Law No. 09-08), you maintain the right to access, rectify, or request deletion of your personal records at any time.
+              Conformément à la législation applicable relative à la protection des données personnelles (notamment la loi marocaine n° 09-08), vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles à tout moment.
             </p>
             <p>
-              To exercise your rights or ask questions, email us directly at{" "}
+              Pour exercer vos droits ou pour toute question, écrivez-nous directement à{" "}
               <a href="mailto:contact@parfumodora.com" className="font-semibold text-[#d71920] underline">
                 contact@parfumodora.com
               </a>.

@@ -4,7 +4,7 @@ import { OrdersManager } from "@/components/admin/orders-manager";
 import { getOrders } from "@/lib/db/orders";
 
 export const metadata: Metadata = {
-  title: "Orders Management · ODORA Admin",
+  title: "Gestion des Commandes · ODORA Admin",
 };
 
 export const dynamic = "force-dynamic";
@@ -18,10 +18,10 @@ export default async function AdminOrdersPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-              Orders ({orders.length})
+              Commandes ({orders.length})
             </h1>
             <p className="mt-1 text-xs text-slate-500">
-              Track COD customer orders, manage status, and contact clients directly.
+              Suivez les commandes avec paiement à la livraison, gérez les statuts et contactez directement les clients.
             </p>
           </div>
         </div>

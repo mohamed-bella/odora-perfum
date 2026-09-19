@@ -99,11 +99,12 @@ function buildStoreProduct(id: string, slug: string, data: Omit<ProductInput, "i
 
 export async function createProduct(input: ProductInput): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired. Please log in again." };
+  if (!session) return { ok: false, message: "Votre session a expiré. Veuillez vous reconnecter." };
 
   const parsed = productSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid data." };
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Données invalides." };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { id: _id, ...data } = parsed.data;
   const uniqueSlug = await generateUniqueSlug(data.name);
 
@@ -111,17 +112,10 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
     const product = buildStoreProduct(`prod-${Date.now()}`, uniqueSlug, data, data.categoryId ?? null);
     upsertPreviewProduct(product);
     revalidateAll();
-    return { ok: true, message: "Fragrance created.", product };
+    return { ok: true, message: "Parfum créé avec succès.", product };
   }
 
   try {
-    // Resolve category name for snapshot
-    let categoryName: string | null = null;
-    if (data.categoryId) {
-      const cat = await db.category.findUnique({ where: { id: data.categoryId }, select: { name: true } });
-      categoryName = cat?.name ?? null;
-    }
-
     const created = await db.product.create({
       data: {
         slug: uniqueSlug,
@@ -147,7 +141,7 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
     const imgs = created.images.length ? created.images : ["/images/odora-bottle-real.png"];
     return {
       ok: true,
-      message: "Fragrance created.",
+      message: "Parfum créé avec succès.",
       product: {
         id: created.id,
         slug: created.slug,
@@ -171,17 +165,18 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
     };
   } catch (err) {
     console.error("Product creation failed", err);
-    return { ok: false, message: "Could not create the product. Check that the slug is unique." };
+    return { ok: false, message: "Impossible de créer le parfum. Vérifiez que le slug est unique." };
   }
 }
 
 export async function updateProduct(productId: string, input: ProductInput): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré." };
 
   const parsed = productSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid data." };
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Données invalides." };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { id: _id, ...data } = parsed.data;
   const uniqueSlug = await generateUniqueSlug(data.name, productId);
 
@@ -189,7 +184,7 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
     const product = buildStoreProduct(productId, uniqueSlug, data, data.categoryId ?? null);
     upsertPreviewProduct(product);
     revalidateAll();
-    return { ok: true, message: `Updated "${data.name}" successfully.`, product };
+    return { ok: true, message: `"${data.name}" mis à jour avec succès.`, product };
   }
 
   try {
@@ -219,7 +214,7 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
     const imgs = updated.images.length ? updated.images : ["/images/odora-bottle-real.png"];
     return {
       ok: true,
-      message: `Updated "${updated.name}" successfully.`,
+      message: `"${updated.name}" mis à jour avec succès.`,
       product: {
         id: updated.id,
         slug: updated.slug,
@@ -243,92 +238,92 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
     };
   } catch (err) {
     console.error("Product update failed", err);
-    return { ok: false, message: "Could not update the fragrance." };
+    return { ok: false, message: "Impossible de mettre à jour le parfum." };
   }
 }
 
 export async function deleteProduct(productId: string): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     deletePreviewProduct(productId);
     revalidateAll();
-    return { ok: true, message: "Fragrance deleted." };
+    return { ok: true, message: "Parfum supprimé." };
   }
 
   try {
     await db.product.delete({ where: { id: productId } });
     revalidateAll();
-    return { ok: true, message: "Fragrance deleted." };
+    return { ok: true, message: "Parfum supprimé." };
   } catch (err) {
     console.error("Delete failed", err);
-    return { ok: false, message: "Could not delete this fragrance." };
+    return { ok: false, message: "Impossible de supprimer ce parfum." };
   }
 }
 
 export async function quickUpdateStock(productId: string, newStock: number): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré." };
 
   const validStock = Math.max(0, Math.floor(newStock));
 
   if (process.env.USE_DEMO_DATA === "true") {
     updatePreviewStock(productId, validStock);
     revalidateAll();
-    return { ok: true, message: `Stock updated to ${validStock}.` };
+    return { ok: true, message: `Stock mis à jour à ${validStock}.` };
   }
 
   try {
     await db.product.update({ where: { id: productId }, data: { stock: validStock } });
     revalidateAll();
-    return { ok: true, message: `Stock updated to ${validStock}.` };
+    return { ok: true, message: `Stock mis à jour à ${validStock}.` };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not update stock." };
+    return { ok: false, message: "Impossible de mettre à jour le stock." };
   }
 }
 
 export async function toggleProductFeatured(productId: string): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     togglePreviewFeatured(productId);
     revalidateAll();
-    return { ok: true, message: "Featured status updated." };
+    return { ok: true, message: "Statut en vedette mis à jour." };
   }
 
   try {
     const current = await db.product.findUnique({ where: { id: productId }, select: { featured: true } });
-    if (!current) return { ok: false, message: "Product not found." };
+    if (!current) return { ok: false, message: "Produit introuvable." };
     await db.product.update({ where: { id: productId }, data: { featured: !current.featured } });
     revalidateAll();
-    return { ok: true, message: "Featured status updated." };
+    return { ok: true, message: "Statut en vedette mis à jour." };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not toggle featured state." };
+    return { ok: false, message: "Impossible de modifier la mise en vedette." };
   }
 }
 
 export async function toggleProductActive(productId: string): Promise<ProductActionResult> {
   const session = await getAdminSession();
-  if (!session) return { ok: false, message: "Your session has expired." };
+  if (!session) return { ok: false, message: "Votre session a expiré." };
 
   if (process.env.USE_DEMO_DATA === "true") {
     togglePreviewActive(productId);
     revalidateAll();
-    return { ok: true, message: "Active status updated." };
+    return { ok: true, message: "Statut d'activation mis à jour." };
   }
 
   try {
     const current = await db.product.findUnique({ where: { id: productId }, select: { active: true } });
-    if (!current) return { ok: false, message: "Product not found." };
+    if (!current) return { ok: false, message: "Produit introuvable." };
     await db.product.update({ where: { id: productId }, data: { active: !current.active } });
     revalidateAll();
-    return { ok: true, message: "Active status updated." };
+    return { ok: true, message: "Statut d'activation mis à jour." };
   } catch (err) {
     console.error(err);
-    return { ok: false, message: "Could not toggle active state." };
+    return { ok: false, message: "Impossible de modifier l'état actif." };
   }
 }

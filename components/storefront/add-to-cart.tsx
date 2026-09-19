@@ -30,7 +30,7 @@ export function AddToCart({ product, compact = false }: { product: StoreProduct;
       }
     >
       <ShoppingBag className="size-4" aria-hidden="true" />
-      {product.stock === 0 ? "Sold out" : compact ? "Add to bag" : "Add to bag"}
+      {product.stock === 0 ? "Rupture de stock" : "Ajouter au panier"}
     </Button>
   );
 }

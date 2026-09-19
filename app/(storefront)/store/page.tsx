@@ -6,8 +6,8 @@ import { getCategories } from "@/lib/db/categories";
 import { getProducts } from "@/lib/db/products";
 
 export const metadata: Metadata = {
-  title: "The Collection",
-  description: "Discover the complete ODORA fine fragrance collection.",
+  title: "La Collection",
+  description: "Découvrez l'ensemble de la collection de haute parfumerie ODORA.",
 };
 
 export const dynamic = "force-dynamic";
@@ -32,12 +32,12 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   return (
     <section className="page-shell py-16 sm:py-24">
       <div className="max-w-2xl">
-        <p className="eyebrow">{activeCategory ? activeCategory.name : "All fragrances"}</p>
+        <p className="eyebrow">{activeCategory ? activeCategory.name : "Toutes les fragrances"}</p>
         <h1 className="display-title mt-4 text-6xl sm:text-8xl">
-          {activeCategory ? activeCategory.name : "The collection"}
+          {activeCategory ? activeCategory.name : "La collection"}
         </h1>
         <p className="mt-6 max-w-xl text-sm leading-7 text-black/55">
-          Compositions made to evolve slowly on skin. Discover woods, florals, resins and light through the ODORA lens.
+          Des créations olfactives conçues pour révéler leur caractère sur votre peau. Découvrez nos accords boisés, floraux, ambrés et frais à travers l'univers ODORA.
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
                 : "bg-black/5 text-black/70 hover:bg-black/10 hover:text-black"
             }`}
           >
-            All
+            Tous
           </Link>
           {categories.map((cat) => {
             const isCurrent = activeCategorySlug === cat.slug;
@@ -77,12 +77,12 @@ export default async function StorePage({ searchParams }: StorePageProps) {
           products.map((product) => <ProductCard key={product.id} product={product} />)
         ) : (
           <div className="col-span-full py-16 text-center text-black/50">
-            <p className="text-base font-medium">No fragrances found in this category.</p>
+            <p className="text-base font-medium">Aucun parfum trouvé dans cette catégorie.</p>
             <Link
               href="/store"
               className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-[#d71920] underline underline-offset-4"
             >
-              View all fragrances
+              Voir toutes les fragrances
             </Link>
           </div>
         )}

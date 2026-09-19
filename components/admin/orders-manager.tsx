@@ -28,11 +28,20 @@ interface OrdersManagerProps {
 }
 
 const statusBadges: Record<OrderStatus, { label: string; className: string; icon: typeof Clock }> = {
-  PENDING: { label: "Pending", className: "bg-amber-100 text-amber-900 border-amber-300", icon: Clock },
-  CONFIRMED: { label: "Confirmed", className: "bg-blue-100 text-blue-900 border-blue-300", icon: CheckCircle2 },
-  SHIPPED: { label: "In Transit / Shipped", className: "bg-purple-100 text-purple-900 border-purple-300", icon: Truck },
-  DELIVERED: { label: "Delivered & Paid", className: "bg-emerald-100 text-emerald-900 border-emerald-300", icon: PackageCheck },
-  CANCELLED: { label: "Cancelled", className: "bg-red-100 text-red-900 border-red-300", icon: XCircle },
+  PENDING: { label: "En attente", className: "bg-amber-100 text-amber-900 border-amber-300", icon: Clock },
+  CONFIRMED: { label: "Confirmée", className: "bg-blue-100 text-blue-900 border-blue-300", icon: CheckCircle2 },
+  SHIPPED: { label: "En livraison", className: "bg-purple-100 text-purple-900 border-purple-300", icon: Truck },
+  DELIVERED: { label: "Livrée & Payée", className: "bg-emerald-100 text-emerald-900 border-emerald-300", icon: PackageCheck },
+  CANCELLED: { label: "Annulée", className: "bg-red-100 text-red-900 border-red-300", icon: XCircle },
+};
+
+const FILTER_LABELS: Record<string, string> = {
+  ALL: "Toutes",
+  PENDING: "En attente",
+  CONFIRMED: "Confirmées",
+  SHIPPED: "En livraison",
+  DELIVERED: "Livrées",
+  CANCELLED: "Annulées",
 };
 
 export function OrdersManager({ initialOrders }: OrdersManagerProps) {
@@ -54,20 +63,20 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
         }
       } catch (err) {
         console.error("Status update error", err);
-        setToast({ ok: false, message: "Failed to update order status." });
+        setToast({ ok: false, message: "Impossible de mettre à jour le statut." });
       }
     });
   }
 
   function handleDelete(id: string, orderNumber: string) {
-    if (!confirm(`Permanently delete order ${orderNumber}?`)) return;
+    if (!confirm(`Supprimer définitivement la commande n°${orderNumber} ?`)) return;
 
     startTransition(async () => {
       try {
         const res = await deleteOrderAction(id);
         if (res.ok) {
           setOrders((prev) => prev.filter((o) => o.id !== id));
-          setToast({ ok: true, message: `Order ${orderNumber} deleted.` });
+          setToast({ ok: true, message: `Commande n°${orderNumber} supprimée.` });
         } else {
           setToast({ ok: false, message: res.message });
         }
@@ -128,7 +137,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                   : "bg-black/5 text-black/60 hover:bg-black/10 hover:text-black"
               }`}
             >
-              {st} {st === "ALL" ? `(${orders.length})` : `(${orders.filter((o) => o.status === st).length})`}
+              {FILTER_LABELS[st]} {st === "ALL" ? `(${orders.length})` : `(${orders.filter((o) => o.status === st).length})`}
             </button>
           ))}
         </div>
@@ -139,7 +148,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by name, phone, city…"
+            placeholder="Rechercher par nom, téléphone, ville…"
             className="h-9 w-full rounded-lg border border-black/15 bg-white pl-8 pr-3 text-xs outline-none focus:border-black"
           />
         </div>
@@ -149,11 +158,11 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
       {filteredOrders.length === 0 ? (
         <div className="rounded-xl border border-dashed border-black/15 bg-white p-16 text-center">
           <ShoppingBag className="mx-auto size-10 text-black/25" />
-          <p className="mt-3 text-sm font-bold text-black">No orders found</p>
+          <p className="mt-3 text-sm font-bold text-black">Aucune commande trouvée</p>
           <p className="mt-1 text-xs text-black/45">
             {orders.length === 0
-              ? "New orders placed on your store will appear here in real-time."
-              : "No orders matching your current filter criteria."}
+              ? "Les nouvelles commandes passées sur votre boutique apparaîtront ici en temps réel."
+              : "Aucune commande ne correspond à vos filtres actuels."}
           </p>
         </div>
       ) : (
@@ -163,7 +172,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
             const StatusIcon = badge.icon;
             const whatsappDigits = order.phone.replace(/[^0-9]/g, "");
             const whatsappLink = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-              `Salam ${order.customerName}, c'est ODORA au sujet de votre commande #${order.orderNumber}.`
+              `Bonjour ${order.customerName}, c'est ODORA au sujet de votre commande n°${order.orderNumber}.`
             )}`;
 
             return (
@@ -186,7 +195,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                   <div className="flex items-center gap-3 text-xs text-black/50">
                     <span className="flex items-center gap-1">
                       <Calendar className="size-3.5" />
-                      {new Date(order.createdAt).toLocaleDateString("en-US", {
+                      {new Date(order.createdAt).toLocaleDateString("fr-FR", {
                         month: "short",
                         day: "numeric",
                         year: "numeric",
@@ -230,7 +239,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                       <p className="text-black/60 pl-4">{order.address}</p>
                       {order.notes && (
                         <p className="text-amber-800 italic pl-4 pt-1 border-t border-black/5 text-[11px]">
-                          Note: &quot;{order.notes}&quot;
+                          Remarque : &quot;{order.notes}&quot;
                         </p>
                       )}
                     </div>
@@ -256,7 +265,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                             <div>
                               <p className="text-xs font-bold text-black">{item.name}</p>
                               <p className="text-[11px] text-black/50">
-                                {item.size || "100 ml"} · Qty: {item.quantity}
+                                {item.size || "100 ml"} · Qté : {item.quantity}
                               </p>
                             </div>
                           </div>
@@ -271,7 +280,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-black/50">
-                          Update Status:
+                          Changer le statut :
                         </span>
                         <select
                           value={order.status}
@@ -279,11 +288,11 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                           onChange={(e) => handleStatusChange(order.id, e.target.value as OrderStatus)}
                           className="h-8 rounded-lg border border-black/15 bg-white px-2 text-xs font-semibold text-black outline-none focus:border-black cursor-pointer"
                         >
-                          <option value="PENDING">Pending</option>
-                          <option value="CONFIRMED">Confirmed</option>
-                          <option value="SHIPPED">In Transit / Shipped</option>
-                          <option value="DELIVERED">Delivered & Paid</option>
-                          <option value="CANCELLED">Cancelled</option>
+                          <option value="PENDING">En attente</option>
+                          <option value="CONFIRMED">Confirmée</option>
+                          <option value="SHIPPED">En cours de livraison</option>
+                          <option value="DELIVERED">Livrée & Payée</option>
+                          <option value="CANCELLED">Annulée</option>
                         </select>
                       </div>
 
@@ -295,7 +304,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                           className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
                         >
                           <MessageCircle className="size-3.5" />
-                          <span>WhatsApp Client</span>
+                          <span>Contacter sur WhatsApp</span>
                         </a>
 
                         <Button
@@ -305,7 +314,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
                           disabled={isPending}
                           onClick={() => handleDelete(order.id, order.orderNumber)}
                           className="h-8 text-black/40 hover:text-red-600"
-                          title="Delete order"
+                          title="Supprimer la commande"
                         >
                           <Trash2 className="size-3.5" />
                         </Button>

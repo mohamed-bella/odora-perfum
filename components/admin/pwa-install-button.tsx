@@ -51,7 +51,7 @@ export function PwaInstallButton() {
     return (
       <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 shadow-2xs">
         <Check className="size-3 text-emerald-600" />
-        <span>PWA Installed</span>
+        <span>PWA Installée</span>
       </span>
     );
   }
@@ -83,10 +83,10 @@ export function PwaInstallButton() {
         type="button"
         onClick={handleInstallClick}
         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs transition-all hover:bg-slate-50 hover:border-slate-400 active:scale-95 cursor-pointer"
-        title="Install ODORA as an App on iOS / Android / Desktop"
+        title="Installer ODORA en application sur iOS / Android / Ordinateur"
       >
         <Download className="size-3.5 text-[#d71920]" />
-        <span>Install App</span>
+        <span>Installer l'app</span>
       </button>
 
       {/* iOS & Browser Installation Modal */}
@@ -106,9 +106,9 @@ export function PwaInstallButton() {
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold uppercase tracking-wide text-slate-900">
-                    {isIos ? "Install on iPhone / iPad" : "Install ODORA Dashboard"}
+                    {isIos ? "Installer sur iPhone / iPad" : "Installer ODORA Admin"}
                   </h3>
-                  <p className="text-[11px] text-slate-500">Standalone Progressive Web App</p>
+                  <p className="text-[11px] text-slate-500">Application Web Progressive Autonome</p>
                 </div>
               </div>
               <button
@@ -124,7 +124,7 @@ export function PwaInstallButton() {
             {isIos ? (
               <div className="mt-4 space-y-4 text-xs text-slate-700">
                 <p className="text-slate-600 leading-relaxed">
-                  Apple Safari does not allow automatic 1-click downloads. Follow these 3 simple steps to add the ODORA Dashboard to your home screen:
+                  Apple Safari n'autorise pas le téléchargement automatique en un clic. Suivez ces 3 étapes simples pour ajouter ODORA à votre écran d'accueil :
                 </p>
 
                 {/* Step 1 */}
@@ -133,13 +133,13 @@ export function PwaInstallButton() {
                     1
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Tap the Share button</p>
+                    <p className="font-bold text-slate-900">Touchez le bouton Partager</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      Located in the bottom Safari toolbar (or top right on iPad):
+                      Situé dans la barre d'outils Safari en bas (ou en haut à droite sur iPad) :
                     </p>
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700">
                       <Share2 className="size-3.5" />
-                      <span>Share icon (Square with arrow)</span>
+                      <span>Icône Partager (Carré avec flèche vers le haut)</span>
                     </div>
                   </div>
                 </div>
@@ -150,13 +150,13 @@ export function PwaInstallButton() {
                     2
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Select &quot;Add to Home Screen&quot;</p>
+                    <p className="font-bold text-slate-900">Sélectionnez « Sur l'écran d'accueil »</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      Scroll down the Safari action list and tap:
+                      Faites défiler le menu d'actions Safari et touchez :
                     </p>
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-2xs">
                       <PlusSquare className="size-3.5 text-slate-700" />
-                      <span>Sur l&apos;écran d&apos;accueil / Add to Home Screen</span>
+                      <span>Sur l&apos;écran d&apos;accueil</span>
                     </div>
                   </div>
                 </div>
@@ -167,32 +167,32 @@ export function PwaInstallButton() {
                     3
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Tap &quot;Add&quot; in the top-right</p>
+                    <p className="font-bold text-slate-900">Touchez « Ajouter » en haut à droite</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      Confirm the icon and name. Done!
+                      Confirmez le nom et l'icône. C'est prêt !
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 text-[11px] text-emerald-800 flex items-center gap-2">
                   <Check className="size-4 shrink-0 text-emerald-600" />
-                  <span>The app opens full-screen without address bars, just like an App Store app.</span>
+                  <span>L'application s'ouvre en plein écran sans barre d'adresse, comme une application native.</span>
                 </div>
               </div>
             ) : (
               /* Non-iOS desktop/android instruction */
               <div className="mt-4 space-y-3 text-xs text-slate-700">
                 <p className="text-slate-600 leading-relaxed">
-                  Install ODORA on your device for immediate, full-screen standalone access to your dashboard:
+                  Installez ODORA sur votre appareil pour un accès direct et plein écran à votre tableau de bord :
                 </p>
 
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
                   <div className="flex items-center gap-2 font-bold text-slate-900">
                     <ArrowDown className="size-4 text-[#d71920]" />
-                    <span>In Chrome, Edge, or Android:</span>
+                    <span>Sur Chrome, Edge ou Android :</span>
                   </div>
                   <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Look for the install icon <span className="font-bold text-black">(⊕)</span> in your browser&apos;s address bar, or open your browser menu <span className="font-bold text-black">(⋮)</span> and choose <strong>&quot;Install ODORA Admin&quot;</strong>.
+                    Repérez l'icône d'installation <span className="font-bold text-black">(⊕)</span> dans la barre d'adresse, ou ouvrez le menu du navigateur <span className="font-bold text-black">(⋮)</span> et choisissez <strong>« Installer ODORA Admin »</strong>.
                   </p>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export function PwaInstallButton() {
                 onClick={() => setModalOpen(false)}
                 className="w-full sm:w-auto rounded-lg bg-black px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:bg-[#d71920] transition-colors cursor-pointer"
               >
-                Understood
+                J'ai compris
               </button>
             </div>
           </div>

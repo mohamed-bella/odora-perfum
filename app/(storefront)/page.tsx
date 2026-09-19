@@ -34,9 +34,9 @@ export default async function HomePage() {
 
       <section className="bg-[#f1edf6]">
         <div className="page-shell grid divide-y divide-black/10 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <Benefit icon={CreditCard} title="Buy now, pay later" detail="Flexible payment options" />
-          <Benefit icon={Truck} title="Free delivery" detail="On orders over 700 MAD" />
-          <Benefit icon={ShieldCheck} title="Authentic fragrances" detail="Quality guaranteed" />
+          <Benefit icon={CreditCard} title="Paiement à la livraison" detail="Réglez sereinement à la réception" />
+          <Benefit icon={Truck} title="Livraison gratuite" detail="Dès 700 MAD d'achats partout au Maroc" />
+          <Benefit icon={ShieldCheck} title="100% Authentique" detail="Parfums d'origine garantis" />
         </div>
       </section>
 
@@ -91,11 +91,11 @@ export default async function HomePage() {
 
       {/* 1. First Section: Slider containing ALL perfumes + View All button */}
       <ProductSlider
-        title="All Perfumes"
-        eyebrow="Complete Fragrance Collection"
+        title="Tous les Parfums"
+        eyebrow="Collection Complète de Parfums"
         products={products}
         viewAllHref="/store"
-        viewAllLabel="View All Perfumes"
+        viewAllLabel="Voir tous les parfums"
         sectionTone="white"
       />
 
@@ -113,10 +113,10 @@ export default async function HomePage() {
           <ProductSlider
             key={category.id}
             title={category.name}
-            eyebrow="Category Selection"
+            eyebrow="Sélection par catégorie"
             products={categoryProducts}
             viewAllHref={`/store?category=${category.slug}`}
-            viewAllLabel={`View All ${category.name}`}
+            viewAllLabel={`Tout voir dans ${category.name}`}
             sectionTone={index % 2 === 0 ? "light" : "white"}
           />
         );
@@ -126,19 +126,19 @@ export default async function HomePage() {
       <section className="page-shell py-8 sm:py-12">
         <div className="relative min-h-[400px] overflow-hidden bg-[radial-gradient(circle_at_65%_40%,#fff8e9_0%,#ead9bb_50%,#d1b88c_100%)] px-8 py-12 sm:px-14">
           <div className="relative z-20 max-w-md py-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9a6b25]">The prestige edit</p>
-            <h2 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-6xl">Luxurious<br />Arabic collection</h2>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-black/55">Opulent oud, glowing amber and precious spice in contemporary compositions.</p>
-            <ShopButton label="Explore" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9a6b25]">Édition Prestige</p>
+            <h2 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-6xl">Collection<br />Orientale & Arabe</h2>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-black/55">Oud somptueux, ambre chaleureux et épices précieuses dans des compositions contemporaines raffinées.</p>
+            <ShopButton label="Explorer la collection" />
           </div>
-          <div className="absolute bottom-[-38%] right-[-2%] h-[125%] w-[42%] rotate-[12deg]"><Image src={bottle} alt="ODORA Arabic collection perfume" fill sizes="42vw" className="object-contain drop-shadow-2xl" /></div>
+          <div className="absolute bottom-[-38%] right-[-2%] h-[125%] w-[42%] rotate-[12deg]"><Image src={bottle} alt="ODORA parfum collection orientale" fill sizes="42vw" className="object-contain drop-shadow-2xl" /></div>
           <div className="absolute bottom-[-48%] right-[27%] hidden h-[105%] w-[33%] -rotate-[9deg] sm:block"><Image src={bottle} alt="" fill sizes="32vw" className="object-contain drop-shadow-xl" /></div>
         </div>
       </section>
 
       {/* Curated Gift sets */}
       <section id="gifts" className="page-shell grid gap-8 py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-        <div className="max-w-sm"><p className="eyebrow">Curated together</p><h2 className="mt-3 text-4xl font-extrabold uppercase leading-none">Bundled<br />gift sets</h2><p className="mt-5 text-sm leading-7 text-black/50">Pair signature scents for celebrations, thoughtful gifts, or your own fragrance wardrobe.</p><ShopButton label="Shop gifts" /></div>
+        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-black/50">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
         <div className="grid grid-cols-3 gap-4">
           {products.slice(0, 3).map((product) => (
             <Link
@@ -163,10 +163,10 @@ export default async function HomePage() {
       {/* Guarantees & Services */}
       <section className="bg-[#f2f2f2] py-12">
         <div className="page-shell grid gap-5 text-center sm:grid-cols-4">
-          <Service icon={Truck} title="Quick delivery" />
-          <Service icon={ShieldCheck} title="Secure checkout" />
-          <Service icon={Headphones} title="Personal support" />
-          <Service icon={CreditCard} title="Flexible payment" />
+          <Service icon={Truck} title="Livraison Rapide" />
+          <Service icon={ShieldCheck} title="Paiement Sécurisé" />
+          <Service icon={Headphones} title="Service Client Dédié" />
+          <Service icon={CreditCard} title="Paiement à la Livraison" />
         </div>
       </section>
     </>

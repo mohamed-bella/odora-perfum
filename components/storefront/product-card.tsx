@@ -38,7 +38,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         {/* Subtle Badge */}
         {product.featured && (
           <span className="absolute left-2.5 top-2.5 rounded-full bg-[#111] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white shadow-xs">
-            Featured
+            En vedette
           </span>
         )}
       </Link>
@@ -70,13 +70,13 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         </div>
       </div>
 
-      {/* Full-width, fully rounded black button containing "View Details" */}
+      {/* Full-width, fully rounded black button containing "Voir les détails" */}
       <div className="pt-4">
         <Link
           href={`/store/${product.slug}`}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all hover:bg-[#d71920] active:scale-[0.98]"
         >
-          <span>View Details</span>
+          <span>Voir les détails</span>
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>

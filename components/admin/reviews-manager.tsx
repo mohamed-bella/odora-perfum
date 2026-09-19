@@ -47,20 +47,20 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
 
     const validFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (validFiles.length === 0) {
-      setToast({ ok: false, message: "Please select image files (JPG, PNG, WebP, etc.)." });
+      setToast({ ok: false, message: "Veuillez sélectionner des fichiers image (JPG, PNG, WebP, etc.)." });
       return;
     }
 
     setIsUploading(true);
     setToast(null);
-    setUploadProgress(`Uploading 0 / ${validFiles.length} images…`);
+    setUploadProgress(`Téléversement de 0 / ${validFiles.length} images…`);
 
     const uploadedUrls: string[] = [];
 
     try {
       for (let i = 0; i < validFiles.length; i++) {
         const file = validFiles[i];
-        setUploadProgress(`Uploading ${i + 1} / ${validFiles.length}…`);
+        setUploadProgress(`Téléversement ${i + 1} / ${validFiles.length}…`);
 
         const formData = new FormData();
         formData.append("file", file);
@@ -75,7 +75,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
         try {
           data = JSON.parse(text);
         } catch {
-          data = { error: text || "Server returned an unexpected response." };
+          data = { error: text || "Le serveur a renvoyé une réponse inattendue." };
         }
 
         if (res.ok && data.urls && data.urls.length > 0) {
@@ -84,7 +84,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
       }
 
       if (uploadedUrls.length === 0) {
-        setToast({ ok: false, message: "Failed to upload any images." });
+        setToast({ ok: false, message: "Échec du téléversement des images." });
         return;
       }
 
@@ -95,15 +95,15 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
           setReviews((prev) => [...result.reviews!, ...prev]);
           setToast({
             ok: true,
-            message: `${uploadedUrls.length} screenshot(s) uploaded successfully!`,
+            message: `${uploadedUrls.length} capture(s) téléversée(s) avec succès !`,
           });
         } else {
-          setToast({ ok: false, message: result.message || "Failed to save reviews." });
+          setToast({ ok: false, message: result.message || "Échec de l'enregistrement des avis." });
         }
       });
     } catch (err) {
       console.error("Upload error", err);
-      setToast({ ok: false, message: "Error uploading image files." });
+      setToast({ ok: false, message: "Erreur lors du téléversement des images." });
     } finally {
       setIsUploading(false);
       setUploadProgress("");
@@ -122,13 +122,13 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
         if (res.ok && res.review) {
           setReviews((prev) => [res.review!, ...prev]);
           setUrlInput("");
-          setToast({ ok: true, message: "Screenshot image added!" });
+          setToast({ ok: true, message: "Capture d'écran ajoutée avec succès !" });
         } else {
           setToast({ ok: false, message: res.message });
         }
       } catch (err) {
         console.error("Failed to add review URL", err);
-        setToast({ ok: false, message: "Failed to save image." });
+        setToast({ ok: false, message: "Impossible d'enregistrer l'image." });
       }
     });
   }
@@ -149,13 +149,15 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
   }
 
   function handleDelete(id: string) {
-    if (!confirm("Delete this review screenshot?")) return;
+    if (!confirm("Supprimer cette capture d'avis client ?")) return;
     startTransition(async () => {
       try {
         const res = await deleteReviewAction(id);
         if (res.ok) {
           setReviews((prev) => prev.filter((r) => r.id !== id));
-          setToast({ ok: true, message: "Screenshot deleted." });
+          setToast({ ok: true, message: "Capture d'écran supprimée." });
+        } else {
+          setToast({ ok: false, message: res.message });
         }
       } catch (err) {
         console.error("Failed to delete review", err);
@@ -205,10 +207,10 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-black">
-              Review Screenshots
+              Captures d'avis clients
             </h2>
             <p className="mt-1 text-xs text-black/55">
-              Upload customer WhatsApp feedback and unboxing images. They will appear in a clean grid on all product detail pages.
+              Téléversez les retours WhatsApp et photos de déballage des clients. Ils s'afficheront dans la section avis sur les pages de détails des parfums.
             </p>
           </div>
           <Button
@@ -220,12 +222,12 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             {isUploading ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                <span>{uploadProgress || "Uploading…"}</span>
+                <span>{uploadProgress || "Téléversement…"}</span>
               </>
             ) : (
               <>
                 <Upload className="size-4" />
-                <span>Upload Screenshots</span>
+                <span>Téléverser des captures</span>
               </>
             )}
           </Button>
@@ -246,8 +248,8 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
           {isUploading ? (
             <div className="flex flex-col items-center gap-2">
               <Loader2 className="size-10 animate-spin text-[#d71920]" />
-              <p className="text-xs font-bold text-black">{uploadProgress || "Uploading screenshots…"}</p>
-              <p className="text-[11px] text-black/50">Saving images to storage…</p>
+              <p className="text-xs font-bold text-black">{uploadProgress || "Téléversement des captures…"}</p>
+              <p className="text-[11px] text-black/50">Enregistrement dans le stockage…</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
@@ -255,10 +257,10 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                 <Upload className="size-6 text-[#d71920]" />
               </div>
               <p className="text-xs font-bold text-black">
-                Click or drag & drop screenshots here
+                Cliquez ou glissez-déposez des captures ici
               </p>
               <p className="text-[11px] text-black/50">
-                Select one or multiple images (PNG, JPG, WebP)
+                Sélectionnez une ou plusieurs images (PNG, JPG, WebP)
               </p>
             </div>
           )}
@@ -270,7 +272,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             type="text"
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
-            placeholder="Or paste an image URL here directly…"
+            placeholder="Ou collez directement l'URL d'une image ici…"
             className="h-9 flex-1 rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
           />
           <Button
@@ -281,7 +283,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             className="text-xs h-9 gap-1.5"
           >
             <ImagePlus className="size-3.5" />
-            Add URL
+            Ajouter l'URL
           </Button>
         </form>
       </div>
@@ -290,16 +292,16 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <p className="text-xs font-bold uppercase tracking-wider text-black/50">
-            Uploaded Screenshots ({reviews.length})
+            Captures enregistrées ({reviews.length})
           </p>
         </div>
 
         {reviews.length === 0 ? (
           <div className="rounded-xl border border-dashed border-black/15 bg-white p-12 text-center">
             <Upload className="mx-auto size-8 text-black/30" />
-            <p className="mt-2 text-xs font-semibold text-black/70">No review screenshots uploaded yet.</p>
+            <p className="mt-2 text-xs font-semibold text-black/70">Aucune capture d'avis pour le moment.</p>
             <p className="mt-1 text-[11px] text-black/40">
-              Upload customer screenshots above to display them on your store.
+              Téléversez des captures de clients ci-dessus pour les afficher sur votre boutique.
             </p>
           </div>
         ) : (
@@ -321,7 +323,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={rev.image}
-                    alt="Review screenshot"
+                    alt="Capture d'avis client"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => {
                       const el = e.currentTarget;
@@ -334,11 +336,11 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                   <span className="absolute top-2 left-2">
                     {rev.active ? (
                       <Badge className="bg-emerald-100 text-emerald-800 text-[8px] py-0 px-1.5">
-                        Active
+                        Visible
                       </Badge>
                     ) : (
                       <Badge variant="secondary" className="text-[8px] py-0 px-1.5">
-                        Hidden
+                        Masqué
                       </Badge>
                     )}
                   </span>
@@ -346,7 +348,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                   {/* Hover Zoom hint */}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 backdrop-blur-[1px] transition-opacity group-hover:opacity-100">
                     <span className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-black shadow-sm">
-                      <ZoomIn className="size-3" /> Zoom
+                      <ZoomIn className="size-3" /> Agrandir
                     </span>
                   </div>
                 </div>
@@ -357,7 +359,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                     type="button"
                     onClick={() => handleToggleActive(rev.id)}
                     disabled={isPending}
-                    title={rev.active ? "Hide from store" : "Show on store"}
+                    title={rev.active ? "Masquer de la boutique" : "Afficher sur la boutique"}
                     className="p-1 text-black/50 hover:text-black transition-colors cursor-pointer"
                   >
                     {rev.active ? (
@@ -371,7 +373,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
                     type="button"
                     onClick={() => handleDelete(rev.id)}
                     disabled={isPending}
-                    title="Delete screenshot"
+                    title="Supprimer la capture"
                     className="p-1 text-black/50 hover:text-red-600 transition-colors cursor-pointer"
                   >
                     <Trash2 className="size-4" />
@@ -403,7 +405,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={previewImage}
-              alt="Review Screenshot Preview"
+              alt="Aperçu de la capture d'avis"
               className="max-h-[85vh] w-auto rounded-lg object-contain mx-auto"
             />
           </div>

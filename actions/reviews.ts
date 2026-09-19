@@ -29,11 +29,11 @@ export async function createReviewAction(input: {
 }): Promise<ReviewActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Your admin session has expired. Please log in again." };
+    return { ok: false, message: "Votre session admin a expiré. Veuillez vous reconnecter." };
   }
 
   if (!input.image || !input.image.trim()) {
-    return { ok: false, message: "Please provide or upload a review screenshot image." };
+    return { ok: false, message: "Veuillez fournir ou téléverser une capture d'écran d'avis." };
   }
 
   try {
@@ -43,21 +43,21 @@ export async function createReviewAction(input: {
     });
 
     revalidateReviewPages();
-    return { ok: true, message: "Review screenshot uploaded successfully.", review: created };
+    return { ok: true, message: "Capture d'écran d'avis ajoutée avec succès.", review: created };
   } catch (err) {
     console.error("Failed to create review", err);
-    return { ok: false, message: "Could not save the review screenshot." };
+    return { ok: false, message: "Impossible d'enregistrer l'avis client." };
   }
 }
 
 export async function createReviewsBatchAction(images: string[]): Promise<ReviewActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Your admin session has expired. Please log in again." };
+    return { ok: false, message: "Votre session admin a expiré. Veuillez vous reconnecter." };
   }
 
   if (!images || images.length === 0) {
-    return { ok: false, message: "No images provided." };
+    return { ok: false, message: "Aucune image fournie." };
   }
 
   try {
@@ -65,49 +65,49 @@ export async function createReviewsBatchAction(images: string[]): Promise<Review
     revalidateReviewPages();
     return {
       ok: true,
-      message: `${created.length} review screenshot(s) uploaded successfully.`,
+      message: `${created.length} capture(s) d'écran d'avis ajoutée(s) avec succès.`,
       reviews: created,
     };
   } catch (err) {
     console.error("Failed to create reviews batch", err);
-    return { ok: false, message: "Could not save review screenshots." };
+    return { ok: false, message: "Impossible d'enregistrer les captures d'avis." };
   }
 }
 
 export async function deleteReviewAction(id: string): Promise<ReviewActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Your admin session has expired." };
+    return { ok: false, message: "Votre session admin a expiré." };
   }
 
   try {
     const success = deleteReview(id);
     if (success) {
       revalidateReviewPages();
-      return { ok: true, message: "Review screenshot deleted." };
+      return { ok: true, message: "Capture d'écran d'avis supprimée." };
     }
-    return { ok: false, message: "Review screenshot not found." };
+    return { ok: false, message: "Capture d'écran d'avis introuvable." };
   } catch (err) {
     console.error("Failed to delete review", err);
-    return { ok: false, message: "Failed to delete review screenshot." };
+    return { ok: false, message: "Échec de la suppression de la capture d'écran d'avis." };
   }
 }
 
 export async function toggleReviewActiveAction(id: string): Promise<ReviewActionResult> {
   const session = await getAdminSession();
   if (!session) {
-    return { ok: false, message: "Your admin session has expired." };
+    return { ok: false, message: "Votre session admin a expiré." };
   }
 
   try {
     const success = toggleReviewActive(id);
     if (success) {
       revalidateReviewPages();
-      return { ok: true, message: "Review visibility updated." };
+      return { ok: true, message: "Visibilité de l'avis mise à jour." };
     }
-    return { ok: false, message: "Review screenshot not found." };
+    return { ok: false, message: "Capture d'écran d'avis introuvable." };
   } catch (err) {
     console.error("Failed to toggle review", err);
-    return { ok: false, message: "Failed to update review visibility." };
+    return { ok: false, message: "Échec de la mise à jour de la visibilité de l'avis." };
   }
 }

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = await getProductBySlug(slug);
   return product
     ? { title: product.name, description: product.description.replace(/<[^>]+>/g, "").slice(0, 160) }
-    : { title: "Fragrance not found" };
+    : { title: "Parfum introuvable" };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -32,9 +32,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const reviews = getReviews({ includeInactive: false });
 
   const noteGroups = [
-    ["Opening", product.topNotes],
-    ["Heart", product.heartNotes],
-    ["Drydown", product.baseNotes],
+    ["Notes de tête", product.topNotes],
+    ["Notes de cœur", product.heartNotes],
+    ["Notes de fond", product.baseNotes],
   ] as const;
 
   // Reusable Description, Notes, and USPs block
@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {/* Description */}
       <div className="border-t border-black/10 pt-8">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">
-          Description & Details
+          Description & Détails
         </p>
         <div
           className="mt-4 prose prose-sm text-black/65 leading-relaxed"
@@ -72,9 +72,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="flex items-start gap-3">
           <ShieldCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-black">100% Original Direct Stock</p>
+            <p className="text-xs font-bold text-black">Stock Direct 100% Original</p>
             <p className="text-[11px] text-black/50">
-              Flacons originaux issus des stocks directs, garantis sans intermédiaire.
+              Flacons originaux certifiés issus des stocks directs, garantis sans intermédiaire.
             </p>
           </div>
         </div>
@@ -90,9 +90,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="flex items-start gap-3 border-t border-black/5 pt-3">
           <PackageCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-black">Paiement à la Livraison (Cash on Delivery)</p>
+            <p className="text-xs font-bold text-black">Paiement à la Livraison</p>
             <p className="text-[11px] text-black/50">
-              Inspectez votre flacon à la réception en toute sérénité avant de payer.
+              Inspectez votre flacon à la réception en toute sérénité avant de régler.
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         href="/store"
         className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 hover:text-black"
       >
-        <ArrowLeft className="size-4" /> Back to collection
+        <ArrowLeft className="size-4" /> Retour à la collection
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 items-start">
@@ -139,14 +139,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <AddToCart product={product} />
               <a
                 href={`https://wa.me/212600000000?text=${encodeURIComponent(
-                  `Hello ODORA, I would like to order the authentic ${product.name} (${product.size}) for ${formatMoney(product.price)}.`
+                  `Bonjour ODORA, je souhaite commander le flacon original ${product.name} (${product.size}) au prix de ${formatMoney(product.price)}.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/15 bg-white text-xs font-bold uppercase tracking-wider text-black transition-all hover:border-black hover:bg-black/5"
               >
                 <MessageCircle className="size-4 text-emerald-600" />
-                <span>Order Directly on WhatsApp</span>
+                <span>Commander directement sur WhatsApp</span>
               </a>
             </div>
 

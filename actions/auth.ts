@@ -29,7 +29,7 @@ export async function loginAction(
     password: formData.get("password"),
   });
 
-  if (!parsed.success) return { error: "Enter a valid email and password." };
+  if (!parsed.success) return { error: "Veuillez entrer une adresse e-mail et un mot de passe valides." };
 
   const validEmail = process.env.ADMIN_EMAIL ?? "";
   const validPassword = process.env.ADMIN_PASSWORD ?? "";
@@ -37,7 +37,7 @@ export async function loginAction(
     safeEqual(parsed.data.email.toLowerCase(), validEmail.toLowerCase()) &&
     safeEqual(parsed.data.password, validPassword);
 
-  if (!isValid) return { error: "The email or password is incorrect." };
+  if (!isValid) return { error: "L'adresse e-mail ou le mot de passe est incorrect." };
 
   const token = await createSessionToken(parsed.data.email);
   const cookieStore = await cookies();
