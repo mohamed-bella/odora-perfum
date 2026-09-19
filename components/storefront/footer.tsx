@@ -62,8 +62,13 @@ export function Footer() {
       <div className="page-shell grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-4">
         {/* Brand Column */}
         <div className="space-y-4">
-          <Link href="/" className="inline-grid h-14 w-24 place-items-center bg-[#d71920] text-white shadow-xs">
-            <span className="display-title text-2xl font-bold tracking-[0.12em]">ODORA</span>
+          <Link href="/" className="inline-block transition-transform hover:scale-[1.02]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/odora-logo.png"
+              alt="ODORA PARFUM"
+              className="h-16 w-auto object-contain mix-blend-multiply"
+            />
           </Link>
           <p className="max-w-xs text-xs leading-relaxed text-black/60">
             Parfums fins 100% originaux provenant directement des stocks européens vérifiés à prix équitables. Protégés contre les marges intermédiaires et la revente abusive.
@@ -108,13 +113,13 @@ export function Footer() {
             </a>
 
             <a
-              href="https://wa.me/212600000000"
+              href="https://wa.me/212705221916"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
             >
               <MessageSquare className="size-3.5" />
-              WhatsApp: +212 600 000 000
+              WhatsApp: +212 705 221 916
             </a>
 
             <div className="flex items-center gap-2 text-black/60">

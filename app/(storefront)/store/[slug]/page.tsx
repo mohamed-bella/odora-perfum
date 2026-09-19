@@ -138,7 +138,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="space-y-3 pt-1">
               <AddToCart product={product} />
               <a
-                href={`https://wa.me/212600000000?text=${encodeURIComponent(
+                href={`https://wa.me/212705221916?text=${encodeURIComponent(
                   `Bonjour ODORA, je souhaite commander le flacon original ${product.name} (${product.size}) au prix de ${formatMoney(product.price)}.`
                 )}`}
                 target="_blank"

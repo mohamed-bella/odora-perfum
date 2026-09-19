@@ -44,13 +44,13 @@ export default function ContactPage() {
               contact@parfumodora.com
             </a>
             <a
-              href="https://wa.me/212600000000"
+              href="https://wa.me/212705221916"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
             >
               <MessageSquare className="size-3.5 text-emerald-600" />
-              WhatsApp : +212 600 000 000
+              WhatsApp : +212 705 221 916
             </a>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function ContactPage() {
                   <Phone className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-black">Service Client</p>
-                    <p className="text-black/60">+212 5 20 00 00 00</p>
+                    <p className="text-black/60">+212 705 221 916 (07 05 22 19 16)</p>
                   </div>
                 </div>
 

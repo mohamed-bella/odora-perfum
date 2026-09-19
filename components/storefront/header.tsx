@@ -41,10 +41,15 @@ export function Header() {
           <div className="flex items-center gap-8">
             <Link
               href="/"
-              className="grid h-[46px] w-[74px] place-items-center bg-[#d71920] text-white shadow-xs transition-transform hover:scale-[1.02]"
+              className="flex items-center gap-2 transition-transform hover:scale-[1.02]"
               aria-label="Accueil ODORA"
             >
-              <span className="display-title text-xl font-bold tracking-[0.12em]">ODORA</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/odora-logo.png"
+                alt="ODORA PARFUM"
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
             </Link>
 
             {/* Desktop Simple Navigation */}

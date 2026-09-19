@@ -9,7 +9,14 @@ export default function AdminLoginPage() {
   return (
     <main className="grid min-h-screen place-items-center bg-[#171611] px-5 py-12">
       <div className="w-full max-w-md bg-[#f3efe7] p-8 sm:p-11">
-        <Link href="/" className="display-title text-3xl tracking-[0.14em]">ODORA</Link>
+        <Link href="/" className="inline-block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/odora-logo.png"
+            alt="ODORA PARFUM"
+            className="h-16 w-auto object-contain mix-blend-multiply"
+          />
+        </Link>
         <p className="eyebrow mt-8">Accès réservé</p>
         <h1 className="display-title mt-3 text-5xl">Bienvenue.</h1>
         <p className="mt-3 text-sm leading-6 text-black/50">Connectez-vous pour gérer le catalogue, l'inventaire et les commandes.</p>

@@ -138,7 +138,7 @@ export function ContactForm() {
                 type="tel"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
-                placeholder="+212 600 000 000"
+                placeholder="+212 705 221 916"
                 className="mt-1.5 h-11 w-full rounded border border-black/15 bg-white px-3.5 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black"
               />
             </div>

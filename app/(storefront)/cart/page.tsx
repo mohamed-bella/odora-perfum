@@ -73,7 +73,7 @@ export default function CartPage() {
 
   // Order Success Screen
   if (placedOrder) {
-    const whatsappLink = `https://wa.me/212600000000?text=${encodeURIComponent(
+    const whatsappLink = `https://wa.me/212705221916?text=${encodeURIComponent(
       `Bonjour ODORA, j'ai passé la commande n°${placedOrder.orderNumber} pour un montant de ${formatMoney(
         placedOrder.total
       )}. Merci de confirmer ma livraison.`
@@ -335,7 +335,7 @@ export default function CartPage() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Ex. 06 00 00 00 00 ou +212 600 000000"
+                  placeholder="Ex. 07 05 22 19 16 ou +212 705 221916"
                   className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
                 />
               </div>

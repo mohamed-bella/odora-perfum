@@ -83,10 +83,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-slate-200 bg-white shadow-2xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <Link href="/admin/dashboard" className="flex items-center gap-2">
-              <span className="font-serif text-2xl font-black tracking-[0.15em] text-black">
-                ODORA
-              </span>
+            <Link href="/admin/dashboard" className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/odora-logo.png"
+                alt="ODORA"
+                className="h-9 w-auto object-contain mix-blend-multiply"
+              />
               <span className="rounded bg-black px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                 Admin
               </span>

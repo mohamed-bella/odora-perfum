@@ -1,0 +1,11 @@
+/**
+ * ODORA Maison de Haute Parfumerie
+ * Informations de contact officielles & Médias de marque
+ */
+
+export const ODORA_PHONE_RAW = "0705221916";
+export const ODORA_WHATSAPP_NUMBER = "212705221916";
+export const ODORA_PHONE_DISPLAY = "+212 705 221 916";
+export const ODORA_PHONE_NATIONAL = "07 05 22 19 16";
+export const ODORA_EMAIL = "contact@parfumodora.com";
+export const ODORA_LOGO = "/images/odora-logo.png";

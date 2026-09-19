@@ -10,7 +10,7 @@ const perfumeRequestSchema = z.object({
     .string()
     .trim()
     .min(8, "Veuillez entrer un numéro WhatsApp valide.")
-    .regex(/^[+0-9\s-]{8,20}$/, "Format de téléphone invalide (ex: +212 600 000000)."),
+    .regex(/^[+0-9\s-]{8,20}$/, "Format de téléphone invalide (ex: +212 705 221916)."),
   message: z
     .string()
     .trim()
@@ -34,7 +34,7 @@ export type ActionResponse = {
   whatsappUrl?: string;
 };
 
-const ODORA_WHATSAPP_NUMBER = "212600000000"; // Official Odora Morocco WhatsApp
+import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 function ensureDataDir(): string {
   const dir = resolve(process.cwd(), "data");
