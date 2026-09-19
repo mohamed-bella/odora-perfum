@@ -65,9 +65,9 @@ export function Footer() {
           <Link href="/" className="inline-block transition-transform hover:scale-[1.02]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/odora-logo.png"
+              src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
               alt="ODORA PARFUM"
-              className="h-16 w-auto object-contain mix-blend-multiply"
+              className="h-14 w-auto object-contain"
             />
           </Link>
           <p className="max-w-xs text-xs leading-relaxed text-black/60">

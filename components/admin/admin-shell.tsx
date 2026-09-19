@@ -86,9 +86,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link href="/admin/dashboard" className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/odora-logo.png"
+                src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
                 alt="ODORA"
-                className="h-9 w-auto object-contain mix-blend-multiply"
+                className="h-8 w-auto object-contain"
               />
               <span className="rounded bg-black px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                 Admin
