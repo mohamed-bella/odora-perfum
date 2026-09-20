@@ -33,7 +33,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
     <section className="page-shell py-16 sm:py-24">
       <div className="max-w-2xl">
         <p className="eyebrow">{activeCategory ? activeCategory.name : "Toutes les fragrances"}</p>
-        <h1 className="display-title mt-4 text-6xl sm:text-8xl">
+        <h1 className="display-title mt-4 text-4xl sm:text-6xl lg:text-8xl break-words">
           {activeCategory ? activeCategory.name : "La collection"}
         </h1>
         <p className="mt-6 max-w-xl text-sm leading-7 text-black/55">

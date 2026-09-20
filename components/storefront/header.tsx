@@ -16,12 +16,12 @@ export function Header() {
       <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgba(0,0,0,0.08)]">
         {/* Top Announcement Bar */}
         <div className="bg-[#111] text-white">
-          <div className="page-shell flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.14em] text-white/80">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="size-3.5 text-[#d71920]" />
-              <span>Stock Direct · Parfums 100% Originaux · Prix Justes</span>
+          <div className="page-shell flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/80 overflow-hidden">
+            <div className="flex items-center gap-2 truncate">
+              <ShieldCheck className="size-3.5 text-[#d71920] shrink-0" />
+              <span className="truncate">Stock Direct · Parfums 100% Originaux · Prix Justes</span>
             </div>
-            <div className="hidden sm:flex items-center gap-4 text-white/70">
+            <div className="hidden sm:flex items-center gap-4 text-white/70 shrink-0">
               <a
                 href="https://wa.me/212705221916"
                 target="_blank"
@@ -46,12 +46,12 @@ export function Header() {
         </div>
 
         {/* Main Navbar */}
-        <div className="page-shell flex h-[68px] items-center justify-between gap-4">
+        <div className="page-shell flex h-[68px] items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-8 min-w-0">
             <Link
               href="/"
-              className="flex items-center gap-2 transition-transform hover:scale-[1.02]"
+              className="flex items-center gap-2 shrink-0 transition-transform hover:scale-[1.02]"
               aria-label="Accueil ODORA"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,15 +84,16 @@ export function Header() {
           </div>
 
           {/* Right Section: CTA Button + Cart + Mobile Hamburger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Prominent CTA Button: "Demander un parfum" */}
             <button
               type="button"
               onClick={() => setRequestModalOpen(true)}
-              className="group flex items-center gap-2 rounded-full border border-black/15 bg-[#faf8f5] px-4 py-2 text-xs font-bold uppercase tracking-wider text-black shadow-xs transition-all hover:border-[#d71920] hover:bg-[#d71920] hover:text-white cursor-pointer"
+              className="group flex items-center gap-1.5 sm:gap-2 rounded-full border border-black/15 bg-[#faf8f5] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black shadow-xs transition-all hover:border-[#d71920] hover:bg-[#d71920] hover:text-white cursor-pointer shrink-0"
             >
-              <Sparkles className="size-3.5 text-[#d71920] transition-colors group-hover:text-white" />
-              <span>Demander un parfum</span>
+              <Sparkles className="size-3.5 text-[#d71920] transition-colors group-hover:text-white shrink-0" />
+              <span className="hidden sm:inline">Demander un parfum</span>
+              <span className="sm:hidden">Demande</span>
             </button>
 
             {/* Shopping Cart Indicator */}
@@ -102,7 +103,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-black lg:hidden cursor-pointer"
+              className="p-1.5 sm:p-2 text-black lg:hidden cursor-pointer shrink-0"
               aria-label="Ouvrir le menu de navigation"
             >
               {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}

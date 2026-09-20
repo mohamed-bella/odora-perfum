@@ -124,10 +124,10 @@ export default async function HomePage() {
 
       {/* Prestige Arabic Edit Banner */}
       <section className="page-shell py-8 sm:py-12">
-        <div className="relative min-h-[400px] overflow-hidden bg-[radial-gradient(circle_at_65%_40%,#fff8e9_0%,#ead9bb_50%,#d1b88c_100%)] px-8 py-12 sm:px-14">
-          <div className="relative z-20 max-w-md py-8">
+        <div className="relative min-h-[380px] sm:min-h-[400px] overflow-hidden bg-[radial-gradient(circle_at_65%_40%,#fff8e9_0%,#ead9bb_50%,#d1b88c_100%)] px-6 py-10 sm:px-14 sm:py-12">
+          <div className="relative z-20 max-w-md py-4 sm:py-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9a6b25]">Édition Prestige</p>
-            <h2 className="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em] sm:text-6xl">Collection<br />Orientale & Arabe</h2>
+            <h2 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em]">Collection<br />Orientale & Arabe</h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-black/55">Oud somptueux, ambre chaleureux et épices précieuses dans des compositions contemporaines raffinées.</p>
             <ShopButton label="Explorer la collection" />
           </div>
@@ -137,9 +137,9 @@ export default async function HomePage() {
       </section>
 
       {/* Curated Gift sets */}
-      <section id="gifts" className="page-shell grid gap-8 py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-black/50">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
-        <div className="grid grid-cols-3 gap-4">
+      <section id="gifts" className="page-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
+        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-3xl sm:text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-black/50">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {products.slice(0, 3).map((product) => (
             <Link
               href={`/store/${product.slug}`}
@@ -161,8 +161,8 @@ export default async function HomePage() {
       </section>
 
       {/* Guarantees & Services */}
-      <section className="bg-[#f2f2f2] py-12">
-        <div className="page-shell grid gap-5 text-center sm:grid-cols-4">
+      <section className="bg-[#f2f2f2] py-10 sm:py-12">
+        <div className="page-shell grid grid-cols-2 gap-4 text-center sm:grid-cols-4 sm:gap-5">
           <Service icon={Truck} title="Livraison Rapide" />
           <Service icon={ShieldCheck} title="Paiement Sécurisé" />
           <Service icon={Headphones} title="Service Client Dédié" />

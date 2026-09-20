@@ -17,13 +17,13 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-black/10 bg-[#f7f7f7] text-[#151515]">
+    <footer className="w-full border-t border-black/10 bg-[#f7f7f7] text-[#151515] overflow-hidden">
       {/* Newsletter / Direct Access Banner */}
       <div className="bg-[#111] text-white">
         <div className="page-shell flex flex-col items-center justify-between gap-5 py-8 text-center md:flex-row md:text-left">
-          <div>
+          <div className="max-w-xl">
             <p className="text-sm font-bold uppercase tracking-[0.16em] flex items-center justify-center md:justify-start gap-2">
-              <ShieldCheck className="size-4 text-[#d71920]" />
+              <ShieldCheck className="size-4 text-[#d71920] shrink-0" />
               Club Stock Direct
             </p>
             <p className="mt-1 text-xs text-white/60">
@@ -32,12 +32,12 @@ export function Footer() {
           </div>
 
           {subscribed ? (
-            <div className="flex items-center gap-2 rounded bg-emerald-950/80 border border-emerald-500/40 px-5 py-3 text-xs text-emerald-300">
+            <div className="flex items-center gap-2 rounded bg-emerald-950/80 border border-emerald-500/40 px-4 sm:px-5 py-3 text-xs text-emerald-300 max-w-md w-full">
               <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
-              <span>Merci ! Vous êtes maintenant inscrit à notre liste privée de parfums.</span>
+              <span className="text-left text-[11px] sm:text-xs">Merci ! Vous êtes maintenant inscrit à notre liste privée de parfums.</span>
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="flex w-full max-w-md">
+            <form onSubmit={handleSubscribe} className="flex w-full max-w-md flex-col sm:flex-row gap-2 sm:gap-0">
               <input
                 type="email"
                 required
@@ -45,11 +45,11 @@ export function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 aria-label="Adresse e-mail"
                 placeholder="Entrez votre adresse e-mail"
-                className="h-11 flex-1 bg-white px-4 text-xs text-black outline-none placeholder:text-black/40"
+                className="h-11 min-w-0 flex-1 bg-white px-4 text-xs text-black outline-none placeholder:text-black/40"
               />
               <button
                 type="submit"
-                className="h-11 bg-[#d71920] px-6 text-[10px] font-bold uppercase tracking-[0.18em] text-white hover:bg-[#b5141a] transition-colors cursor-pointer"
+                className="h-11 shrink-0 bg-[#d71920] px-5 sm:px-6 text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white hover:bg-[#b5141a] transition-colors cursor-pointer"
               >
                 S&apos;inscrire
               </button>
@@ -59,7 +59,7 @@ export function Footer() {
       </div>
 
       {/* Main Footer Links */}
-      <div className="page-shell grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-4">
+      <div className="page-shell grid gap-10 py-12 sm:py-14 sm:grid-cols-2 md:grid-cols-4">
         {/* Brand Column */}
         <div className="space-y-4">
           <Link href="/" className="inline-block transition-transform hover:scale-[1.02]">
@@ -67,14 +67,14 @@ export function Footer() {
             <img
               src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
               alt="ODORA PARFUM"
-              className="h-14 w-auto object-contain"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
           </Link>
           <p className="max-w-xs text-xs leading-relaxed text-black/60">
             Parfums fins 100% originaux provenant directement des stocks européens vérifiés à prix équitables. Protégés contre les marges intermédiaires et la revente abusive.
           </p>
           <div className="pt-1 text-[11px] font-medium text-emerald-800 flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5" />
+            <ShieldCheck className="size-3.5 shrink-0" />
             <span>Garantie Anti-Revendeurs</span>
           </div>
         </div>
@@ -106,10 +106,10 @@ export function Footer() {
           <div className="space-y-1.5">
             <a
               href="mailto:contact@parfumodora.com"
-              className="flex items-center gap-2 text-black hover:text-[#d71920] font-semibold transition-colors"
+              className="flex items-center gap-2 text-black hover:text-[#d71920] font-semibold transition-colors break-all"
             >
-              <Mail className="size-3.5 text-[#d71920]" />
-              contact@parfumodora.com
+              <Mail className="size-3.5 text-[#d71920] shrink-0" />
+              <span>contact@parfumodora.com</span>
             </a>
 
             <a
@@ -118,21 +118,21 @@ export function Footer() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
             >
-              <MessageSquare className="size-3.5" />
-              WhatsApp: +212 705 221 916
+              <MessageSquare className="size-3.5 shrink-0" />
+              <span>WhatsApp: +212 705 221 916</span>
             </a>
 
             <a
               href="tel:+212705221916"
               className="flex items-center gap-2 text-black/70 hover:text-black font-semibold transition-colors"
             >
-              <Phone className="size-3.5 text-black/40" />
-              +212 705 221 916 (07 05 22 19 16)
+              <Phone className="size-3.5 text-black/40 shrink-0" />
+              <span>+212 705 221 916</span>
             </a>
 
             <div className="flex items-start gap-2 text-black/60 pt-1">
               <MapPin className="size-3.5 text-black/40 mt-1 shrink-0" />
-              <span>Casablanca, Maroc · Paiement à la livraison partout au Maroc</span>
+              <span>Casablanca, Maroc · Paiement à la livraison</span>
             </div>
           </div>
 
@@ -149,16 +149,16 @@ export function Footer() {
 
       {/* Sub-footer */}
       <div className="border-t border-black/10 py-6">
-        <div className="page-shell flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] uppercase tracking-[0.16em] text-black/40">
-          <p>© 2026 ODORA Parfums Maroc · Tous droits réservés.</p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-black">Confidentialité</Link>
-            <span>·</span>
-            <Link href="/cookies" className="hover:text-black">Cookies</Link>
-            <span>·</span>
-            <Link href="/terms" className="hover:text-black">Conditions</Link>
-            <span>·</span>
-            <Link href="/authenticity" className="hover:text-black">Authenticité</Link>
+        <div className="page-shell flex flex-col items-center justify-between gap-4 text-center sm:text-left sm:flex-row text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-black/50">
+          <p className="text-center sm:text-left">© 2026 ODORA Parfums Maroc · Tous droits réservés.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-end">
+            <Link href="/privacy" className="hover:text-black transition-colors">Confidentialité</Link>
+            <span className="text-black/30">·</span>
+            <Link href="/cookies" className="hover:text-black transition-colors">Cookies</Link>
+            <span className="text-black/30">·</span>
+            <Link href="/terms" className="hover:text-black transition-colors">Conditions</Link>
+            <span className="text-black/30">·</span>
+            <Link href="/authenticity" className="hover:text-black transition-colors">Authenticité</Link>
           </div>
         </div>
       </div>

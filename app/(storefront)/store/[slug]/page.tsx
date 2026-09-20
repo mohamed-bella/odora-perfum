@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="py-2 lg:sticky lg:top-8 self-start">
           <div className="w-full max-w-lg">
             <p className="eyebrow">{product.categoryName ?? product.size}</p>
-            <h1 className="display-title mt-3 text-5xl sm:text-6xl font-extrabold text-black">
+            <h1 className="display-title mt-3 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-black break-words">
               {product.name}
             </h1>
             <p className="mt-5 text-2xl font-extrabold text-black">{formatMoney(product.price)}</p>
