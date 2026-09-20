@@ -1,11 +1,6 @@
 name = "odora-perfum"
-main = "worker.ts"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
-
-[assets]
-directory = "public"
-binding = "ASSETS"
 
 [vars]
 ADMIN_EMAIL = "admin@odora.local"
