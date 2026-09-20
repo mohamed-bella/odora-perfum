@@ -54,5 +54,13 @@
     "image": null,
     "sortOrder": 6,
     "active": true
+  },
+  {
+    "id": "cat-1789944436898",
+    "slug": "offres",
+    "name": "OFFRES",
+    "image": "/uploads/1789944434810-signe-de-special-d-offre-5527615.jpg",
+    "sortOrder": 2,
+    "active": true
   }
 ]

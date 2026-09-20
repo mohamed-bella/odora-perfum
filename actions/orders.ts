@@ -11,6 +11,7 @@ import {
   type OrderStatus,
 } from "@/lib/db/orders";
 import { sendOrderNotificationEmail } from "@/lib/email/resend";
+import { sendWhatsAppOrderNotification } from "@/lib/whatsapp/gateway";
 
 const orderItemSchema = z.object({
   productId: z.string().optional(),
@@ -71,12 +72,20 @@ export async function createOrderAction(rawInput: unknown): Promise<OrderActionR
       status: "PENDING",
     });
 
-    // 2. Envoyer l'alerte email Resend
+    // 2. Envoyer l'alerte WhatsApp instantanée au propriétaire (en français avec détails client)
+    try {
+      await sendWhatsAppOrderNotification(order);
+    } catch (waErr) {
+      console.error("Failed to send WhatsApp order notification to owner", waErr);
+    }
+
+    // 3. Envoyer l'alerte email Resend
     try {
       await sendOrderNotificationEmail(order);
     } catch (emailErr) {
       console.error("Failed to send order email notification via Resend", emailErr);
     }
+
 
     // 3. Revalider le dashboard admin et les commandes
     revalidatePath("/admin/orders");
