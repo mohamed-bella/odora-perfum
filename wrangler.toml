@@ -1,6 +1,11 @@
 name = "odora-perfum"
+main = "worker.ts"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
 
 [vars]
 ADMIN_EMAIL = "admin@odora.local"
@@ -13,3 +18,6 @@ NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "dxg2nsnkj"
 RESEND_API_KEY = "re_W3213Po4_ESMuycZDs5aRdRghquP3xopk"
 RESEND_FROM = "ODORA <contact@parfumodora.com>"
 USE_DEMO_DATA = "true"
+WHATSAPP_GATEWAY_URL = "http://oh7zhjgm4frt4vhfzpslame9.46.225.98.116.sslip.io"
+WHATSAPP_GATEWAY_TOKEN = "dev_token"
+WHATSAPP_OWNER_NUMBER = "212705221916"
