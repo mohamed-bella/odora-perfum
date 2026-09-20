@@ -148,18 +148,32 @@ export function Footer() {
       </div>
 
       {/* Sub-footer */}
-      <div className="border-t border-black/10 py-6">
-        <div className="page-shell flex flex-col items-center justify-between gap-4 text-center sm:text-left sm:flex-row text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-black/50">
-          <p className="text-center sm:text-left">© 2026 ODORA Parfums Maroc · Tous droits réservés.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-end">
-            <Link href="/privacy" className="hover:text-black transition-colors">Confidentialité</Link>
-            <span className="text-black/30">·</span>
-            <Link href="/cookies" className="hover:text-black transition-colors">Cookies</Link>
-            <span className="text-black/30">·</span>
-            <Link href="/terms" className="hover:text-black transition-colors">Conditions</Link>
-            <span className="text-black/30">·</span>
-            <Link href="/authenticity" className="hover:text-black transition-colors">Authenticité</Link>
-          </div>
+      <div className="border-t border-black/10 py-6 bg-black/[0.015]">
+        <div className="page-shell flex flex-col items-center justify-between gap-4 text-center sm:text-left sm:flex-row text-[11px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-black/50">
+          <p className="order-2 sm:order-1 text-center sm:text-left">
+            © 2026 ODORA Parfums Maroc · Tous droits réservés.
+          </p>
+
+          <nav
+            aria-label="Informations légales"
+            className="order-1 sm:order-2 grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:items-center sm:gap-x-4 sm:gap-y-0 text-center sm:text-right w-full sm:w-auto"
+          >
+            <Link href="/privacy" className="py-1 hover:text-black transition-colors font-medium">
+              Confidentialité
+            </Link>
+            <span className="hidden sm:inline text-black/25">·</span>
+            <Link href="/cookies" className="py-1 hover:text-black transition-colors font-medium">
+              Cookies
+            </Link>
+            <span className="hidden sm:inline text-black/25">·</span>
+            <Link href="/terms" className="py-1 hover:text-black transition-colors font-medium">
+              Conditions
+            </Link>
+            <span className="hidden sm:inline text-black/25">·</span>
+            <Link href="/authenticity" className="py-1 hover:text-black transition-colors font-medium">
+              Authenticité
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

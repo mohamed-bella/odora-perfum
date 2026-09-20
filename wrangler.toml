@@ -1,0 +1,15 @@
+name = "odora-perfum"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ADMIN_EMAIL = "admin@odora.local"
+ADMIN_PASSWORD = "TEnOyZF6baSclcxeIYSz"
+CLOUDINARY_API_KEY = "525122478534483"
+CLOUDINARY_API_SECRET = "KdYqQSEWRZHjC1LKgoWeeDPgwVY"
+DATABASE_URL = "postgresql://postgres:2wYj2oL5EV1ARDk7ZZ5OsJIx2LDUOu0ZgHqcM96kmcaAyd4YYA6fx1exZpMCGieE@gvo0elc4rqduygwcweopzqi0:5432/odora_perfum"
+JWT_SECRET = "qnO07o6NdS9lciWvYX0P_i4QRLFLoI15meKRmUrRR-I"
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "dxg2nsnkj"
+RESEND_API_KEY = "re_W3213Po4_ESMuycZDs5aRdRghquP3xopk"
+RESEND_FROM = "ODORA <contact@parfumodora.com>"
+USE_DEMO_DATA = "true"
