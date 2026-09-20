@@ -11,13 +11,14 @@ import {
   ShieldCheck,
   MessageCircle,
   PackageCheck,
+  Phone,
 } from "lucide-react";
 
 import { createOrderAction } from "@/actions/orders";
 import type { Order } from "@/lib/db/orders";
 import { formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
+import { OWNER_WHATSAPP_NUMBER } from "@/lib/constants";
 
 const MOROCCO_CITIES = [
   "Casablanca",
@@ -50,11 +51,10 @@ interface ProductDirectOrderFormProps {
 
 export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps) {
   const [customerName, setCustomerName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [city, setCity] = useState("Casablanca");
   const [customCity, setCustomCity] = useState("");
   const [address, setAddress] = useState("");
-  const [email, setEmail] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -68,8 +68,8 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
       setErrorMsg("Veuillez renseigner votre nom complet.");
       return;
     }
-    if (!phone.trim() || phone.trim().length < 8) {
-      setErrorMsg("Veuillez renseigner un numéro de téléphone ou WhatsApp valide.");
+    if (!whatsappNumber.trim() || whatsappNumber.trim().length < 8) {
+      setErrorMsg("Veuillez renseigner un numéro WhatsApp valide.");
       return;
     }
 
@@ -88,8 +88,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
       try {
         const res = await createOrderAction({
           customerName: customerName.trim(),
-          phone: phone.trim(),
-          email: email.trim() || undefined,
+          phone: whatsappNumber.trim(),
           city: finalCity,
           address: address.trim(),
           items: [
@@ -117,7 +116,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
   }
 
   if (placedOrder) {
-    const whatsappLink = `https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    const ownerWhatsAppLink = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(
       `Bonjour ODORA, j'ai passé la commande n°${placedOrder.orderNumber} pour ${quantity}x ${product.name} (${formatMoney(
         placedOrder.total
       )}). Merci de confirmer l'expédition.`
@@ -152,7 +151,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
             <span className="font-bold text-black">{placedOrder.city}, {placedOrder.address}</span>
           </div>
           <div className="flex justify-between border-b border-black/5 pb-1.5">
-            <span className="text-black/60">Téléphone client :</span>
+            <span className="text-black/60">WhatsApp client :</span>
             <span className="font-bold text-black">{placedOrder.phone}</span>
           </div>
           <div className="flex justify-between pt-1 font-bold text-sm">
@@ -163,7 +162,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
 
         <div className="space-y-2 pt-1">
           <a
-            href={whatsappLink}
+            href={ownerWhatsAppLink}
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
@@ -174,7 +173,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
         </div>
 
         <p className="text-[11px] text-black/45 leading-relaxed">
-          Une alerte a été transmise en temps réel au responsable ODORA. Notre livreur vous appellera par téléphone avant l'arrivée du colis.
+          Une alerte a été transmise en temps réel au responsable ODORA sur WhatsApp. Notre livreur vous contactera par téléphone avant l'arrivée du colis.
         </p>
       </div>
     );
@@ -222,52 +221,41 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
           />
         </div>
 
-        {/* WhatsApp / Phone Number */}
+        {/* WhatsApp Number (used instead of email) */}
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-            Numéro de Téléphone / WhatsApp <span className="text-[#d71920]">*</span>
+          <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
+            <Phone className="size-3 text-[#25D366]" />
+            <span>Numéro WhatsApp <span className="text-[#d71920]">*</span></span>
           </label>
           <input
             type="tel"
             required
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            value={whatsappNumber}
+            onChange={(e) => setWhatsappNumber(e.target.value)}
             placeholder="Ex. 06 12 34 56 78 ou +212 6..."
             className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
           />
+          <p className="mt-1 text-[10px] text-black/40 ml-1">
+            Votre numéro servira pour confirmer votre commande et organiser la livraison.
+          </p>
         </div>
 
-        {/* City and Email grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-              Ville <span className="text-[#d71920]">*</span>
-            </label>
-            <select
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="h-11 w-full rounded-xl border border-black/20 bg-white px-3 text-xs font-medium text-black outline-none focus:border-black transition-colors cursor-pointer"
-            >
-              {MOROCCO_CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-              Email <span className="text-black/35 font-normal">(Optionnel)</span>
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="votre@email.com"
-              className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
-            />
-          </div>
+        {/* City selection */}
+        <div>
+          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
+            Ville <span className="text-[#d71920]">*</span>
+          </label>
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="h-11 w-full rounded-xl border border-black/20 bg-white px-3 text-xs font-medium text-black outline-none focus:border-black transition-colors cursor-pointer"
+          >
+            {MOROCCO_CITIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
         </div>
 
         {city === "Autre ville au Maroc" && (
@@ -301,7 +289,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
           />
         </div>
 
-        {/* Quantity (qte) */}
+        {/* Quantity */}
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
             Quantité

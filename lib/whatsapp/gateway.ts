@@ -1,11 +1,14 @@
 import http from "node:http";
 import type { Order } from "@/lib/db/orders";
 import { formatMoney } from "@/lib/format";
-import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
+import { OWNER_WHATSAPP_NUMBER } from "@/lib/constants";
 
+
+export const CONSTANT_OWNER_WHATSAPP = OWNER_WHATSAPP_NUMBER; // "212705221916"
 const DEFAULT_GATEWAY_HOST = "oh7zhjgm4frt4vhfzpslame9.46.225.98.116.sslip.io";
 const GATEWAY_FALLBACK_IP = "46.225.98.116";
 const DEFAULT_TOKEN = "dev_token";
+
 
 
 /**
@@ -140,8 +143,9 @@ export async function sendWhatsAppOrderNotification(order: Order): Promise<{
   messageId?: string;
   error?: string;
 }> {
-  const ownerNumber = process.env.WHATSAPP_OWNER_NUMBER || ODORA_WHATSAPP_NUMBER;
+  const ownerNumber = OWNER_WHATSAPP_NUMBER; // "+212705221916"
   const message = formatOrderOwnerMessage(order);
+
 
   try {
     const result = await sendWhatsAppMessageDirect({
