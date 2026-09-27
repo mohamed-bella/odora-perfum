@@ -8,15 +8,9 @@ directory = ".open-next/assets"
 binding = "ASSETS"
 
 [vars]
-ADMIN_EMAIL = "admin@odora.local"
-ADMIN_PASSWORD = "TEnOyZF6baSclcxeIYSz"
-CLOUDINARY_API_KEY = "525122478534483"
-CLOUDINARY_API_SECRET = "KdYqQSEWRZHjC1LKgoWeeDPgwVY"
 USE_DEMO_DATA = "false"
 # Set DATABASE_URL and JWT_SECRET as encrypted Worker secrets with `wrangler secret put`.
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "dxg2nsnkj"
-RESEND_API_KEY = "re_W3213Po4_ESMuycZDs5aRdRghquP3xopk"
 RESEND_FROM = "ODORA <contact@parfumodora.com>"
 WHATSAPP_GATEWAY_URL = "http://oh7zhjgm4frt4vhfzpslame9.46.225.98.116.sslip.io"
-WHATSAPP_GATEWAY_TOKEN = "dev_token"
 WHATSAPP_OWNER_NUMBER = "212705221916"

@@ -157,8 +157,8 @@
     ],
     "featured": true,
     "active": true,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   },
   {
     "id": "demo-oud",
@@ -285,8 +285,8 @@
     ],
     "featured": true,
     "active": true,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   },
   {
     "id": "demo-atlas",
@@ -317,6 +317,38 @@
     ],
     "featured": false,
     "active": true,
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
+  },
+  {
+    "id": "perfume-guerlain-gardenia-provisional",
+    "slug": "guerlain-cruel-gardenia-candidate",
+    "name": "Guerlain Cruel Gardénia (correspondance à confirmer)",
+    "subtitle": "Gardénia · Ylang-ylang · Muscs",
+    "description": "Piste provisoire pour « GPL Gardaine » : Cruel Gardénia de Guerlain est une interprétation douce et musquée du gardénia, avec un accord gardénia et ylang-ylang enveloppé de muscs. Guerlain décrit un sillage recréé par des notes de rose, néroli, ylang-ylang et pêche. Identification à confirmer.",
+    "price": 0,
+    "compareAtPrice": null,
+    "stock": 0,
+    "image": "https://hrd-live.cdn.scayle.cloud/images/755432c60f60aa13e84e3dc96d3ea3b0.jpg",
+    "images": [
+      "https://hrd-live.cdn.scayle.cloud/images/755432c60f60aa13e84e3dc96d3ea3b0.jpg"
+    ],
+    "category": "Eau de Parfum",
+    "size": "100 ml",
+    "topNotes": [
+      "Rose",
+      "Néroli"
+    ],
+    "heartNotes": [
+      "Accord gardénia",
+      "Ylang-ylang"
+    ],
+    "baseNotes": [
+      "Muscs",
+      "Pêche"
+    ],
+    "featured": false,
+    "active": false,
     "categoryId": "cat-men",
     "categoryName": "Hommes"
   },
@@ -388,31 +420,30 @@
     "categoryName": "Hommes"
   },
   {
-    "id": "perfume-myslf-absolu",
-    "slug": "ysl-myslf-absolu",
-    "name": "Yves Saint Laurent MYSLF L'ABSOLU",
-    "subtitle": "Gingembre · Fleur d'oranger · Bois",
-    "description": "Une interprétation intense et épicée de MYSLF. Le gingembre frais et la cardamome ouvrent la fragrance, suivis d'une fleur d'oranger lumineuse et d'un fond boisé dominé par le patchouli.",
+    "id": "perfume-myslf-noir",
+    "slug": "ysl-myslf-eau-de-parfum",
+    "name": "Yves Saint Laurent MYSLF Eau de Parfum",
+    "subtitle": "Bergamote · Fleur d’oranger · Patchouli",
+    "description": "Un parfum boisé floral contrasté : la bergamote de Calabre et le vert de bergamote ouvrent la composition, suivis d’un cœur d’absolu de fleur d’oranger de Tunisie. Le patchouli d’Indonésie et Ambrofix apportent un fond boisé texturé.",
     "price": 0,
     "compareAtPrice": null,
     "stock": 0,
-    "image": "https://www.yslbeauty.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw08b8c030/images/PACKSHOTS/FRAGRANCE/FOR_HIM/WW-51427YSL_myslf-l-absolu/3614274329407_myself-l-absolu_40ml_main.jpg?q=85&sfrm=png&sh=320&sm=cut&sw=320",
+    "image": "https://media.sephora.eu/content/dam/digital/pim/published/Y/YVES_SAINT_LAURENT/701839/326687-media_swatch.jpg?scaleHeight=undefined&scaleMode=undefined&scaleWidth=undefined",
     "images": [
-      "https://www.yslbeauty.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw08b8c030/images/PACKSHOTS/FRAGRANCE/FOR_HIM/WW-51427YSL_myslf-l-absolu/3614274329407_myself-l-absolu_40ml_main.jpg?q=85&sfrm=png&sh=320&sm=cut&sw=320"
+      "https://media.sephora.eu/content/dam/digital/pim/published/Y/YVES_SAINT_LAURENT/701839/326687-media_swatch.jpg?scaleHeight=undefined&scaleMode=undefined&scaleWidth=undefined"
     ],
-    "category": "Parfum",
+    "category": "Eau de Parfum",
     "size": "100 ml",
     "topNotes": [
-      "Bergamote",
-      "Gingembre frais",
-      "Cardamome"
+      "Bergamote de Calabre",
+      "Vert de bergamote"
     ],
     "heartNotes": [
-      "Fleur d'oranger"
+      "Absolu de fleur d’oranger de Tunisie"
     ],
     "baseNotes": [
-      "Patchouli",
-      "Bois sensuels"
+      "Patchouli d’Indonésie",
+      "Ambrofix"
     ],
     "featured": false,
     "active": false,
@@ -521,8 +552,8 @@
     ],
     "featured": false,
     "active": false,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   },
   {
     "id": "perfume-bianco-latte",
@@ -588,8 +619,8 @@
     ],
     "featured": false,
     "active": false,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   },
   {
     "id": "perfume-kayali-vanilla-28",
@@ -622,8 +653,8 @@
     ],
     "featured": false,
     "active": false,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   },
   {
     "id": "perfume-kayali-lovefest-burning-cherry-48",
@@ -661,7 +692,8 @@
     ],
     "featured": false,
     "active": false,
-    "categoryId": "cat-women",
-    "categoryName": "Femmes"
+    "categoryId": "cat-men",
+    "categoryName": "Hommes"
   }
 ]
+
