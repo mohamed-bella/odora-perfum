@@ -1,85 +1,78 @@
 import { PrismaClient } from "@prisma/client";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const prisma = new PrismaClient();
 
+type CatalogProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  subtitle: string;
+  description: string;
+  price: number;
+  compareAtPrice: number | null;
+  stock: number;
+  images: string[];
+  category: string;
+  size: string;
+  topNotes: string[];
+  heartNotes: string[];
+  baseNotes: string[];
+  featured: boolean;
+  active: boolean;
+};
+
 async function main() {
-  // Seed categories
-  const edp = await prisma.category.upsert({
-    where: { slug: "eau-de-parfum" },
-    update: {},
-    create: { slug: "eau-de-parfum", name: "Eau de Parfum", sortOrder: 0 },
-  });
+  const products = JSON.parse(
+    readFileSync(resolve(process.cwd(), "data/preview-products.json"), "utf8"),
+  ) as CatalogProduct[];
+  const requestedProducts = products.filter((product) => product.id.startsWith("perfume-"));
 
-  const extrait = await prisma.category.upsert({
-    where: { slug: "extrait-de-parfum" },
-    update: {},
-    create: { slug: "extrait-de-parfum", name: "Extrait de Parfum", sortOrder: 1 },
-  });
+  const categories = new Map<string, string>();
+  for (const [slug, name, sortOrder] of [
+    ["eau-de-parfum", "Eau de Parfum", 0],
+    ["extrait-de-parfum", "Extrait de Parfum", 1],
+    ["parfum", "Parfum", 2],
+    ["eau-de-parfum-intense", "Eau de Parfum Intense", 3],
+  ] as const) {
+    const category = await prisma.category.upsert({
+      where: { slug },
+      update: { name, sortOrder, active: true },
+      create: { slug, name, sortOrder, active: true },
+    });
+    categories.set(name, category.id);
+  }
 
-  const arabic = await prisma.category.upsert({
-    where: { slug: "arabic" },
-    update: {},
-    create: { slug: "arabic", name: "Oriental & Arabe", sortOrder: 2 },
-  });
+  for (const product of requestedProducts) {
+    const categoryId = categories.get(product.category);
+    if (!categoryId) throw new Error(`Missing category for ${product.name}: ${product.category}`);
 
-  // Seed products
-  const products = [
-    {
-      slug: "velours-noir",
-      name: "Velours Noir",
-      subtitle: "Ambre · Bois précieux · Nuit",
-      description: "<p>Une composition ténébreuse et enveloppante où le safran et la rose noire se fondent dans un oud chaleureux et une vanille fumée.</p>",
-      price: 1290,
-      stock: 12,
-      images: ["/images/odora-bottle-real.png"],
-      categoryId: extrait.id,
-      size: "100 ml",
-      topNotes: ["Safran", "Poivre rose"],
-      heartNotes: ["Rose noire", "Encens"],
-      baseNotes: ["Oud", "Vanille fumée"],
-      featured: true,
-    },
-    {
-      slug: "santal-dore",
-      name: "Santal Doré",
-      subtitle: "Bois de santal · Iris · Peau",
-      description: "<p>Un santal onctueux et un iris lumineux, adoucis par le musc pour un sillage intime et magnétiquement discret.</p>",
-      price: 1150,
-      stock: 7,
-      images: ["/images/odora-bottle-real.png"],
-      categoryId: edp.id,
-      size: "100 ml",
-      topNotes: ["Bergamote", "Cardamome"],
-      heartNotes: ["Iris", "Feuille de violette"],
-      baseNotes: ["Bois de santal", "Musc blanc"],
-      featured: true,
-    },
-    {
-      slug: "oud-majeste",
-      name: "Oud Majesté",
-      subtitle: "Oud · Safran · Cuir noble",
-      description: "<p>Oud précieux et safran enveloppés d'un cuir velouté pour une signature olfactive opulente en soirée.</p>",
-      price: 1490,
-      stock: 6,
-      images: ["/images/odora-bottle-real.png"],
-      categoryId: arabic.id,
-      size: "100 ml",
-      topNotes: ["Safran", "Noix de muscade"],
-      heartNotes: ["Oud", "Bois de rose"],
-      baseNotes: ["Cuir", "Ambre"],
-      featured: true,
-    },
-  ];
+    const data = {
+      name: product.name,
+      subtitle: product.subtitle,
+      description: product.description,
+      price: product.price,
+      compareAtPrice: product.compareAtPrice,
+      stock: product.stock,
+      images: product.images,
+      categoryId,
+      size: product.size,
+      topNotes: product.topNotes,
+      heartNotes: product.heartNotes,
+      baseNotes: product.baseNotes,
+      featured: product.featured,
+      active: product.active,
+    };
 
-  for (const product of products) {
     await prisma.product.upsert({
       where: { slug: product.slug },
-      update: product,
-      create: product,
+      update: data,
+      create: { id: product.id, slug: product.slug, ...data },
     });
   }
 
-  console.log("Seeded categories and products.");
+  console.log(`Seeded ${requestedProducts.length} requested perfume products.`);
 }
 
 main()
