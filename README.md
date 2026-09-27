@@ -14,7 +14,7 @@ The local environment uses preview catalogue data because the Coolify database h
 
 ## Coolify deployment
 
-Configure the application on the same Coolify network as PostgreSQL, then set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET`, and `USE_DEMO_DATA=false`.
+Configure the application on the same Coolify network as PostgreSQL, then set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `JWT_SECRET` as runtime secrets/environment variables, and set `USE_DEMO_DATA=false`. The PostgreSQL URL is private to the Coolify network; use the database's internal URL from an app attached to that network. Do not commit database credentials to `wrangler.toml` or other source files. For a Cloudflare Worker deployment, provide a database connection compatible with Cloudflare Workers (for example, a provider-supported HTTP driver) instead of the private Coolify hostname.
 
 Apply the schema and initial catalogue from a Coolify terminal or release command:
 
