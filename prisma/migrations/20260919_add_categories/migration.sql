@@ -21,11 +21,11 @@ CREATE INDEX "Category_active_sortOrder_idx" ON "Category"("active", "sortOrder"
 -- AlterTable: add categoryId column (nullable, preserving existing rows)
 ALTER TABLE "Product" ADD COLUMN "categoryId" TEXT;
 
--- Add optional subtitle used by the current product model and admin form.
-ALTER TABLE "Product" ADD COLUMN "subtitle" TEXT;
-
 -- AlterTable: change description to TEXT
 ALTER TABLE "Product" ALTER COLUMN "description" TYPE TEXT;
+
+-- DropIndex on old string category
+DROP INDEX IF EXISTS "Product_category_idx";
 
 -- CreateIndex
 CREATE INDEX "Product_categoryId_idx" ON "Product"("categoryId");

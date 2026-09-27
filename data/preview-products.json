@@ -330,14 +330,25 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Agrumes", "Aromates"],
-    "heartNotes": ["Notes ambrées", "Cèdre"],
-    "baseNotes": ["Bois de santal", "Musc"],
+    "topNotes": [
+      "Agrumes",
+      "Aromates"
+    ],
+    "heartNotes": [
+      "Notes ambrées",
+      "Cèdre"
+    ],
+    "baseNotes": [
+      "Bois de santal",
+      "Musc"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-men",
     "categoryName": "Hommes"
   },
@@ -351,14 +362,28 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Accord de rhum", "Bergamote", "Élémi"],
-    "heartNotes": ["Lavande", "Davana"],
-    "baseNotes": ["Vanille de Madagascar", "Cèdre", "Châtaigne", "Patchouli"],
+    "topNotes": [
+      "Accord de rhum",
+      "Bergamote",
+      "Élémi"
+    ],
+    "heartNotes": [
+      "Lavande",
+      "Davana"
+    ],
+    "baseNotes": [
+      "Vanille de Madagascar",
+      "Cèdre",
+      "Châtaigne",
+      "Patchouli"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-men",
     "categoryName": "Hommes"
   },
@@ -372,14 +397,23 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Parfum",
     "size": "100 ml",
-    "topNotes": ["Gingembre", "Notes épicées fraîches"],
-    "heartNotes": ["Fleur d'oranger"],
-    "baseNotes": ["Bois chauds"],
+    "topNotes": [
+      "Gingembre",
+      "Notes épicées fraîches"
+    ],
+    "heartNotes": [
+      "Fleur d'oranger"
+    ],
+    "baseNotes": [
+      "Bois chauds"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-men",
     "categoryName": "Hommes"
   },
@@ -393,14 +427,33 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Extrait de Parfum",
     "size": "100 ml",
-    "topNotes": ["Bergamote", "Notes vertes", "Gingembre bleu", "Poivre rose"],
-    "heartNotes": ["Cassis", "Rose turque", "Cardamome"],
-    "baseNotes": ["Patchouli", "Cèdre", "Vanille", "Benjoin", "Ambre gris", "Musc", "Santal"],
+    "topNotes": [
+      "Bergamote",
+      "Notes vertes",
+      "Gingembre bleu",
+      "Poivre rose"
+    ],
+    "heartNotes": [
+      "Cassis",
+      "Rose turque",
+      "Cardamome"
+    ],
+    "baseNotes": [
+      "Patchouli",
+      "Cèdre",
+      "Vanille",
+      "Benjoin",
+      "Ambre gris",
+      "Musc",
+      "Santal"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-unisex",
     "categoryName": "Unisexe"
   },
@@ -414,14 +467,25 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Bergamote", "Agrumes"],
-    "heartNotes": ["Thé noir", "Épices"],
-    "baseNotes": ["Ambre", "Ambrox"],
+    "topNotes": [
+      "Bergamote",
+      "Agrumes"
+    ],
+    "heartNotes": [
+      "Thé noir",
+      "Épices"
+    ],
+    "baseNotes": [
+      "Ambre",
+      "Ambrox"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-unisex",
     "categoryName": "Unisexe"
   },
@@ -435,14 +499,26 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "80 ml",
-    "topNotes": ["Bergamote", "Gingembre frais"],
-    "heartNotes": ["Fleur d'oranger", "Jasmin sambac", "Tubéreuse"],
-    "baseNotes": ["Patchouli", "Vétiver"],
+    "topNotes": [
+      "Bergamote",
+      "Gingembre frais"
+    ],
+    "heartNotes": [
+      "Fleur d'oranger",
+      "Jasmin sambac",
+      "Tubéreuse"
+    ],
+    "baseNotes": [
+      "Patchouli",
+      "Vétiver"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-women",
     "categoryName": "Femmes"
   },
@@ -456,14 +532,24 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Caramel"],
-    "heartNotes": ["Miel", "Coumarine"],
-    "baseNotes": ["Vanille", "Musc blanc"],
+    "topNotes": [
+      "Caramel"
+    ],
+    "heartNotes": [
+      "Miel",
+      "Coumarine"
+    ],
+    "baseNotes": [
+      "Vanille",
+      "Musc blanc"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-unisex",
     "categoryName": "Unisexe"
   },
@@ -477,14 +563,29 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum Intense",
     "size": "90 ml",
-    "topNotes": ["Lavande française", "Mandarine", "Bergamote"],
-    "heartNotes": ["Fleur d'oranger", "Jasmin sambac", "Accord d'orchidée"],
-    "baseNotes": ["Vanille de Madagascar", "Vétiver", "Fève tonka", "Accord ambré"],
+    "topNotes": [
+      "Lavande française",
+      "Mandarine",
+      "Bergamote"
+    ],
+    "heartNotes": [
+      "Fleur d'oranger",
+      "Jasmin sambac",
+      "Accord d'orchidée"
+    ],
+    "baseNotes": [
+      "Vanille de Madagascar",
+      "Vétiver",
+      "Fève tonka",
+      "Accord ambré"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-women",
     "categoryName": "Femmes"
   },
@@ -498,14 +599,27 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Orchidée vanillée", "Jasmin"],
-    "heartNotes": ["Vanille", "Fève tonka"],
-    "baseNotes": ["Sucre brun", "Bois ambrés", "Musc", "Patchouli"],
+    "topNotes": [
+      "Orchidée vanillée",
+      "Jasmin"
+    ],
+    "heartNotes": [
+      "Vanille",
+      "Fève tonka"
+    ],
+    "baseNotes": [
+      "Sucre brun",
+      "Bois ambrés",
+      "Musc",
+      "Patchouli"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-women",
     "categoryName": "Femmes"
   },
@@ -519,14 +633,32 @@
     "compareAtPrice": null,
     "stock": 0,
     "image": "/images/odora-bottle-real.png",
-    "images": ["/images/odora-bottle-real.png"],
+    "images": [
+      "/images/odora-bottle-real.png"
+    ],
     "category": "Eau de Parfum",
     "size": "100 ml",
-    "topNotes": ["Cerise ardente", "Bergamote", "Framboise"],
-    "heartNotes": ["Rose de Damas", "Jasmin sambac", "Héliotrope", "Praliné"],
-    "baseNotes": ["Palo santo", "Bois de gaïac", "Patchouli", "Fève tonka", "Vétiver", "Ambrettolide"],
+    "topNotes": [
+      "Cerise ardente",
+      "Bergamote",
+      "Framboise"
+    ],
+    "heartNotes": [
+      "Rose de Damas",
+      "Jasmin sambac",
+      "Héliotrope",
+      "Praliné"
+    ],
+    "baseNotes": [
+      "Palo santo",
+      "Bois de gaïac",
+      "Patchouli",
+      "Fève tonka",
+      "Vétiver",
+      "Ambrettolide"
+    ],
     "featured": false,
-    "active": true,
+    "active": false,
     "categoryId": "cat-women",
     "categoryName": "Femmes"
   }

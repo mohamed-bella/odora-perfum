@@ -10,6 +10,7 @@ CREATE TABLE "Product" (
   "compareAtPrice" DECIMAL(10,2),
   "stock" INTEGER NOT NULL DEFAULT 0,
   "images" TEXT[],
+  "category" TEXT NOT NULL,
   "size" TEXT NOT NULL DEFAULT '100 ml',
   "topNotes" TEXT[],
   "heartNotes" TEXT[],
@@ -47,6 +48,7 @@ CREATE TABLE "OrderItem" (
 
 CREATE UNIQUE INDEX "Product_slug_key" ON "Product"("slug");
 CREATE INDEX "Product_active_featured_idx" ON "Product"("active", "featured");
+CREATE INDEX "Product_category_idx" ON "Product"("category");
 CREATE INDEX "Order_status_createdAt_idx" ON "Order"("status", "createdAt");
 CREATE INDEX "Order_email_idx" ON "Order"("email");
 CREATE INDEX "OrderItem_orderId_idx" ON "OrderItem"("orderId");
