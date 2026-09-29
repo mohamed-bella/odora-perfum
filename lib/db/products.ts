@@ -23,6 +23,20 @@ const verifiedPackshots: Record<string, string> = {
   "marionnaud-6842485342413": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529110/odora/marionnaud/b9fdd63057abf9c960aa5e2862c36512.png",
   "perfume-kayali-vanilla-28": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525239/odora/products/kayali-vanilla-28.png",
   "perfume-kayali-lovefest-burning-cherry-48": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525241/odora/products/kayali-lovefest-burning-cherry-48.png",
+  "guerlain-cruel-gardenia-candidate": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525118/odora/products/guerlain-cruel-gardenia-candidate.jpg",
+  "guerlain-cruel-gardenia": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525118/odora/products/guerlain-cruel-gardenia-candidate.jpg",
+  "bleu-de-chanel-eau-de-parfum": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525228/odora/products/bleu-de-chanel-eau-de-parfum.jpg",
+  "stronger-with-you-absolutely": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790528801/odora/marionnaud/4677d5c7e2b76546968056a39c017630.png",
+  "ysl-myslf-eau-de-parfum": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529118/odora/marionnaud/b4577e1e189beb17bf52b86b33fb7053.png",
+  "ysl-myslf-le-parfum": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529118/odora/marionnaud/b4577e1e189beb17bf52b86b33fb7053.png",
+  "nishane-ani-extrait": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525123/odora/products/nishane-ani-extrait.jpg",
+  "louis-vuitton-imagination": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525233/odora/products/louis-vuitton-imagination.png",
+  "givenchy-linterdit-eau-de-parfum": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525235/odora/products/givenchy-linterdit-eau-de-parfum.webp",
+  "giardini-di-toscana-bianco-latte": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525235/odora/products/giardini-di-toscana-bianco-latte.png",
+  "ysl-libre-intense": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529110/odora/marionnaud/b9fdd63057abf9c960aa5e2862c36512.png",
+  "libre-intense-edp": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529110/odora/marionnaud/b9fdd63057abf9c960aa5e2862c36512.png",
+  "kayali-vanilla-28": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525239/odora/products/kayali-vanilla-28.png",
+  "kayali-lovefest-burning-cherry-48": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525241/odora/products/kayali-lovefest-burning-cherry-48.png",
 };
 
 export type StoreProduct = {
@@ -422,7 +436,7 @@ function toStoreProduct(row: {
   size: string; topNotes: string[]; heartNotes: string[]; baseNotes: string[];
   featured: boolean; active: boolean;
 }): StoreProduct {
-  const verifiedPackshot = verifiedPackshots[row.id];
+  const verifiedPackshot = verifiedPackshots[row.id] ?? verifiedPackshots[row.slug];
   const storedImages = row.images.length ? row.images : [generatedBottle];
   const images = verifiedPackshot
     ? [verifiedPackshot, ...storedImages.filter((image) => image !== generatedBottle && image !== verifiedPackshot)]
