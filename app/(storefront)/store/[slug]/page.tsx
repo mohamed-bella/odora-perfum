@@ -8,9 +8,11 @@ import { ProductMediaGallery } from "@/components/storefront/product-media-galle
 import { ProductReviewsSection } from "@/components/storefront/product-reviews-section";
 import { ProductDirectOrderForm } from "@/components/storefront/product-direct-order-form";
 import { MobileStickyOrderBar } from "@/components/storefront/mobile-sticky-order-bar";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getProductBySlug } from "@/lib/db/products";
 import { getReviews } from "@/lib/db/reviews";
 import { formatMoney } from "@/lib/format";
+import { absoluteUrl, plainText } from "@/lib/seo";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
@@ -20,7 +22,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   return product
-    ? { title: product.name, description: product.description.replace(/<[^>]+>/g, "").slice(0, 160) }
+    ? {
+        title: `${product.name} prix Maroc`,
+        description: `${plainText(product.description).slice(0, 125)} Prix et disponibilité au Maroc, livraison rapide et paiement à la livraison.`,
+        keywords: [`${product.name} prix maroc`, `${product.name} maroc`, "parfum original maroc", product.categoryName ?? "parfum maroc"],
+        alternates: { canonical: `/store/${product.slug}` },
+        openGraph: { title: `${product.name} au Maroc`, description: plainText(product.description).slice(0, 160), url: `/store/${product.slug}`, type: "website", locale: "fr_MA", images: product.images.map((url) => ({ url, alt: product.name })) },
+      }
     : { title: "Parfum introuvable" };
 }
 
@@ -30,6 +38,31 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   const reviews = getReviews({ includeInactive: false });
+  const productUrl = absoluteUrl(`/store/${product.slug}`);
+  const productSchema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${productUrl}#product`,
+    name: product.name,
+    description: plainText(product.description),
+    image: product.images,
+    url: productUrl,
+    sku: product.sourceProductId ?? product.id,
+    brand: { "@type": "Brand", name: product.brand ?? product.name.split(" ")[0] },
+    category: product.categoryName ?? "Parfum",
+    size: product.size,
+  };
+  if (product.price > 0) {
+    productSchema.offers = {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "MAD",
+      price: product.price,
+      availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": "https://parfumodora.com/#store" },
+    };
+  }
 
   const noteGroups = [
     ["Notes de tête", product.topNotes],
@@ -102,6 +135,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <section className="page-shell py-8 sm:py-14">
+      <JsonLd data={[productSchema, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Parfums", item: absoluteUrl("/store") }, { "@type": "ListItem", position: 3, name: product.name, item: productUrl }] }]} />
       <Link
         href="/store"
         className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 hover:text-black"
@@ -128,6 +162,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.name}
             </h1>
             <p className="mt-5 text-2xl font-extrabold text-black">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
+            <p className="mt-2 text-xs font-semibold text-[#8b1e24]">4,9/5 · Plus de 400 avis de notre communauté Instagram</p>
 
             {/* 1. Form Under the Price */}
             <div className="mt-3">

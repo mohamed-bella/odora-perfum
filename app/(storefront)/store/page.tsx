@@ -4,10 +4,13 @@ import Link from "next/link";
 import { ProductCatalogGrid } from "@/components/storefront/product-catalog-grid";
 import { getCategories } from "@/lib/db/categories";
 import { getProducts } from "@/lib/db/products";
+import { mainSeoPages, seoGuides } from "@/lib/seo-guides";
 
 export const metadata: Metadata = {
-  title: "La Collection",
-  description: "Découvrez l'ensemble de la collection de haute parfumerie ODORA.",
+  title: "Parfum Maroc : collection femme, homme et unisexe",
+  description: "Découvrez notre collection de parfums originaux au Maroc : femme, homme et unisexe, prix justes et livraison rapide.",
+  keywords: ["parfum maroc", "parfum homme maroc", "parfum femme maroc", "parfum prix maroc"],
+  alternates: { canonical: "/store" },
 };
 
 export const dynamic = "force-dynamic";
@@ -97,6 +100,15 @@ export default async function StorePage({ searchParams }: StorePageProps) {
           </Link>
         </div>
       )}
+
+      <aside className="mt-20 border-t border-black/10 pt-10" aria-labelledby="seo-guides-title">
+        <h2 id="seo-guides-title" className="text-xl font-bold">Guides parfums et prix au Maroc</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-black/55">Comparez les familles olfactives, les formats et les versions avant de demander un prix.</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {mainSeoPages.map((guide) => <Link key={guide.slug} href={`/${guide.slug}`} className="rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-[#8b1e24] hover:text-[#8b1e24]">{guide.heading}</Link>)}
+          {seoGuides.map((guide) => <Link key={guide.slug} href={`/guides/${guide.slug}`} className="rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-[#8b1e24] hover:text-[#8b1e24]">{guide.heading}</Link>)}
+        </div>
+      </aside>
     </section>
   );
 }
