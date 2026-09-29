@@ -67,6 +67,20 @@ export type StoreProduct = {
   active: boolean;
 };
 
+function withVerifiedPackshot(product: StoreProduct): StoreProduct {
+  const verifiedPackshot = verifiedPackshots[product.id] ?? verifiedPackshots[product.slug];
+  if (!verifiedPackshot) return product;
+
+  return {
+    ...product,
+    image: verifiedPackshot,
+    images: [
+      verifiedPackshot,
+      ...product.images.filter((image) => image !== generatedBottle && image !== verifiedPackshot),
+    ],
+  };
+}
+
 // ─── Demo data ────────────────────────────────────────────────────────────────
 
 export const demoProducts: StoreProduct[] = [
@@ -364,14 +378,14 @@ export function getPreviewProducts(): StoreProduct[] {
       const raw = readFileSync(filePath, "utf-8");
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        globalData.__odoraProducts = parsed;
-        return parsed;
+        globalData.__odoraProducts = (parsed as StoreProduct[]).map(withVerifiedPackshot);
+        return globalData.__odoraProducts;
       }
     }
   } catch (err) {
     console.error("Failed to read preview products file", err);
   }
-  globalData.__odoraProducts = [...requestedPerfumes];
+  globalData.__odoraProducts = requestedPerfumes.map(withVerifiedPackshot);
   savePreviewProducts(globalData.__odoraProducts);
   return globalData.__odoraProducts;
 }
