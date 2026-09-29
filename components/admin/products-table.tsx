@@ -1,9 +1,9 @@
 "use client";
 
-import { useTransition, useState } from "react";
+import { useCallback, useMemo, useTransition, useState } from "react";
 import {
   ArrowUpDown, ChevronDown, ChevronUp, Eye, EyeOff,
-  Pencil, Plus, Star, StarOff, Trash2, Check, X,
+  Pencil, Plus, Star, StarOff, Trash2, Check, X, MoreHorizontal,
 } from "lucide-react";
 
 import {
@@ -16,9 +16,11 @@ import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/format";
 import type { StoreProduct } from "@/lib/db/products";
 import type { StoreCategory } from "@/lib/db/categories";
+import { JQueryProductSearch } from "@/components/admin/jquery-product-search";
 
 type SortKey = "name" | "price" | "stock" | "category" | "status";
 type SortDir = "asc" | "desc";
+const PAGE_SIZE = 24;
 
 interface ProductsTableProps {
   products: StoreProduct[];
@@ -34,9 +36,15 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
   const [search, setSearch] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
   const [filterStatus, setFilterStatus] = useState<"all" | "active" | "hidden" | "featured" | "out-of-stock">("all");
+  const [page, setPage] = useState(1);
   const [editingStock, setEditingStock] = useState<string | null>(null);
   const [stockDraft, setStockDraft] = useState("");
   const [isPending, startTransition] = useTransition();
+  const productNames = useMemo(() => products.map((product) => product.name), [products]);
+  const handleSearchChange = useCallback((value: string) => {
+    setSearch(value);
+    setPage(1);
+  }, []);
 
   // ── Sorting ────────────────────────────────────────────────────────────────
   function toggleSort(key: SortKey) {
@@ -67,6 +75,9 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
       else if (sortKey === "status") val = Number(b.active) - Number(a.active);
       return sortDir === "asc" ? val : -val;
     });
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageProducts = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   // ── Stock inline edit ──────────────────────────────────────────────────────
   function beginStockEdit(p: StoreProduct) {
@@ -134,20 +145,15 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-300 bg-gradient-to-b from-[#fdfdfd] to-[#f4f5f7] p-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Search */}
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Rechercher par nom ou catégorie…"
-            className="h-8 w-60 rounded border border-slate-300 bg-white px-3 text-xs text-slate-800 shadow-inner outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-          />
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 rounded-3 border bg-light p-3">
+        <div className="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+          <JQueryProductSearch value={search} onChange={handleSearchChange} names={productNames} />
           {/* Category filter */}
           <select
             value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-            className="h-8 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 shadow-xs outline-none focus:border-blue-500"
+            onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }}
+            aria-label="Filtrer par catégorie"
+            className="form-select form-select-sm w-auto"
           >
             <option value="all">Toutes les catégories</option>
             {categories.map((c) => (
@@ -157,8 +163,9 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
           {/* Status filter */}
           <select
             value={filterStatus}
-            onChange={(e) => setFilterStatus(e.target.value as typeof filterStatus)}
-            className="h-8 rounded border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 shadow-xs outline-none focus:border-blue-500"
+            onChange={(e) => { setFilterStatus(e.target.value as typeof filterStatus); setPage(1); }}
+            aria-label="Filtrer par statut"
+            className="form-select form-select-sm w-auto"
           >
             <option value="all">Tous les statuts</option>
             <option value="active">Actifs uniquement</option>
@@ -168,9 +175,9 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
           </select>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-bold text-slate-500">
-            {visible.length} sur {products.length} articles
+        <div className="d-flex align-items-center gap-3">
+          <span className="small fw-semibold text-secondary text-nowrap">
+            {visible.length} / {products.length} produits
           </span>
           <Button
             size="sm"
@@ -179,16 +186,16 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
               e.stopPropagation();
               onAddNew();
             }}
-            className="bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold h-8 px-3.5 shadow-xs border border-[#b5141a]"
+            className="btn btn-primary btn-sm d-inline-flex align-items-center gap-1 text-nowrap"
           >
-            <Plus className="mr-1 size-3.5" /> Ajouter un produit
+            <Plus className="size-3.5" /> Ajouter un produit
           </Button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded border-2 border-slate-300 bg-white shadow-sm">
-        <table className="w-full text-xs">
+      <div className="table-responsive rounded-3 border bg-white">
+        <table className="table table-hover align-middle text-xs">
           <thead>
             <tr className="border-b-2 border-slate-300 bg-gradient-to-b from-[#f8f9fa] to-[#e9ecef] text-slate-800">
               <Th className="w-28 text-center">Image</Th>
@@ -204,22 +211,18 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
               <Th sortable onClick={() => toggleSort("stock")}>
                 Stock <SortIcon k="stock" />
               </Th>
-              <Th sortable onClick={() => toggleSort("status")}>
-                Statut <SortIcon k="status" />
-              </Th>
-              <Th className="text-center">En vedette</Th>
               <Th className="text-center">Actions</Th>
             </tr>
           </thead>
           <tbody>
             {visible.length === 0 ? (
               <tr>
-                <td colSpan={8} className="py-16 text-center text-xs font-medium text-slate-400">
+                <td colSpan={6} className="py-16 text-center text-xs font-medium text-slate-400">
                   Aucun produit ne correspond à vos filtres.
                 </td>
               </tr>
             ) : (
-              visible.map((p) => (
+              pageProducts.map((p) => (
                 <tr
                   key={p.id}
                   className={`group border-b border-slate-200 odd:bg-white even:bg-[#f9fafb] hover:bg-[#fff9db] transition-colors ${
@@ -233,6 +236,8 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                       <img
                         src={p.image}
                         alt={p.name}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain"
                         onError={(e) => {
                           const el = e.currentTarget;
@@ -349,82 +354,68 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
                     )}
                   </td>
 
-                  {/* Status */}
-                  <td className="border-r border-slate-200 px-4 py-3 align-middle whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleToggleActive(p);
-                      }}
-                      disabled={isPending}
-                      title={p.active ? "Cliquer pour masquer" : "Cliquer pour activer"}
-                    >
-                      {p.active ? (
-                        <span className="inline-flex items-center gap-1 rounded border border-emerald-400 bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 shadow-2xs hover:bg-emerald-200 cursor-pointer">
-                          <Eye className="size-3" /> Actif
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 shadow-2xs hover:bg-slate-200 cursor-pointer">
-                          <EyeOff className="size-3" /> Masqué
-                        </span>
-                      )}
-                    </button>
-                  </td>
-
-                  {/* Featured */}
-                  <td className="border-r border-slate-200 px-3 py-3 text-center align-middle">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleToggleFeatured(p);
-                      }}
-                      disabled={isPending}
-                      title={p.featured ? "En vedette sur l'accueil" : "Non mis en avant"}
-                      className={`rounded p-1.5 transition-colors cursor-pointer ${
-                        p.featured
-                          ? "text-amber-500 hover:text-amber-600"
-                          : "text-slate-300 hover:text-amber-400"
-                      }`}
-                    >
-                      {p.featured ? <Star className="size-4.5 fill-current" /> : <StarOff className="size-4.5" />}
-                    </button>
-                  </td>
-
-                  {/* Action Buttons */}
-                  <td className="px-4 py-3 align-middle text-center whitespace-nowrap">
-                    <div className="inline-flex items-center gap-1.5">
+                  {/* All row actions in one compact dropdown */}
+                  <td className="px-4 py-3 align-middle text-center">
+                    <details className="admin-actions-menu mx-auto">
+                      <summary className="btn btn-primary btn-sm d-inline-flex align-items-center justify-content-center gap-2">
+                        <MoreHorizontal className="size-4" /> Actions
+                      </summary>
+                      <div className="admin-actions-dropdown">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
+                          e.currentTarget.closest("details")?.removeAttribute("open");
                           onEdit(p);
                         }}
-                        className="inline-flex items-center gap-1 rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-200 hover:border-slate-400 cursor-pointer"
-                        title="Modifier le produit"
+                        className="admin-action-item"
                       >
-                        <Pencil className="size-3" />
-                        <span>Modifier</span>
+                        <Pencil className="size-3.5" /> Modifier le produit
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          e.currentTarget.closest("details")?.removeAttribute("open");
+                          handleToggleActive(p);
+                        }}
+                        className="admin-action-item"
+                      >
+                        {p.active ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                        {p.active ? "Masquer le produit" : "Activer le produit"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isPending}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          e.currentTarget.closest("details")?.removeAttribute("open");
+                          handleToggleFeatured(p);
+                        }}
+                        className="admin-action-item"
+                      >
+                        {p.featured ? <StarOff className="size-3.5" /> : <Star className="size-3.5" />}
+                        {p.featured ? "Retirer de la vedette" : "Mettre en vedette"}
                       </button>
                       <button
                         type="button"
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
+                          e.currentTarget.closest("details")?.removeAttribute("open");
                           handleDelete(p);
                         }}
                         disabled={isPending}
-                        className="inline-flex items-center gap-1 rounded border border-red-300 bg-gradient-to-b from-white to-red-50 px-2.5 py-1 text-xs font-bold text-red-700 shadow-2xs hover:bg-red-100 hover:border-red-400 cursor-pointer"
-                        title="Supprimer le produit"
+                        className="admin-action-item text-danger"
                       >
-                        <Trash2 className="size-3" />
-                        <span>Supprimer</span>
+                        <Trash2 className="size-3.5" /> Supprimer le produit
                       </button>
-                    </div>
+                      </div>
+                    </details>
                   </td>
                 </tr>
               ))
@@ -432,6 +423,15 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
           </tbody>
         </table>
       </div>
+      {pageCount > 1 && (
+        <nav className="d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Pagination des produits">
+          <span className="small text-secondary">Page {currentPage} sur {pageCount} · {visible.length} résultats</span>
+          <div className="btn-group" role="group" aria-label="Changer de page">
+            <button type="button" className="btn btn-outline-secondary btn-sm" disabled={currentPage === 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>Précédent</button>
+            <button type="button" className="btn btn-outline-secondary btn-sm" disabled={currentPage === pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))}>Suivant</button>
+          </div>
+        </nav>
+      )}
     </div>
   );
 }

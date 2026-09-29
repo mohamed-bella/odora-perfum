@@ -1,0 +1,26 @@
+{
+  "collection": "https://marionnaud.ma/collections/parfum",
+  "publicCollectionProducts": 317,
+  "perfumeVariants": 707,
+  "fragranceImages": 1605,
+  "missingImages": 0,
+  "missingVariants": 0,
+  "missingPrices": 0,
+  "nonMarionnaudBrands": 27,
+  "categoryTags": {
+    "EAU DE PARFUM": 212,
+    "EAU DE PARFUM ABSOLU": 1,
+    "EAU DE PARFUM EXTRÊME": 1,
+    "EAU DE PARFUM FLORALE": 1,
+    "EAU DE PARFUM INTENSE": 8,
+    "EAU DE TOILETTE": 70,
+    "EAU DE TOILETTE INTENSE": 5,
+    "Parfum féminin": 4,
+    "PARFUM FEMME": 120,
+    "PARFUM HOMME": 96,
+    "PARFUM INTENSE": 3,
+    "PARFUM MIXTE": 3
+  },
+  "source": "https://marionnaud.ma/collections/parfum/products.json",
+  "scrapedAt": "2026-09-27T18:00:30.345Z"
+}

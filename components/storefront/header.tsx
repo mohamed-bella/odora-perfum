@@ -67,10 +67,10 @@ export function Header() {
               <Link href="/store" className="text-black/80 hover:text-[#d71920] transition-colors">
                 Tous les parfums
               </Link>
-              <Link href="/store?category=women" className="text-black/80 hover:text-[#d71920] transition-colors">
+              <Link href="/store?category=femmes" className="text-black/80 hover:text-[#d71920] transition-colors">
                 Femmes
               </Link>
-              <Link href="/store?category=men" className="text-black/80 hover:text-[#d71920] transition-colors">
+              <Link href="/store?category=hommes" className="text-black/80 hover:text-[#d71920] transition-colors">
                 Hommes
               </Link>
               <Link href="/authenticity" className="text-black/80 hover:text-[#d71920] transition-colors flex items-center gap-1">
@@ -123,14 +123,14 @@ export function Header() {
                 Tous les parfums
               </Link>
               <Link
-                href="/store?category=women"
+                href="/store?category=femmes"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >
                 Collection Femme
               </Link>
               <Link
-                href="/store?category=men"
+                href="/store?category=hommes"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 text-black/80 hover:text-[#d71920]"
               >

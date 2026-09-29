@@ -1,29 +1,40 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Eye, EyeOff, LockKeyhole, LogIn, Mail } from "lucide-react";
 
 import { loginAction, type LoginState } from "@/actions/auth";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 const initialState: LoginState = {};
 
 export function AdminLoginForm() {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <form action={formAction} className="mt-9 space-y-5">
-      <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" autoComplete="username" required className="h-11 bg-white/50" />
+    <form action={formAction} className="mt-4">
+      <div className="mb-4">
+        <label className="form-label" htmlFor="admin-email">Adresse e-mail</label>
+        <div className="input-group">
+          <span className="input-group-text"><Mail size={18} aria-hidden="true" /></span>
+          <input id="admin-email" name="email" type="email" autoComplete="username" required autoFocus className="form-control" placeholder="vous@odora.ma" />
+        </div>
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="password">Mot de passe</Label>
-        <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-11 bg-white/50" />
+      <div className="mb-3">
+        <label className="form-label" htmlFor="admin-password">Mot de passe</label>
+        <div className="input-group">
+          <span className="input-group-text"><LockKeyhole size={18} aria-hidden="true" /></span>
+          <input id="admin-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required className="form-control" placeholder="Votre mot de passe" />
+          <button type="button" className="admin-password-toggle px-3 rounded-end" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"} aria-pressed={showPassword}>
+            {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
-      {state.error ? <p role="alert" className="text-sm text-red-700">{state.error}</p> : null}
-      <Button type="submit" disabled={pending} className="h-11 w-full uppercase tracking-[0.16em]">{pending ? "Connexion en cours…" : "Accéder au tableau de bord"}</Button>
+      {state.error && <div role="alert" className="alert alert-danger py-2 small mt-4 mb-3">{state.error}</div>}
+      <button type="submit" disabled={pending} className="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 fw-bold py-3 mt-4">
+        {pending ? <span className="spinner-border spinner-border-sm" aria-hidden="true" /> : <LogIn size={18} aria-hidden="true" />}
+        {pending ? "Connexion en cours…" : "Se connecter"}
+      </button>
     </form>
   );
 }

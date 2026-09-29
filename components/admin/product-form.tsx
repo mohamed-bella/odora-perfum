@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, ChevronDown } from "lucide-react";
+import { Loader2, ChevronDown, ArrowLeft } from "lucide-react";
 
 import dynamic from "next/dynamic";
 
@@ -24,16 +25,15 @@ import { productSchema, type ProductInput } from "@/lib/validation/product";
 import type { StoreProduct } from "@/lib/db/products";
 import type { StoreCategory } from "@/lib/db/categories";
 
-interface ProductFormPanelProps {
+interface ProductFormProps {
   product: StoreProduct | null; // null = creating new
   categories: StoreCategory[];
-  onClose: () => void;
-  onSaved: (product: StoreProduct) => void;
 }
 
 const SIZES = ["25 ml", "50 ml", "75 ml", "100 ml", "125 ml", "150 ml", "200 ml", "30 ml", "60 ml"];
 
-export function ProductFormPanel({ product, categories, onClose, onSaved }: ProductFormPanelProps) {
+export function ProductForm({ product, categories }: ProductFormProps) {
+  const router = useRouter();
   const isEdit = !!product;
   const [isPending, startTransition] = useTransition();
   const [toast, setToast] = useState<{ ok: boolean; message: string } | null>(null);
@@ -114,12 +114,11 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
           : await createProduct(input);
         setToast({ ok: result.ok, message: result.message });
         if (result.ok && result.product) {
-          onSaved(result.product as StoreProduct);
-          if (!isEdit) reset();
-          setTimeout(() => {
-            setToast(null);
-            if (!isEdit) onClose();
-          }, 1500);
+          if (isEdit) {
+            router.refresh();
+          } else {
+            router.replace(`/admin/products/${result.product.id}/edit`);
+          }
         }
       } catch (err: unknown) {
         console.error("Failed to save product", err);
@@ -130,44 +129,27 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
   });
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          e.preventDefault();
-          e.stopPropagation();
-          onClose();
-        }
-      }}
-    >
-      <div className="relative my-auto flex w-full max-w-3xl flex-col max-h-[92vh] rounded-lg border-2 border-slate-400 bg-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between border-b-2 border-slate-300 bg-gradient-to-b from-[#fdfdfd] to-[#eceff1] px-5 py-3.5">
+    <div className="admin-panel overflow-hidden">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 border-bottom bg-light px-4 px-lg-5 py-3">
           <div className="flex items-center gap-2">
-            <span className="flex size-6 items-center justify-center rounded bg-[#d71920] text-xs font-bold text-white shadow-2xs">
+            <span className="flex size-7 items-center justify-center rounded bg-[#8b1e24] text-xs font-bold text-white shadow-2xs">
               {isEdit ? "✎" : "+"}
             </span>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">
+            <h2 className="mb-0 text-sm font-bold uppercase tracking-wider text-slate-900">
               {isEdit ? `Modifier : ${product!.name}` : "Ajouter un nouveau produit"}
             </h2>
           </div>
           <button
             type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onClose();
-            }}
-            className="flex size-7 items-center justify-center rounded border border-slate-300 bg-white text-slate-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300 cursor-pointer shadow-2xs font-bold text-sm"
-            title="Fermer"
+            onClick={() => router.push("/admin/products")}
+            className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2"
           >
-            ✕
+            <ArrowLeft className="size-4" /> Retour aux produits
           </button>
         </div>
 
-        {/* Body */}
-        <form onSubmit={onSubmit} className="flex flex-1 flex-col overflow-y-auto">
-          <div className="space-y-5 px-5 py-5 overflow-y-auto">
+        <form onSubmit={onSubmit}>
+          <div className="space-y-5 p-4 p-lg-5">
 
             {/* — Section: Identity — */}
             <Section title="Identité">
@@ -315,8 +297,7 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             </Section>
           </div>
 
-          {/* Modal Footer */}
-          <div className="flex items-center justify-between gap-4 border-t-2 border-slate-200 bg-[#f8f9fa] px-5 py-3.5 shadow-inner">
+          <div className="admin-product-form-actions flex flex-wrap items-center justify-between gap-4 border-top bg-light px-4 px-lg-5 py-3">
             {toast ? (
               <p className={`text-xs font-bold ${toast.ok ? "text-emerald-700" : "text-red-600"}`}>
                 {toast.message}
@@ -327,19 +308,15 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             <div className="flex gap-2.5">
               <button
                 type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onClose();
-                }}
-                className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-4 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-200 hover:border-slate-400 cursor-pointer"
+                onClick={() => router.push("/admin/products")}
+                className="btn btn-outline-secondary btn-sm"
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={isPending}
-                className="inline-flex items-center gap-1.5 rounded border border-[#b5141a] bg-gradient-to-b from-[#e52d34] to-[#b5141a] px-5 py-2 text-xs font-bold text-white shadow-xs hover:from-[#d71920] hover:to-[#9f0f15] cursor-pointer disabled:opacity-50"
+                className="btn btn-primary btn-sm d-inline-flex align-items-center gap-2 px-4"
               >
                 {isPending ? (
                   <>
@@ -354,7 +331,6 @@ export function ProductFormPanel({ product, categories, onClose, onSaved }: Prod
             </div>
           </div>
         </form>
-      </div>
     </div>
   );
 }

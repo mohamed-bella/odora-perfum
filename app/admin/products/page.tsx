@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AdminShell } from "@/components/admin/admin-shell";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { ProductsManager } from "@/components/admin/products-manager";
 import { getProducts } from "@/lib/db/products";
 import { getCategories } from "@/lib/db/categories";
@@ -16,21 +17,9 @@ export default async function ProductsPage() {
 
   return (
     <AdminShell>
-      <div className="space-y-6">
-        {/* Header Card */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
-          <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-              Catalogue des Produits
-            </h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Gérez les parfums, tarifs, stocks et visuels.
-            </p>
-          </div>
-        </div>
-
-        {/* Products Table Card */}
-        <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
+      <div>
+        <AdminPageHeader eyebrow="Catalogue" title="Produits" description="Recherchez, triez et gérez les parfums, les prix et les stocks." />
+        <div className="admin-panel p-3 p-md-4">
           <ProductsManager initialProducts={products} categories={categories} />
         </div>
       </div>

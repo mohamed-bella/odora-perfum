@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <h1 className="display-title mt-3 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-black break-words">
               {product.name}
             </h1>
-            <p className="mt-5 text-2xl font-extrabold text-black">{formatMoney(product.price)}</p>
+            <p className="mt-5 text-2xl font-extrabold text-black">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
 
             {/* 1. Form Under the Price */}
             <div className="mt-3">
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <AddToCart product={product} />
               <a
                 href={`https://wa.me/212705221916?text=${encodeURIComponent(
-                  `Bonjour ODORA, je souhaite commander le flacon original ${product.name} (${product.size}) au prix de ${formatMoney(product.price)}.`
+                  `Bonjour ODORA, je souhaite connaître le prix et la disponibilité du parfum ${product.name} (${product.size}).`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

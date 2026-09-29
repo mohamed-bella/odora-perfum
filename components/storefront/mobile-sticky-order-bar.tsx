@@ -61,7 +61,7 @@ export function MobileStickyOrderBar({
     }
   }
 
-  if (!isVisible) {
+  if (price <= 0 || !isVisible) {
     return null;
   }
 

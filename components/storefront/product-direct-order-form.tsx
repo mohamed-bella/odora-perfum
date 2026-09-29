@@ -12,6 +12,8 @@ import {
   MessageCircle,
   PackageCheck,
   Phone,
+  UserRound,
+  MapPin,
 } from "lucide-react";
 
 import { createOrderAction } from "@/actions/orders";
@@ -38,6 +40,23 @@ const MOROCCO_CITIES = [
   "Autre ville au Maroc",
 ];
 
+function IconField({
+  icon: Icon,
+  children,
+}: {
+  icon: typeof UserRound;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex min-h-12 w-full overflow-hidden rounded-md border border-black/20 bg-white transition-colors focus-within:border-[#8b1e24] focus-within:ring-2 focus-within:ring-[#8b1e24]/10">
+      <span aria-hidden="true" className="flex w-12 shrink-0 items-center justify-center border-r border-black/15 bg-black/[0.06] text-black/80">
+        <Icon className="size-[18px]" />
+      </span>
+      {children}
+    </div>
+  );
+}
+
 interface ProductDirectOrderFormProps {
   product: {
     id: string;
@@ -61,6 +80,14 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
 
   const total = product.price * quantity;
+
+  if (product.price <= 0) {
+    return (
+      <div className="rounded-xl border border-black/10 bg-white p-4 text-sm text-black/60">
+        Prix et disponibilité à confirmer auprès de notre équipe.
+      </div>
+    );
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -205,88 +232,92 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* Full Name */}
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-            Nom et Prénom <span className="text-[#d71920]">*</span>
-          </label>
-          <input
-            type="text"
-            required
-            value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
-            placeholder="Ex. Yassine Bennani"
-            className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
-          />
+          <label htmlFor="order-customer-name" className="sr-only">Nom complet *</label>
+          <IconField icon={UserRound}>
+            <input
+              id="order-customer-name"
+              type="text"
+              required
+              autoComplete="name"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="Nom complet *"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+            />
+          </IconField>
         </div>
 
-        {/* WhatsApp Number (used instead of email) */}
         <div>
-          <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-            <Phone className="size-3 text-[#25D366]" />
-            <span>Numéro WhatsApp <span className="text-[#d71920]">*</span></span>
-          </label>
-          <input
-            type="tel"
-            required
-            value={whatsappNumber}
-            onChange={(e) => setWhatsappNumber(e.target.value)}
-            placeholder="Ex. 06 12 34 56 78 ou +212 6..."
-            className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
-          />
-          <p className="mt-1 text-[10px] text-black/40 ml-1">
-            Votre numéro servira pour confirmer votre commande et organiser la livraison.
+          <label htmlFor="order-whatsapp-number" className="sr-only">Numéro WhatsApp *</label>
+          <IconField icon={Phone}>
+            <input
+              id="order-whatsapp-number"
+              type="tel"
+              required
+              autoComplete="tel"
+              value={whatsappNumber}
+              onChange={(e) => setWhatsappNumber(e.target.value)}
+              placeholder="Numéro WhatsApp *"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+            />
+          </IconField>
+          <p className="mt-1.5 ml-1 text-[11px] text-black/50">
+            Ce numéro servira à confirmer la commande et organiser la livraison.
           </p>
         </div>
 
-        {/* City selection */}
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-            Ville <span className="text-[#d71920]">*</span>
-          </label>
-          <select
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            className="h-11 w-full rounded-xl border border-black/20 bg-white px-3 text-xs font-medium text-black outline-none focus:border-black transition-colors cursor-pointer"
-          >
-            {MOROCCO_CITIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <label htmlFor="order-city" className="sr-only">Ville de livraison *</label>
+          <IconField icon={MapPin}>
+            <select
+              id="order-city"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="h-12 min-w-0 flex-1 cursor-pointer border-0 bg-transparent px-4 text-sm text-black outline-none"
+            >
+              {MOROCCO_CITIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </IconField>
         </div>
 
         {city === "Autre ville au Maroc" && (
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-              Précisez votre ville <span className="text-[#d71920]">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={customCity}
-              onChange={(e) => setCustomCity(e.target.value)}
-              placeholder="Entrez votre localité au Maroc"
-              className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
-            />
+            <label htmlFor="order-custom-city" className="sr-only">Précisez votre ville *</label>
+            <IconField icon={MapPin}>
+              <input
+                id="order-custom-city"
+                type="text"
+                required
+                autoComplete="address-level2"
+                value={customCity}
+                onChange={(e) => setCustomCity(e.target.value)}
+                placeholder="Précisez votre ville *"
+                className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+              />
+            </IconField>
           </div>
         )}
 
-        {/* Delivery Address */}
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
-            Adresse de livraison <span className="text-[#d71920]">*</span>
-          </label>
-          <input
-            type="text"
-            required
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder="Quartier, Rue, N° de maison ou appartement"
-            className="h-11 w-full rounded-xl border border-black/20 bg-white px-4 text-xs font-medium text-black placeholder:text-black/35 outline-none focus:border-black transition-colors"
-          />
+          <label htmlFor="order-delivery-address" className="sr-only">Adresse de livraison *</label>
+          <IconField icon={MapPin}>
+            <input
+              id="order-delivery-address"
+              type="text"
+              required
+              autoComplete="street-address"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="Quartier, rue et numéro *"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+            />
+          </IconField>
         </div>
 
         {/* Quantity */}

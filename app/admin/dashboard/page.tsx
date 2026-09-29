@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  AlertCircle,
+  ArrowRight,
+  BellRing,
   Boxes,
+  Clock3,
+  MessageSquareShare,
   PackageCheck,
-  ShoppingBag,
-  Clock,
-  Package,
   Plus,
-  ExternalLink,
-  ChevronRight,
   ShieldCheck,
-  Server,
-  Mail,
+  ShoppingBag,
+  Tag,
+  TriangleAlert,
 } from "lucide-react";
 
 import { AdminShell } from "@/components/admin/admin-shell";
@@ -28,8 +27,16 @@ const STATUS_LABELS: Record<string, string> = {
   PENDING: "En attente",
   CONFIRMED: "Confirmée",
   SHIPPED: "En livraison",
-  DELIVERED: "Livrée & Payée",
+  DELIVERED: "Livrée & payée",
   CANCELLED: "Annulée",
+};
+
+const STATUS_CLASSES: Record<string, string> = {
+  PENDING: "text-bg-warning",
+  CONFIRMED: "text-bg-primary",
+  SHIPPED: "text-bg-info",
+  DELIVERED: "text-bg-success",
+  CANCELLED: "text-bg-secondary",
 };
 
 export default async function DashboardPage() {
@@ -39,336 +46,120 @@ export default async function DashboardPage() {
     getOrders(),
   ]);
 
-  const stockUnits = products.reduce((s, p) => s + p.stock, 0);
-  const lowStock = products.filter((p) => p.stock <= 5 && p.stock > 0).length;
-  const outOfStock = products.filter((p) => p.stock === 0).length;
-  const pendingOrders = orders.filter((o) => o.status === "PENDING").length;
+  const stockUnits = products.reduce((total, product) => total + product.stock, 0);
+  const lowStock = products.filter((product) => product.stock > 0 && product.stock <= 5).length;
+  const outOfStock = products.filter((product) => product.stock === 0).length;
+  const pendingOrders = orders.filter((order) => order.status === "PENDING").length;
   const recentOrders = orders.slice(0, 6);
+
+  const stats = [
+    { label: "Commandes", value: orders.length, detail: "Toutes les commandes", href: "/admin/orders", icon: ShoppingBag },
+    { label: "À traiter", value: pendingOrders, detail: "Commandes en attente", href: "/admin/orders", icon: Clock3 },
+    { label: "Parfums", value: products.length, detail: "Références du catalogue", href: "/admin/products", icon: Boxes },
+    { label: "Stock total", value: stockUnits, detail: "Flacons disponibles", href: "/admin/products", icon: PackageCheck },
+  ];
+
+  const quickLinks = [
+    { label: "Ajouter un parfum", href: "/admin/products/new", icon: Plus },
+    { label: "Voir les commandes", href: "/admin/orders", icon: ShoppingBag },
+    { label: `Catégories (${categories.length})`, href: "/admin/categories", icon: Tag },
+    { label: "Avis clients", href: "/admin/reviews", icon: MessageSquareShare },
+    { label: "Notifications", href: "/admin/notifications", icon: BellRing },
+  ];
 
   return (
     <AdminShell>
-      <div className="space-y-6">
-        {/* Breadcrumb / Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-300 bg-gradient-to-b from-[#fefefe] to-[#f1f3f5] px-4 py-3 shadow-xs">
-          <div className="flex items-center gap-2">
-            <span className="flex size-7 items-center justify-center rounded border border-slate-300 bg-white font-bold text-slate-700 shadow-2xs">
-              ⚡
-            </span>
-            <div>
-              <h1 className="text-base font-bold uppercase tracking-wider text-slate-900 sm:text-lg">
-                Console d'administration ODORA
-              </h1>
-              <p className="text-[11px] font-medium text-slate-500">
-                Panneau de contrôle d'administration · v2.0
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {process.env.USE_DEMO_DATA === "true" ? (
-              <span className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs">
-                <Server className="size-3 text-slate-500" />
-                <span>Mode Aperçu</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded border border-emerald-500 bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-2xs">
-                <ShieldCheck className="size-3" />
-                <span>Base connectée</span>
-              </span>
-            )}
-            <Link
-              href="/admin/products"
-              className="inline-flex items-center gap-1 rounded border border-[#b5141a] bg-gradient-to-b from-[#e52d34] to-[#b5141a] px-3 py-1 text-xs font-bold text-white shadow-xs hover:from-[#d71920] hover:to-[#9f0f15]"
-            >
-              <Plus className="size-3" />
-              <span>Nouveau produit</span>
-            </Link>
-          </div>
+      <div className="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <p className="text-uppercase fw-bold mb-2" style={{ color: "#8b1e24", fontSize: 11, letterSpacing: "0.13em" }}>Vue générale</p>
+          <h1 className="h2 fw-bold mb-1">Tableau de bord</h1>
+          <p className="admin-muted small mb-0">L'essentiel de votre boutique en un coup d'œil.</p>
         </div>
-
-        {/* 4 Key Metric Widgets */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Total Orders Widget */}
-          <div className="overflow-hidden rounded border-2 border-[#2563eb] bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] p-4 text-white">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                  Total Commandes
-                </p>
-                <p className="text-3xl font-black">{orders.length}</p>
-              </div>
-              <ShoppingBag className="size-10 text-white/30" />
-            </div>
-            <Link
-              href="/admin/orders"
-              className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 transition-colors"
-            >
-              <span>Voir toutes les commandes</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
-          </div>
-
-          {/* Pending Orders Widget */}
-          <div className="overflow-hidden rounded border-2 border-[#d97706] bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-gradient-to-b from-[#f59e0b] to-[#b45309] p-4 text-white">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-100">
-                  Commandes en attente
-                </p>
-                <p className="text-3xl font-black">{pendingOrders}</p>
-              </div>
-              <Clock className="size-10 text-white/30" />
-            </div>
-            <Link
-              href="/admin/orders"
-              className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-amber-800 hover:bg-amber-50 transition-colors"
-            >
-              <span>Traiter les commandes</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
-          </div>
-
-          {/* Fragrances Widget */}
-          <div className="overflow-hidden rounded border-2 border-[#059669] bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-gradient-to-b from-[#10b981] to-[#047857] p-4 text-white">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-100">
-                  Parfums au catalogue
-                </p>
-                <p className="text-3xl font-black">{products.length}</p>
-              </div>
-              <Boxes className="size-10 text-white/30" />
-            </div>
-            <Link
-              href="/admin/products"
-              className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-colors"
-            >
-              <span>Voir les références</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
-          </div>
-
-          {/* Total Stock Units Widget */}
-          <div className="overflow-hidden rounded border-2 border-[#7c3aed] bg-white shadow-sm">
-            <div className="flex items-center justify-between bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] p-4 text-white">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-purple-100">
-                  Unités en stock
-                </p>
-                <p className="text-3xl font-black">{stockUnits}</p>
-              </div>
-              <PackageCheck className="size-10 text-white/30" />
-            </div>
-            <Link
-              href="/admin/products"
-              className="flex items-center justify-between bg-slate-50 px-4 py-2 text-xs font-bold text-purple-700 hover:bg-purple-50 transition-colors"
-            >
-              <span>Gérer le stock</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
-          </div>
+        <div className="d-flex align-items-center gap-2">
+          <span className={`badge rounded-pill px-3 py-2 ${process.env.USE_DEMO_DATA === "true" ? "text-bg-secondary" : "text-bg-success"}`}>
+            <ShieldCheck size={13} className="me-1" aria-hidden="true" />
+            {process.env.USE_DEMO_DATA === "true" ? "Mode aperçu" : "Base connectée"}
+          </span>
+          <Link href="/admin/products/new" className="btn btn-primary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2">
+            <Plus size={16} /> Nouveau produit
+          </Link>
         </div>
+      </div>
 
-        {/* Inventory Notice Alert */}
-        {(lowStock > 0 || outOfStock > 0) && (
-          <div className="flex items-center justify-between rounded border-2 border-amber-400 bg-[#fffbeb] p-3.5 text-xs font-bold text-amber-900 shadow-xs">
-            <div className="flex items-center gap-2.5">
-              <AlertCircle className="size-5 shrink-0 text-amber-600" />
-              <span>
-                [ALERTE STOCK] &nbsp;
-                {outOfStock > 0 && (
-                  <span className="text-red-700 font-extrabold underline mr-2">
-                    {outOfStock} parfum(s) EN RUPTURE DE STOCK !
-                  </span>
-                )}
-                {lowStock > 0 && (
-                  <span>{lowStock} parfum(s) en stock faible (≤ 5 unités).</span>
-                )}
-              </span>
-            </div>
-            <Link
-              href="/admin/products"
-              className="rounded border border-amber-400 bg-white px-3 py-1 text-xs font-bold text-amber-900 shadow-2xs hover:bg-amber-100"
-            >
-              Vérifier le stock →
+      <div className="row g-3 mb-4">
+        {stats.map(({ label, value, detail, href, icon: Icon }) => (
+          <div className="col-12 col-sm-6 col-xl-3" key={label}>
+            <Link href={href} className="admin-stat-card d-flex flex-column p-4 text-decoration-none text-reset">
+              <div className="d-flex justify-content-between align-items-start mb-3">
+                <div className="admin-stat-icon"><Icon aria-hidden="true" /></div>
+                <ArrowRight size={16} className="admin-muted" aria-hidden="true" />
+              </div>
+              <p className="admin-muted small fw-semibold mb-1">{label}</p>
+              <strong className="fs-2 lh-1 mb-2">{value.toLocaleString("fr-FR")}</strong>
+              <span className="admin-muted" style={{ fontSize: 12 }}>{detail}</span>
             </Link>
           </div>
-        )}
+        ))}
+      </div>
 
-        {/* Main Grid: Recent Orders + System Status */}
-        <div className="grid gap-6 lg:grid-cols-3">
-          {/* Recent Orders Panel */}
-          <div className="lg:col-span-2 overflow-hidden rounded border-2 border-slate-300 bg-white shadow-sm">
-            {/* Panel Header */}
-            <div className="flex items-center justify-between border-b-2 border-slate-300 bg-gradient-to-b from-[#fbfbfb] to-[#eceff1] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <ShoppingBag className="size-4 text-slate-700" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Commandes Clients Récentes
-                </h2>
+      {(lowStock > 0 || outOfStock > 0) && (
+        <div className="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" role="alert">
+          <div className="d-flex align-items-center gap-2">
+            <TriangleAlert size={19} aria-hidden="true" />
+            <span><strong>Stock à surveiller :</strong> {outOfStock} en rupture, {lowStock} à 5 unités ou moins.</span>
+          </div>
+          <Link href="/admin/products" className="alert-link">Gérer le stock <ArrowRight size={14} className="d-inline" /></Link>
+        </div>
+      )}
+
+      <div className="row g-4">
+        <div className="col-12 col-xl-8">
+          <section className="admin-panel h-100 overflow-hidden" aria-labelledby="recentOrdersTitle">
+            <div className="admin-panel-header d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <h2 className="admin-panel-title" id="recentOrdersTitle">Commandes récentes</h2>
+                <p className="admin-muted small mb-0 mt-1">Les dernières ventes de la boutique</p>
               </div>
-              <Link
-                href="/admin/orders"
-                className="rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-2xs hover:bg-slate-100"
-              >
-                Toutes les commandes ({orders.length}) →
-              </Link>
+              <Link href="/admin/orders" className="btn btn-outline-secondary btn-sm">Tout voir</Link>
             </div>
-
-            {/* Orders Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead>
-                  <tr className="border-b border-slate-300 bg-slate-100 text-slate-700 font-bold uppercase text-[10px]">
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">N° Commande</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Client</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Ville</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Total</th>
-                    <th className="border-r border-slate-200 px-3 py-2 text-left">Statut</th>
-                    <th className="px-3 py-2 text-center">Action</th>
-                  </tr>
-                </thead>
+            <div className="table-responsive">
+              <table className="table table-hover align-middle">
+                <thead><tr><th className="ps-4 py-3">Commande</th><th>Client</th><th>Ville</th><th>Total</th><th>Statut</th><th className="pe-4 text-end">Action</th></tr></thead>
                 <tbody>
                   {recentOrders.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-10 text-center text-slate-400 font-medium">
-                        Aucune commande enregistrée pour le moment.
-                      </td>
+                    <tr><td colSpan={6} className="text-center admin-muted py-5">Aucune commande pour le moment.</td></tr>
+                  ) : recentOrders.map((order) => (
+                    <tr key={order.id}>
+                      <td className="ps-4 fw-bold small">#{order.orderNumber}</td>
+                      <td className="small">{order.customerName}</td>
+                      <td className="small">{order.city}</td>
+                      <td className="small fw-bold">{formatMoney(order.total)}</td>
+                      <td><span className={`badge rounded-pill ${STATUS_CLASSES[order.status] ?? "text-bg-secondary"}`}>{STATUS_LABELS[order.status] ?? order.status}</span></td>
+                      <td className="pe-4 text-end"><Link href="/admin/orders" className="btn btn-light border btn-sm" aria-label={`Voir la commande ${order.orderNumber}`}><ArrowRight size={15} /></Link></td>
                     </tr>
-                  ) : (
-                    recentOrders.map((order) => {
-                      const isPending = order.status === "PENDING";
-                      const isDelivered = order.status === "DELIVERED";
-
-                      return (
-                        <tr
-                          key={order.id}
-                          className="border-b border-slate-200 odd:bg-white even:bg-[#f9fafb] hover:bg-[#fff9db] transition-colors"
-                        >
-                          <td className="border-r border-slate-200 px-3 py-2.5 font-mono font-bold text-slate-900">
-                            #{order.orderNumber}
-                          </td>
-                          <td className="border-r border-slate-200 px-3 py-2.5 font-bold text-slate-800">
-                            {order.customerName}
-                          </td>
-                          <td className="border-r border-slate-200 px-3 py-2.5 text-slate-600">
-                            {order.city}
-                          </td>
-                          <td className="border-r border-slate-200 px-3 py-2.5 font-mono font-bold text-slate-900">
-                            {formatMoney(order.total)}
-                          </td>
-                          <td className="border-r border-slate-200 px-3 py-2.5 whitespace-nowrap">
-                            <span
-                              className={`inline-block rounded border px-2 py-0.5 text-[10px] font-bold ${
-                                isDelivered
-                                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                                  : isPending
-                                  ? "border-amber-300 bg-amber-50 text-amber-800"
-                                  : "border-blue-300 bg-blue-50 text-blue-800"
-                              }`}
-                            >
-                              {STATUS_LABELS[order.status] || order.status}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2.5 text-center">
-                            <Link
-                              href="/admin/orders"
-                              className="rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-2xs hover:bg-slate-200"
-                            >
-                              Détails
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
+                  ))}
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
+        </div>
 
-          {/* System Status & Quick Actions Panel (1/3) */}
-          <div className="space-y-6">
-            {/* System Status Widget */}
-            <div className="overflow-hidden rounded border-2 border-slate-300 bg-white shadow-sm">
-              <div className="border-b-2 border-slate-300 bg-gradient-to-b from-[#fbfbfb] to-[#eceff1] px-4 py-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                  <Server className="size-3.5 text-slate-600" />
-                  <span>Diagnostics du Système</span>
-                </h3>
-              </div>
-              <div className="divide-y divide-slate-200 text-xs">
-                <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">État de la Boutique</span>
-                  <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
-                    <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                    En ligne
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Catégories Actives</span>
-                  <span className="rounded bg-slate-100 border border-slate-300 px-2 py-0.5 font-bold font-mono text-slate-800">
-                    {categories.filter((c) => c.active).length} catégories
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Passerelle Email (Resend)</span>
-                  <span className="inline-flex items-center gap-1 font-bold text-slate-700">
-                    <Mail className="size-3 text-emerald-600" />
-                    parfumodora.com
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-3">
-                  <span className="font-semibold text-slate-600">Persistance des Données</span>
-                  <span className="font-mono text-[11px] font-bold text-slate-700">
-                    {process.env.USE_DEMO_DATA === "true" ? "Fichiers JSON" : "PostgreSQL"}
-                  </span>
-                </div>
-              </div>
+        <div className="col-12 col-xl-4">
+          <section className="admin-panel h-100" aria-labelledby="quickActionsTitle">
+            <div className="admin-panel-header">
+              <h2 className="admin-panel-title" id="quickActionsTitle">Accès rapides</h2>
+              <p className="admin-muted small mb-0 mt-1">Vos tâches courantes</p>
             </div>
-
-            {/* Quick Actions Widget */}
-            <div className="overflow-hidden rounded border-2 border-slate-300 bg-white shadow-sm">
-              <div className="border-b-2 border-slate-300 bg-gradient-to-b from-[#fbfbfb] to-[#eceff1] px-4 py-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Actions Rapides
-                </h3>
-              </div>
-              <div className="p-3.5 space-y-2">
-                <Link
-                  href="/admin/products"
-                  className="flex items-center justify-between rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 p-2.5 text-xs font-bold text-slate-800 shadow-2xs hover:bg-slate-200"
-                >
-                  <span className="flex items-center gap-2">
-                    <Package className="size-4 text-[#d71920]" />
-                    <span>Gérer les produits & tarifs</span>
-                  </span>
-                  <span>→</span>
+            <div className="p-3">
+              {quickLinks.map(({ label, href, icon: Icon }) => (
+                <Link key={label} href={href} className="d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none text-dark border-bottom">
+                  <span className="admin-stat-icon" style={{ width: 36, height: 36, borderRadius: 10 }}><Icon size={17} aria-hidden="true" /></span>
+                  <span className="small fw-semibold flex-grow-1">{label}</span>
+                  <ArrowRight size={15} className="admin-muted" aria-hidden="true" />
                 </Link>
-                <Link
-                  href="/admin/categories"
-                  className="flex items-center justify-between rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 p-2.5 text-xs font-bold text-slate-800 shadow-2xs hover:bg-slate-200"
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="text-sm">🏷️</span>
-                    <span>Gérer les catégories & visuels</span>
-                  </span>
-                  <span>→</span>
-                </Link>
-                <Link
-                  href="/"
-                  target="_blank"
-                  className="flex items-center justify-between rounded border border-slate-300 bg-gradient-to-b from-white to-slate-100 p-2.5 text-xs font-bold text-slate-800 shadow-2xs hover:bg-slate-200"
-                >
-                  <span className="flex items-center gap-2">
-                    <ExternalLink className="size-4 text-blue-600" />
-                    <span>Ouvrir la boutique en ligne</span>
-                  </span>
-                  <span>↗</span>
-                </Link>
-              </div>
+              ))}
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </AdminShell>

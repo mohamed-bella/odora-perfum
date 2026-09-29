@@ -32,6 +32,13 @@ model Product {
   id             String      @id @default(cuid())
   slug           String      @unique
   name           String
+  brand          String?
+  sourceProductId String?    @unique
+  sourceUrl      String?
+  categories     String[]    @default([])
+  sourceTags     String[]    @default([])
+  sourceImages   String[]    @default([])
+  variants       Json        @default("[]")
   subtitle       String?
   description    String      @db.Text
   price          Decimal     @db.Decimal(10, 2)

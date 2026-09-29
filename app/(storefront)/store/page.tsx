@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ProductCard } from "@/components/storefront/product-card";
+import { ProductCatalogGrid } from "@/components/storefront/product-catalog-grid";
 import { getCategories } from "@/lib/db/categories";
 import { getProducts } from "@/lib/db/products";
 
@@ -28,6 +28,18 @@ export default async function StorePage({ searchParams }: StorePageProps) {
   const activeCategory = activeCategorySlug
     ? categories.find((c) => c.slug === activeCategorySlug)
     : null;
+
+  const cardProducts = products.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    image: product.image,
+    categoryName: product.categoryName,
+    size: product.size,
+    price: product.price,
+    compareAtPrice: product.compareAtPrice,
+    featured: product.featured,
+  }));
 
   return (
     <section className="page-shell py-16 sm:py-24">
@@ -72,21 +84,19 @@ export default async function StorePage({ searchParams }: StorePageProps) {
         </div>
       )}
 
-      <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-        {products.length > 0 ? (
-          products.map((product) => <ProductCard key={product.id} product={product} />)
-        ) : (
-          <div className="col-span-full py-16 text-center text-black/50">
-            <p className="text-base font-medium">Aucun parfum trouvé dans cette catégorie.</p>
-            <Link
-              href="/store"
-              className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-[#d71920] underline underline-offset-4"
-            >
-              Voir toutes les fragrances
-            </Link>
-          </div>
-        )}
-      </div>
+      {cardProducts.length > 0 ? (
+        <ProductCatalogGrid key={activeCategorySlug ?? "all"} products={cardProducts} />
+      ) : (
+        <div className="mt-12 py-16 text-center text-black/50">
+          <p className="text-base font-medium">Aucun parfum trouvé dans cette catégorie.</p>
+          <Link
+            href="/store"
+            className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-[#d71920] underline underline-offset-4"
+          >
+            Voir toutes les fragrances
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

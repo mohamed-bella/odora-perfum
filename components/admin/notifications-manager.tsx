@@ -180,9 +180,9 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
       </div>
 
       {/* Add New Receiver Form */}
-      <div className="rounded-xl border border-black/10 bg-white p-6 shadow-xs space-y-4">
+      <div className="admin-panel p-4 p-lg-5 space-y-4">
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-black">
+          <h2 className="admin-section-title">
             Ajouter un destinataire de notification de commande
           </h2>
           <p className="mt-1 text-xs text-black/55">
@@ -201,7 +201,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
               placeholder="ex. contact@parfumodora.com"
-              className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
+              className="form-control w-full"
             />
           </div>
 
@@ -214,7 +214,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
               placeholder="ex. Monir (Fondateur) ou Entrepôt"
-              className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
+              className="form-control w-full"
             />
           </div>
 
@@ -222,7 +222,7 @@ export function NotificationsManager({ initialReceivers }: NotificationsManagerP
             <Button
               type="submit"
               disabled={isPending || !emailInput.trim()}
-              className="h-10 w-full sm:w-auto bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold uppercase tracking-wider gap-1.5 px-5"
+              className="btn btn-primary d-inline-flex align-items-center gap-2"
             >
               {isPending ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
               <span>Ajouter le destinataire</span>

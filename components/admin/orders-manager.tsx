@@ -124,17 +124,17 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-black/10 bg-white p-4 shadow-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="admin-panel d-flex flex-wrap align-items-center justify-content-between gap-3 p-3">
+        <div className="d-flex flex-wrap align-items-center gap-2">
           {["ALL", "PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+              className={`btn btn-sm rounded-pill px-3 fw-semibold ${
                 statusFilter === st
-                  ? "bg-black text-white"
-                  : "bg-black/5 text-black/60 hover:bg-black/10 hover:text-black"
+                  ? "btn-primary"
+                  : "btn-outline-secondary"
               }`}
             >
               {FILTER_LABELS[st]} {st === "ALL" ? `(${orders.length})` : `(${orders.filter((o) => o.status === st).length})`}
@@ -142,14 +142,14 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
           ))}
         </div>
 
-        <div className="relative min-w-[240px] flex-1 sm:flex-initial">
-          <Search className="absolute left-3 top-2.5 size-3.5 text-black/40" />
+        <div className="position-relative flex-grow-1" style={{ minWidth: 240, maxWidth: 380 }}>
+          <Search className="position-absolute top-50 translate-middle-y size-4 text-secondary" style={{ left: 12 }} />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher par nom, téléphone, ville…"
-            className="h-9 w-full rounded-lg border border-black/15 bg-white pl-8 pr-3 text-xs outline-none focus:border-black"
+            className="form-control form-control-sm ps-5"
           />
         </div>
       </div>
@@ -178,7 +178,7 @@ export function OrdersManager({ initialOrders }: OrdersManagerProps) {
             return (
               <div
                 key={order.id}
-                className="overflow-hidden rounded-xl border border-black/10 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+                className="admin-panel overflow-hidden p-4 p-lg-5 transition-shadow hover:shadow-sm"
               >
                 {/* Header row */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/8 pb-4">

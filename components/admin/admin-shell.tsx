@@ -1,170 +1,131 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  LogOut,
-  Package,
-  Tag,
-  MessageSquareShare,
-  ShoppingBag,
   BellRing,
   ExternalLink,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  MessageSquareShare,
+  Package,
+  ShoppingBag,
+  Tag,
+  X,
 } from "lucide-react";
-import { usePathname } from "next/navigation";
 
 import { logoutAction } from "@/actions/auth";
-import { Button } from "@/components/ui/button";
 import { PwaInstallButton } from "@/components/admin/pwa-install-button";
 
-const navLinks = [
+const navSections = [
   {
-    href: "/admin/dashboard",
-    label: "Tableau de bord",
-    icon: LayoutDashboard,
-    bg: "bg-[#eef4ff]",
-    border: "border-[#c7dbfd]",
-    text: "text-[#1e40af]",
-    iconBg: "bg-[#2563eb] text-white",
+    label: "Vue générale",
+    links: [
+      { href: "/admin/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
+      { href: "/admin/orders", label: "Commandes", icon: ShoppingBag },
+    ],
   },
   {
-    href: "/admin/orders",
-    label: "Commandes",
-    icon: ShoppingBag,
-    bg: "bg-[#ecfdf5]",
-    border: "border-[#a7f3d0]",
-    text: "text-[#065f46]",
-    iconBg: "bg-[#059669] text-white",
+    label: "Catalogue",
+    links: [
+      { href: "/admin/products", label: "Produits", icon: Package },
+      { href: "/admin/categories", label: "Catégories", icon: Tag },
+    ],
   },
   {
-    href: "/admin/products",
-    label: "Produits",
-    icon: Package,
-    bg: "bg-[#faf5ff]",
-    border: "border-[#e9d5ff]",
-    text: "text-[#6b21a8]",
-    iconBg: "bg-[#9333ea] text-white",
-  },
-  {
-    href: "/admin/categories",
-    label: "Catégories",
-    icon: Tag,
-    bg: "bg-[#fffbeb]",
-    border: "border-[#fde68a]",
-    text: "text-[#92400e]",
-    iconBg: "bg-[#d97706] text-white",
-  },
-  {
-    href: "/admin/reviews",
-    label: "Avis clients",
-    icon: MessageSquareShare,
-    bg: "bg-[#fff1f2]",
-    border: "border-[#fecdd3]",
-    text: "text-[#9f1239]",
-    iconBg: "bg-[#e11d48] text-white",
-  },
-  {
-    href: "/admin/notifications",
-    label: "Alertes",
-    icon: BellRing,
-    bg: "bg-[#f0f9ff]",
-    border: "border-[#bae6fd]",
-    text: "text-[#075985]",
-    iconBg: "bg-[#0284c7] text-white",
+    label: "Relation client",
+    links: [
+      { href: "/admin/reviews", label: "Avis clients", icon: MessageSquareShare },
+      { href: "/admin/notifications", label: "Notifications", icon: BellRing },
+    ],
   },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const current = navSections.flatMap((section) => section.links).find((link) =>
+    pathname === link.href || pathname.startsWith(`${link.href}/`)
+  );
 
   return (
-    <div className="min-h-screen bg-[#f3f4f6] text-slate-900">
-      {/* Top Header Bar */}
-      <header className="border-b border-slate-200 bg-white shadow-2xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Link href="/admin/dashboard" className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
-                alt="ODORA"
-                className="h-8 w-auto object-contain"
-              />
-              <span className="rounded bg-black px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                Admin
-              </span>
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <PwaInstallButton />
-
-            <Link
-              href="/"
-              target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 hover:text-black"
-            >
-              <ExternalLink className="size-3.5 text-slate-500" />
-              <span>Voir la boutique</span>
-            </Link>
-
-            <form action={logoutAction}>
-              <Button
-                type="submit"
-                variant="ghost"
-                size="sm"
-                className="text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600 cursor-pointer h-8 rounded-lg"
-              >
-                <LogOut className="mr-1.5 size-3.5" />
-                Déconnexion
-              </Button>
-            </form>
-          </div>
+    <div className="admin-app d-lg-flex">
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="admin-sidebar-backdrop d-lg-none"
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Fermer le menu"
+        />
+      )}
+      <aside className={`admin-sidebar ${sidebarOpen ? "show" : ""}`} id="adminSidebar" aria-labelledby="adminSidebarTitle">
+        <div className="admin-mobile-sidebar-header d-lg-none border-bottom border-secondary-subtle">
+          <span className="fw-bold text-white" id="adminSidebarTitle">ODORA Admin</span>
+          <button type="button" className="btn text-white" onClick={() => setSidebarOpen(false)} aria-label="Fermer le menu">
+            <X size={20} />
+          </button>
         </div>
+        <Link href="/admin/dashboard" className="admin-sidebar-brand">
+          <span className="admin-brand-mark" aria-hidden="true">O</span>
+          <span>
+            <strong className="d-block fs-5 lh-sm">ODORA</strong>
+            <small className="d-block text-white-50" style={{ letterSpacing: "0.12em" }}>ADMINISTRATION</small>
+          </span>
+        </Link>
 
-        {/* Top Rounded Little Cards with Distinct Background Colors */}
-        <div className="border-t border-slate-100 bg-white/70 px-4 py-3 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <nav
-              className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6"
-              aria-label="Admin Navigation"
-            >
-              {navLinks.map(({ href, label, icon: Icon, bg, border, text, iconBg }) => {
-                const isActive =
-                  pathname === href || (href !== "/admin/dashboard" && pathname?.startsWith(href));
-
+        <nav className="py-2" aria-label="Navigation administration">
+          {navSections.map((section) => (
+            <div key={section.label}>
+              <p className="admin-nav-section">{section.label}</p>
+              {section.links.map(({ href, label, icon: Icon }) => {
+                const active = pathname === href || pathname.startsWith(`${href}/`);
                 return (
-                  <Link
-                    key={href}
-                    href={href}
-                    className={`group flex items-center gap-2.5 rounded-xl border p-2.5 transition-all duration-200 ${bg} ${border} ${
-                      isActive
-                        ? "shadow-md ring-2 ring-black/20 scale-[1.02]"
-                        : "shadow-2xs hover:-translate-y-0.5 hover:shadow-md"
-                    }`}
-                  >
-                    <div
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-lg shadow-2xs transition-transform group-hover:scale-105 ${iconBg}`}
-                    >
-                      <Icon className="size-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className={`truncate text-xs font-bold ${text}`}>
-                        {label}
-                      </p>
-                    </div>
+                  <Link key={href} href={href} onClick={() => setSidebarOpen(false)} className={`admin-nav-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}>
+                    <Icon aria-hidden="true" />
+                    <span>{label}</span>
                   </Link>
                 );
               })}
-            </nav>
-          </div>
-        </div>
-      </header>
+            </div>
+          ))}
+        </nav>
 
-      {/* Main Page Content Area with Clean White Cards on Grey Background */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        {children}
-      </main>
+        <div className="admin-sidebar-foot">
+          <span className="d-block fw-bold text-white mb-1">Espace de gestion</span>
+          Catalogue, commandes et relation client au même endroit.
+        </div>
+      </aside>
+
+      <div className="admin-workspace">
+        <header className="admin-topbar d-flex align-items-center justify-content-between gap-3">
+          <div className="d-flex align-items-center gap-3">
+            <button type="button" className="btn btn-light border d-lg-none" onClick={() => setSidebarOpen(true)} aria-controls="adminSidebar" aria-expanded={sidebarOpen} aria-label="Ouvrir le menu">
+              <Menu size={19} />
+            </button>
+            <div>
+              <div className="admin-topbar-kicker">Administration / {current?.label ?? "ODORA"}</div>
+              <div className="admin-topbar-title">{current?.label ?? "Espace de gestion"}</div>
+            </div>
+          </div>
+          <div className="d-flex align-items-center gap-2 gap-sm-3">
+            <PwaInstallButton />
+            <Link href="/" target="_blank" className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2">
+              <ExternalLink size={14} />
+              <span className="d-none d-sm-inline">Voir la boutique</span>
+            </Link>
+            <form action={logoutAction}>
+              <button type="submit" className="btn btn-light border btn-sm d-inline-flex align-items-center gap-2" title="Déconnexion">
+                <LogOut size={15} />
+                <span className="d-none d-md-inline">Déconnexion</span>
+              </button>
+            </form>
+          </div>
+        </header>
+
+        <main className="admin-content container-fluid">{children}</main>
+      </div>
     </div>
   );
 }

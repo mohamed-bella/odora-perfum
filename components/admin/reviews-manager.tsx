@@ -203,10 +203,10 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
       />
 
       {/* Upload Zone */}
-      <div className="rounded-xl border border-black/10 bg-white p-6 shadow-xs space-y-4">
+      <div className="admin-panel p-4 p-lg-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-black">
+            <h2 className="admin-section-title">
               Captures d'avis clients
             </h2>
             <p className="mt-1 text-xs text-black/55">
@@ -217,7 +217,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             size="sm"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading || isPending}
-            className="bg-[#d71920] hover:bg-[#b5141a] text-white text-xs h-9 gap-2"
+            className="btn btn-primary btn-sm d-inline-flex align-items-center gap-2"
           >
             {isUploading ? (
               <>
@@ -273,7 +273,7 @@ export function ReviewsManager({ initialReviews }: ReviewsManagerProps) {
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
             placeholder="Ou collez directement l'URL d'une image ici…"
-            className="h-9 flex-1 rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
+            className="form-control form-control-sm flex-1"
           />
           <Button
             type="submit"

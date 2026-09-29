@@ -1,66 +1,18 @@
 [
   {
-    "id": "cat-men",
-    "slug": "men",
-    "name": "Hommes",
+    "id": "cat-parfum-mixte",
+    "slug": "parfum-mixte",
+    "name": "Parfum Mixte",
     "image": null,
     "sortOrder": 0,
     "active": true
   },
   {
-    "id": "cat-women",
-    "slug": "women",
-    "name": "Femmes",
-    "image": null,
-    "sortOrder": 1,
-    "active": true
-  },
-  {
-    "id": "cat-arabic",
-    "slug": "arabic",
-    "name": "Oriental & Arabe",
-    "image": null,
-    "sortOrder": 2,
-    "active": true
-  },
-  {
-    "id": "cat-unisex",
-    "slug": "unisex",
+    "id": "cat-unisexe",
+    "slug": "unisexe",
     "name": "Unisexe",
     "image": null,
-    "sortOrder": 3,
-    "active": true
-  },
-  {
-    "id": "cat-gifts",
-    "slug": "gift-sets",
-    "name": "Coffrets Cadeaux",
-    "image": null,
-    "sortOrder": 4,
-    "active": true
-  },
-  {
-    "id": "cat-edp",
-    "slug": "eau-de-parfum",
-    "name": "Eau de Parfum",
-    "image": null,
-    "sortOrder": 5,
-    "active": true
-  },
-  {
-    "id": "cat-extrait",
-    "slug": "extrait-de-parfum",
-    "name": "Extrait de Parfum",
-    "image": null,
-    "sortOrder": 6,
-    "active": true
-  },
-  {
-    "id": "cat-1789944436898",
-    "slug": "offres",
-    "name": "OFFRES",
-    "image": "/uploads/1789944434810-signe-de-special-d-offre-5527615.jpg",
-    "sortOrder": 2,
+    "sortOrder": 0,
     "active": true
   }
 ]

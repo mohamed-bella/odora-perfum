@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Sparkles, X, Send, CheckCircle2, MessageCircle, ShieldCheck, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Send, X } from "lucide-react";
+
 import { submitPerfumeRequest } from "@/actions/requests";
+import { ODORA_PHONE_DISPLAY, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 interface RequestPerfumeModalProps {
   isOpen: boolean;
@@ -18,6 +20,10 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
   const [isPending, startTransition] = useTransition();
 
   if (!isOpen) return null;
+
+  const directWhatsAppLink = `https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "Bonjour, je souhaite demander un parfum. Pouvez-vous m'aider ?",
+  )}`;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -54,7 +60,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
         }
       } catch (err) {
         console.error("Perfume request error", err);
-        setError("Une erreur inattendue est survenue. Veuillez réessayer ou nous contacter sur WhatsApp.");
+        setError("Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.");
       }
     });
   }
@@ -70,7 +76,7 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           e.preventDefault();
@@ -79,179 +85,143 @@ export function RequestPerfumeModal({ isOpen, onClose }: RequestPerfumeModalProp
         }
       }}
     >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-md border border-black/10 bg-white shadow-2xl">
-        {/* Top Accent bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#111] via-[#d71920] to-[#111]" />
-
-        {/* Modal Header */}
-        <div className="flex items-start justify-between border-b border-black/8 px-6 py-5">
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="request-perfume-title"
+        className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-sm border border-gray-400 border-t-4 border-t-[#74161c] bg-white shadow-xl"
+      >
+        <header className="flex items-start justify-between border-b border-gray-300 px-5 py-4">
           <div>
-            <div className="flex items-center gap-1.5 text-[#d71920]">
-              <Sparkles className="size-4" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Recherche Sur-Mesure</span>
-            </div>
-            <h3 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-black">
-              Demander un Parfum
-            </h3>
-            <p className="mt-1 text-xs text-black/55">
-              Vous ne trouvez pas votre fragrance préférée ? Nous trouvons pour vous des flacons authentiques directement auprès de nos stocks certifiés à prix juste.
+            <h2 id="request-perfume-title" className="text-xl font-bold text-[#74161c]">
+              Demander un parfum
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              Indiquez vos coordonnées et le parfum que vous recherchez.
             </p>
           </div>
           <button
             type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleResetAndClose();
-            }}
-            className="rounded-full p-1.5 text-black/40 hover:bg-black/5 hover:text-black cursor-pointer"
+            onClick={handleResetAndClose}
+            className="ml-3 rounded-sm border border-gray-300 p-1.5 text-gray-600 hover:bg-gray-100 hover:text-[#74161c]"
             aria-label="Fermer"
           >
-            <X className="size-5" />
+            <X className="size-4" />
           </button>
-        </div>
+        </header>
 
-        {/* Direct Stock & Anti-Reseller Badge */}
-        <div className="bg-[#faf8f5] px-6 py-3 border-b border-black/5 flex items-center gap-2.5 text-[11px] text-black/70">
-          <ShieldCheck className="size-4 text-emerald-700 shrink-0" />
-          <span>
-            <strong className="font-semibold text-black">Garantie Stock Direct :</strong> Flacons 100% originaux. Prix justes anti-spéculation directement pour vous.
-          </span>
-        </div>
-
-        {/* Body / Form */}
-        <div className="p-6">
+        <div className="p-5">
           {successInfo ? (
-            <div className="space-y-5 py-4 text-center">
-              <div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-100 text-emerald-700">
-                <CheckCircle2 className="size-7" />
-              </div>
+            <div className="space-y-4 py-2 text-center">
+              <CheckCircle2 className="mx-auto size-9 text-[#74161c]" />
               <div>
-                <h4 className="font-sans text-lg font-bold text-black">Demande bien reçue !</h4>
-                <p className="mt-2 text-xs text-black/60 leading-relaxed max-w-sm mx-auto">
-                  {successInfo.message}
-                </p>
+                <h3 className="text-lg font-bold text-gray-900">Demande envoyée</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{successInfo.message}</p>
               </div>
-
-              {successInfo.whatsappUrl && (
-                <div className="pt-2">
-                  <a
-                    href={successInfo.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded bg-[#25D366] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-[#1EBE5D] transition-colors"
-                  >
-                    <MessageCircle className="size-4" />
-                    Ouvrir sur WhatsApp
-                  </a>
-                  <p className="mt-2 text-[10px] text-black/40">
-                    Obtenez une confirmation immédiate du prix et des disponibilités sur WhatsApp
-                  </p>
-                </div>
-              )}
-
-              <div className="pt-4 border-t border-black/5">
+              <a
+                href={successInfo.whatsappUrl ?? directWhatsAppLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center justify-center gap-2 border border-[#74161c] bg-[#8b1e24] px-4 py-2 text-sm font-bold text-white hover:bg-[#74161c]"
+              >
+                <MessageCircle className="size-4" />
+                Continuer sur WhatsApp
+              </a>
+              <div>
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="text-xs font-medium text-black/50 hover:text-black cursor-pointer"
+                  className="text-sm text-gray-600 underline hover:text-[#74161c]"
                 >
-                  Fermer cette fenêtre
+                  Fermer
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+                <div role="alert" className="border border-[#8b1e24] bg-red-50 p-3 text-sm text-[#74161c]">
                   {error}
                 </div>
               )}
 
-              {/* Full Name */}
+              <a
+                href={directWhatsAppLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-[#74161c] bg-white px-4 py-2 text-sm font-semibold text-[#74161c] hover:bg-red-50"
+              >
+                <MessageCircle className="size-4" />
+                WhatsApp direct · {ODORA_PHONE_DISPLAY}
+              </a>
+
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  Votre nom complet <span className="text-[#d71920]">*</span>
+                <label htmlFor="request-perfume-name" className="mb-1 block text-sm font-semibold text-gray-800">
+                  Nom complet <span className="text-[#8b1e24]">*</span>
                 </label>
                 <input
+                  id="request-perfume-name"
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="ex: Yassine Bennani"
-                  className="mt-1.5 h-10 w-full rounded border border-black/15 bg-white px-3.5 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black"
+                  placeholder="Votre nom"
+                  className="w-full rounded-sm border border-gray-400 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#74161c] focus:ring-1 focus:ring-[#74161c]"
                 />
               </div>
 
-              {/* WhatsApp Number */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  Numéro de téléphone WhatsApp <span className="text-[#d71920]">*</span>
+                <label htmlFor="request-perfume-whatsapp" className="mb-1 block text-sm font-semibold text-gray-800">
+                  Votre numéro WhatsApp <span className="text-[#8b1e24]">*</span>
                 </label>
                 <input
+                  id="request-perfume-whatsapp"
                   type="tel"
                   required
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
-                  placeholder="+212 705 221 916"
-                  className="mt-1.5 h-10 w-full rounded border border-black/15 bg-white px-3.5 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black"
+                  placeholder="+212 6 00 00 00 00"
+                  className="w-full rounded-sm border border-gray-400 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#74161c] focus:ring-1 focus:ring-[#74161c]"
                 />
-                <p className="mt-1 text-[10px] text-black/40">
-                  Nous vous contacterons sur WhatsApp pour confirmer le prix et le numéro de lot.
-                </p>
               </div>
 
-              {/* Perfume Details */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-black/70">
-                  Nom du parfum & Détails <span className="text-[#d71920]">*</span>
+                <label htmlFor="request-perfume-message" className="mb-1 block text-sm font-semibold text-gray-800">
+                  Parfum recherché <span className="text-[#8b1e24]">*</span>
                 </label>
                 <textarea
+                  id="request-perfume-message"
                   required
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="ex: Dior Sauvage Elixir 100ml, Tom Ford Ombré Leather, ou Creed Aventus..."
-                  className="mt-1.5 w-full rounded border border-black/15 bg-white p-3 text-xs text-black outline-none transition-colors placeholder:text-black/35 focus:border-black resize-none"
+                  placeholder="Marque, nom et contenance"
+                  className="w-full resize-y rounded-sm border border-gray-400 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#74161c] focus:ring-1 focus:ring-[#74161c]"
                 />
               </div>
 
-              {/* Anti-reseller disclaimer */}
-              <p className="text-[10px] text-black/45 italic">
-                * Odora réserve ses stocks exclusivement aux particuliers et aux passionnés. Les commandes en gros destinées à la revente sont systématiquement annulées.
-              </p>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-sm border border-[#74161c] bg-[#8b1e24] px-4 py-2 text-sm font-bold text-white hover:bg-[#74161c] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isPending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+                {isPending ? "Envoi en cours..." : "Envoyer la demande"}
+              </button>
 
-              {/* Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="border-t border-gray-300 pt-3 text-center">
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="h-10 rounded border border-black/15 px-4 text-xs font-semibold text-black/70 hover:bg-black/5 transition-colors cursor-pointer"
+                  className="text-sm text-gray-600 underline hover:text-[#74161c]"
                 >
                   Annuler
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="flex h-10 items-center justify-center gap-2 rounded bg-[#d71920] px-5 text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:bg-[#b5141a] transition-colors disabled:opacity-50 cursor-pointer"
-                >
-                  {isPending ? (
-                    <>
-                      <Loader2 className="size-3.5 animate-spin" />
-                      Envoi en cours…
-                    </>
-                  ) : (
-                    <>
-                      <Send className="size-3.5" />
-                      Envoyer la Demande
-                    </>
-                  )}
                 </button>
               </div>
             </form>
           )}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

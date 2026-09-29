@@ -1,23 +1,39 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
+import Image, { type ImageLoaderProps } from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 
 import type { StoreProduct } from "@/lib/db/products";
 import { formatMoney } from "@/lib/format";
 
-export function ProductCard({ product }: { product: StoreProduct }) {
-  const isCloudinaryOrLocal =
-    product.image.startsWith("/") || product.image.includes("res.cloudinary.com");
+export type ProductCardData = Pick<
+  StoreProduct,
+  "id" | "slug" | "name" | "image" | "categoryName" | "size" | "price" | "compareAtPrice" | "featured"
+>;
+
+const FALLBACK_IMAGE = "/images/odora-bottle-real.png";
+
+function cloudinaryCardLoader({ src, width }: ImageLoaderProps) {
+  const match = src.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:[^/]+\/)?(v\d+\/.+)$/);
+  if (!match) return src;
+  return `${match[1]}c_pad,b_rgb:ffffff,w_${width},h_${width},f_auto,q_auto/${match[2]}`;
+}
+
+export function ProductCard({ product, priority = false }: { product: ProductCardData; priority?: boolean }) {
+  const [imageSrc, setImageSrc] = useState(product.image || FALLBACK_IMAGE);
+  const [imageStatus, setImageStatus] = useState<"loading" | "loaded" | "error">("loading");
+  const isCloudinary = imageSrc.startsWith("https://res.cloudinary.com/");
+  const isCloudinaryOrLocal = imageSrc.startsWith("/") || isCloudinary;
 
   return (
     <motion.article
       initial={false}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25 }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-black/25 hover:shadow-md"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#8b1e24]/60 hover:shadow-[0_0_20px_rgba(139,30,36,0.28)]"
     >
       {/* Product Image Container: Pure White Background, No Colored Tones */}
       <Link
@@ -25,13 +41,39 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         className="relative block aspect-square w-full overflow-hidden rounded-xl bg-white"
       >
         <div className="relative h-full w-full p-4">
+          {imageStatus === "loading" && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <LoaderCircle className="size-6 animate-spin text-[#8b1e24]" />
+            </span>
+          )}
+          {imageStatus === "error" && (
+            <span className="absolute inset-0 flex items-center justify-center px-4 text-center text-xs text-black/50">
+              Image indisponible
+            </span>
+          )}
           <Image
-            src={product.image || "/images/odora-bottle-real.png"}
+            key={imageSrc}
+            src={imageSrc}
             alt={`${product.name} perfume flacon`}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            loader={isCloudinary ? cloudinaryCardLoader : undefined}
             unoptimized={!isCloudinaryOrLocal}
-            className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+            onLoad={() => setImageStatus("loaded")}
+            onError={() => {
+              if (imageSrc === FALLBACK_IMAGE) {
+                setImageStatus("error");
+              } else {
+                setImageSrc(FALLBACK_IMAGE);
+                setImageStatus("loading");
+              }
+            }}
+            className={`object-contain transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 ${imageStatus === "loaded" ? "opacity-100" : "opacity-0"}`}
           />
         </div>
 
@@ -60,7 +102,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         {/* Price */}
         <div className="mt-2.5 flex items-center justify-center gap-2">
           <span className="font-mono text-sm font-extrabold text-black">
-            {formatMoney(product.price)}
+            {product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}
           </span>
           {product.compareAtPrice ? (
             <span className="font-mono text-xs text-black/35 line-through">
@@ -70,11 +112,11 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         </div>
       </div>
 
-      {/* Full-width, fully rounded black button containing "Voir les détails" */}
+      {/* Full-width, fully rounded dark red button containing "Voir les détails" */}
       <div className="pt-4">
         <Link
           href={`/store/${product.slug}`}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all hover:bg-[#d71920] active:scale-[0.98]"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#8b1e24] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all hover:bg-[#74161c] active:scale-[0.98]"
         >
           <span>Voir les détails</span>
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

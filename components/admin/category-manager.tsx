@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   AlertCircle,
   ExternalLink,
+  GripVertical,
+  MoreHorizontal,
 } from "lucide-react";
 
 import { createCategory, deleteCategory, updateCategory } from "@/actions/categories";
@@ -20,6 +22,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { categorySchema, type CategoryInput } from "@/lib/validation/category";
 import type { StoreCategory } from "@/lib/db/categories";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { loadJqueryUi } from "@/lib/client/jquery-ui";
 
 interface CategoryManagerProps {
   initialCategories: StoreCategory[];
@@ -47,6 +51,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [showUrlInput, setShowUrlInput] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const tableBodyRef = useRef<HTMLTableSectionElement>(null);
 
   const {
     register,
@@ -62,6 +67,56 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
   });
 
   const currentImage = watch("image");
+
+  useEffect(() => {
+    let cancelled = false;
+    let sortableBody: JQuery<HTMLTableSectionElement> | null = null;
+
+    async function enableCategorySorting() {
+      const jquery = await loadJqueryUi();
+      if (cancelled || !tableBodyRef.current) return;
+
+      sortableBody = jquery(tableBodyRef.current);
+      sortableBody.sortable({
+        axis: "y",
+        handle: ".category-drag-handle",
+        placeholder: "category-sort-placeholder",
+        update: () => {
+          if (!sortableBody) return;
+          const ids = sortableBody.children("tr[data-category-id]").map((_index, row) => jquery(row).data("category-id") as string).get();
+          const byId = new Map(categories.map((category) => [category.id, category]));
+          const reordered = ids
+            .map((id, index) => {
+              const category = byId.get(id);
+              return category ? { ...category, sortOrder: index } : null;
+            })
+            .filter((category): category is StoreCategory => Boolean(category));
+
+          setCategories(reordered);
+          startTransition(async () => {
+            const results = await Promise.all(reordered.map((category) => updateCategory(category.id, {
+              name: category.name,
+              slug: category.slug,
+              image: category.image,
+              sortOrder: category.sortOrder,
+              active: category.active,
+            })));
+            const failed = results.some((result) => !result.ok);
+            setToast({
+              ok: !failed,
+              message: failed ? "Certaines positions n'ont pas pu être enregistrées." : "Nouvel ordre enregistré.",
+            });
+          });
+        },
+      });
+    }
+
+    void enableCategorySorting();
+    return () => {
+      cancelled = true;
+      if (sortableBody?.sortable("instance")) sortableBody.sortable("destroy");
+    };
+  }, [categories]);
 
   function openCreate() {
     setEditing(null);
@@ -171,94 +226,97 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
 
   return (
     <div className="space-y-6">
-      {/* Header Card */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-xs">
-        <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
-            Catégories
-          </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Gérez les catégories de parfums — importez des visuels Cloudinary et personnalisez les libellés.
-          </p>
+      <AdminPageHeader
+        eyebrow="Catalogue"
+        title="Catégories"
+        description="Organisez les familles de parfums et leurs visuels."
+        action={
+          <Button onClick={openCreate} className="btn btn-primary d-inline-flex align-items-center gap-2">
+            <Plus className="size-4" /> Ajouter une catégorie
+          </Button>
+        }
+      />
+
+      {/* jQuery UI sortable categories table */}
+      <div className="admin-panel overflow-hidden">
+        <div className="admin-panel-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h2 className="admin-panel-title">Table des catégories</h2>
+            <p className="admin-muted mb-0 mt-1 small">Glissez une ligne avec la poignée pour modifier l'ordre d'affichage.</p>
+          </div>
+          <span className="badge text-bg-light border">{categories.length} catégories</span>
         </div>
-        <Button onClick={openCreate} className="bg-[#d71920] hover:bg-[#b5141a] text-white text-xs font-bold h-9 px-4 rounded-lg shadow-xs cursor-pointer">
-          <Plus className="mr-1.5 size-3.5" /> Ajouter une catégorie
-        </Button>
-      </div>
-
-      {/* Category grid */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {categories.map((cat) => (
-          <div
-            key={cat.id}
-            className={`group relative overflow-hidden rounded-lg border border-black/10 bg-white shadow-xs transition-shadow hover:shadow-md ${
-              !cat.active ? "opacity-50" : ""
-            }`}
-          >
-            {/* Image */}
-            <div className="relative aspect-square bg-[#f5f3ef] overflow-hidden">
-              {cat.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center bg-radial from-white to-[#ede8df] text-black/25">
-                  <span className="text-3xl font-extrabold uppercase">{cat.name.charAt(0)}</span>
-                  <span className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-black/35">Sans image</span>
-                </div>
+        <div className="table-responsive">
+          <table className="table table-hover align-middle mb-0 admin-category-table ui-widget ui-widget-content">
+            <thead className="ui-widget-header">
+              <tr>
+                <th className="text-center" aria-label="Réordonner" />
+                <th>Visuel</th>
+                <th>Catégorie</th>
+                <th>Produits</th>
+                <th>Ordre</th>
+                <th>Statut</th>
+                <th className="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody ref={tableBodyRef}>
+              {categories.map((cat, index) => (
+                <tr key={cat.id} data-category-id={cat.id} className={!cat.active ? "opacity-50" : ""}>
+                  <td className="text-center">
+                    <button type="button" className="category-drag-handle" title="Glisser pour réordonner" aria-label={`Réordonner ${cat.name}`}>
+                      <GripVertical className="size-4" />
+                    </button>
+                  </td>
+                  <td>
+                    <div className="admin-category-thumb">
+                      {cat.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={cat.image} alt={cat.name} loading="lazy" decoding="async" />
+                      ) : (
+                        <span>{cat.name.charAt(0).toUpperCase()}</span>
+                      )}
+                    </div>
+                  </td>
+                  <td>
+                    <strong className="d-block">{cat.name}</strong>
+                    <code className="small text-secondary">/{cat.slug}</code>
+                  </td>
+                  <td><span className="badge text-bg-light border">{cat._count?.products ?? 0} parfums</span></td>
+                  <td><span className="font-monospace fw-semibold">{index + 1}</span></td>
+                  <td>
+                    <span className={`badge ${cat.active ? "text-bg-success" : "text-bg-secondary"}`}>
+                      {cat.active ? "Active" : "Masquée"}
+                    </span>
+                  </td>
+                  <td className="text-end">
+                    <details className="admin-actions-menu ms-auto">
+                      <summary className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2">
+                        <MoreHorizontal className="size-4" /> Actions
+                      </summary>
+                      <div className="admin-actions-dropdown">
+                        <button type="button" className="admin-action-item" onClick={(event) => {
+                          event.currentTarget.closest("details")?.removeAttribute("open");
+                          openEdit(cat);
+                        }}>
+                          <Pencil className="size-3.5" /> Modifier
+                        </button>
+                        <button type="button" className="admin-action-item text-danger" disabled={isPending} onClick={(event) => {
+                          event.currentTarget.closest("details")?.removeAttribute("open");
+                          handleDelete(cat);
+                        }}>
+                          <Trash2 className="size-3.5" /> Supprimer
+                        </button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+              ))}
+              {categories.length === 0 && (
+                <tr><td colSpan={7} className="py-5 text-center text-secondary">Aucune catégorie créée.</td></tr>
               )}
-              {!cat.active && (
-                <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                  Masquée
-                </span>
-              )}
-              {cat.image?.includes("cloudinary.com") && (
-                <span className="absolute right-2 bottom-2 rounded bg-blue-600/85 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
-                  Cloudinary
-                </span>
-              )}
-            </div>
-
-            {/* Info */}
-            <div className="px-3.5 py-3">
-              <p className="truncate text-sm font-bold text-black">{cat.name}</p>
-              <p className="text-[10px] text-black/40 font-mono mt-0.5">/{cat.slug}</p>
-              {cat._count !== undefined && (
-                <p className="mt-1 text-[10px] text-black/50 font-medium">{cat._count.products} parfums</p>
-              )}
-            </div>
-
-            {/* Hover actions */}
-            <div className="absolute right-2 top-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-              <button
-                type="button"
-                onClick={() => openEdit(cat)}
-                className="rounded-full bg-white/95 p-2 shadow hover:bg-white text-black/80 hover:text-black cursor-pointer"
-                title="Modifier la catégorie"
-              >
-                <Pencil className="size-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDelete(cat)}
-                disabled={isPending}
-                className="rounded-full bg-white/95 p-2 shadow hover:bg-red-50 text-black/80 hover:text-red-600 cursor-pointer"
-                title="Supprimer la catégorie"
-              >
-                <Trash2 className="size-3.5" />
-              </button>
-            </div>
-          </div>
-        ))}
-
-        {categories.length === 0 && (
-          <div className="col-span-full rounded-lg border border-dashed border-black/15 p-12 text-center text-xs text-black/40">
-            Aucune catégorie créée pour le moment. Cliquez sur « Ajouter une catégorie » ci-dessus.
-          </div>
-        )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Centered Responsive Modal (2012 Era Design) */}

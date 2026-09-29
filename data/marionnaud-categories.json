@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cat-eau-de-parfum",
+    "slug": "eau-de-parfum",
+    "name": "Eau de Parfum",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-parfum-homme",
+    "slug": "parfum-homme",
+    "name": "Parfum Homme",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-hommes",
+    "slug": "hommes",
+    "name": "Hommes",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-parfum-femme",
+    "slug": "parfum-femme",
+    "name": "Parfum Femme",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-femmes",
+    "slug": "femmes",
+    "name": "Femmes",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-parfum",
+    "slug": "parfum",
+    "name": "Parfum",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-eau-de-toilette",
+    "slug": "eau-de-toilette",
+    "name": "Eau de Toilette",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-parfum-mixte",
+    "slug": "parfum-mixte",
+    "name": "Parfum Mixte",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  },
+  {
+    "id": "cat-unisexe",
+    "slug": "unisexe",
+    "name": "Unisexe",
+    "image": null,
+    "sortOrder": 0,
+    "active": true
+  }
+]

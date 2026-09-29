@@ -83,8 +83,8 @@ export function Footer() {
         <div className="text-xs leading-8 text-black/60">
           <p className="mb-3 font-bold uppercase tracking-wider text-black">Parfums</p>
           <Link href="/store" className="block hover:text-[#d71920] transition-colors">Tous les parfums</Link>
-          <Link href="/store?category=women" className="block hover:text-[#d71920] transition-colors">Collection Femme</Link>
-          <Link href="/store?category=men" className="block hover:text-[#d71920] transition-colors">Collection Homme</Link>
+          <Link href="/store?category=femmes" className="block hover:text-[#d71920] transition-colors">Collection Femme</Link>
+          <Link href="/store?category=hommes" className="block hover:text-[#d71920] transition-colors">Collection Homme</Link>
           <Link href="/authenticity" className="block hover:text-[#d71920] transition-colors font-medium text-black/80">Garantie d&apos;authenticité</Link>
           <Link href="/contact" className="block hover:text-[#d71920] transition-colors">Demander un parfum</Link>
         </div>

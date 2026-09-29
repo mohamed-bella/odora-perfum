@@ -12,7 +12,7 @@ export function AddToCart({ product, compact = false }: { product: StoreProduct;
   return (
     <Button
       type="button"
-      disabled={product.stock === 0}
+      disabled={product.stock === 0 || product.price <= 0}
       onClick={() =>
         addItem({
           id: product.id,
@@ -30,7 +30,7 @@ export function AddToCart({ product, compact = false }: { product: StoreProduct;
       }
     >
       <ShoppingBag className="size-4" aria-hidden="true" />
-      {product.stock === 0 ? "Rupture de stock" : "Ajouter au panier"}
+      {product.stock === 0 ? "Rupture de stock" : product.price <= 0 ? "Prix sur demande" : "Ajouter au panier"}
     </Button>
   );
 }
