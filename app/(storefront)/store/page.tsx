@@ -5,6 +5,7 @@ import { ProductCatalogGrid } from "@/components/storefront/product-catalog-grid
 import { getCategories } from "@/lib/db/categories";
 import { getProducts } from "@/lib/db/products";
 import { mainSeoPages, seoGuides } from "@/lib/seo-guides";
+import { programmaticSeoPages } from "@/lib/programmatic-seo";
 
 export const metadata: Metadata = {
   title: "Parfum Maroc : collection femme, homme et unisexe",
@@ -107,6 +108,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
         <div className="mt-5 flex flex-wrap gap-2">
           {mainSeoPages.map((guide) => <Link key={guide.slug} href={`/${guide.slug}`} className="rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-[#8b1e24] hover:text-[#8b1e24]">{guide.heading}</Link>)}
           {seoGuides.map((guide) => <Link key={guide.slug} href={`/guides/${guide.slug}`} className="rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-[#8b1e24] hover:text-[#8b1e24]">{guide.heading}</Link>)}
+          {programmaticSeoPages.map((guide) => <Link key={`programmatic-${guide.slug}`} href={`/parfums-maroc/${guide.slug}`} className="rounded-full border border-black/10 px-4 py-2 text-xs font-semibold hover:border-[#8b1e24] hover:text-[#8b1e24]">{guide.keyword}</Link>)}
         </div>
       </aside>
     </section>
