@@ -8,6 +8,23 @@ import { getPreviewCategories } from "@/lib/db/categories";
 
 const generatedBottle = "/images/odora-bottle-real.png";
 
+// Keep the verified packshots available when an older production database row
+// still contains the original ODORA placeholder. The IDs are stable across the
+// preview catalog and PostgreSQL, even where the researched product changed slug.
+const verifiedPackshots: Record<string, string> = {
+  "perfume-guerlain-gardenia-provisional": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525118/odora/products/guerlain-cruel-gardenia-candidate.jpg",
+  "perfume-bleu-de-chanel": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525228/odora/products/bleu-de-chanel-eau-de-parfum.jpg",
+  "marionnaud-6839457153229": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790528801/odora/marionnaud/4677d5c7e2b76546968056a39c017630.png",
+  "marionnaud-8933347819725": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529118/odora/marionnaud/b4577e1e189beb17bf52b86b33fb7053.png",
+  "perfume-nishane-ani": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525123/odora/products/nishane-ani-extrait.jpg",
+  "perfume-lv-imagination": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525233/odora/products/louis-vuitton-imagination.png",
+  "perfume-givenchy-linterdit": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525235/odora/products/givenchy-linterdit-eau-de-parfum.webp",
+  "perfume-bianco-latte": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525235/odora/products/giardini-di-toscana-bianco-latte.png",
+  "marionnaud-6842485342413": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790529110/odora/marionnaud/b9fdd63057abf9c960aa5e2862c36512.png",
+  "perfume-kayali-vanilla-28": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525239/odora/products/kayali-vanilla-28.png",
+  "perfume-kayali-lovefest-burning-cherry-48": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790525241/odora/products/kayali-lovefest-burning-cherry-48.png",
+};
+
 export type StoreProduct = {
   id: string;
   slug: string;
@@ -405,7 +422,11 @@ function toStoreProduct(row: {
   size: string; topNotes: string[]; heartNotes: string[]; baseNotes: string[];
   featured: boolean; active: boolean;
 }): StoreProduct {
-  const images = row.images.length ? row.images : [generatedBottle];
+  const verifiedPackshot = verifiedPackshots[row.id];
+  const storedImages = row.images.length ? row.images : [generatedBottle];
+  const images = verifiedPackshot
+    ? [verifiedPackshot, ...storedImages.filter((image) => image !== generatedBottle && image !== verifiedPackshot)]
+    : storedImages;
   return {
     id: row.id,
     slug: row.slug,
