@@ -66,8 +66,8 @@ export function ProductSlider({
 
   return (
     <section
-      className={`py-12 sm:py-16 border-b border-black/5 ${
-        sectionTone === "light" ? "bg-[#faf8f5]" : "bg-white"
+      className={`py-12 sm:py-16 border-b border-white/10 ${
+        sectionTone === "light" ? "bg-[#8b1e24]" : "bg-[#74161c]"
       }`}
     >
       <div className="page-shell">
@@ -80,10 +80,10 @@ export function ProductSlider({
               </p>
             )}
             <div className="mt-1 flex items-center gap-3">
-              <h2 className="text-2xl font-extrabold uppercase tracking-tight text-black sm:text-3xl lg:text-4xl">
+              <h2 className="text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl lg:text-4xl">
                 {title}
               </h2>
-              <span className="rounded-full border border-black/10 bg-black/5 px-2.5 py-0.5 font-mono text-xs font-bold text-black/70">
+              <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-xs font-bold text-white/80">
                 {products.length}
               </span>
             </div>

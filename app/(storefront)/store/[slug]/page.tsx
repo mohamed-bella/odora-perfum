@@ -74,25 +74,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const ProductDetailsAndUsps = () => (
     <div className="space-y-8">
       {/* Description */}
-      <div className="border-t border-black/10 pt-8">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">
+      <div className="border-t border-white/20 pt-8">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
           Description & Détails
         </p>
         <div
-          className="mt-4 prose prose-sm text-black/65 leading-relaxed"
+          className="mt-4 prose prose-sm text-white/75 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: product.description }}
         />
       </div>
 
       {/* Fragrance Composition / Notes (rendered if available) */}
       {noteGroups.some(([, notes]) => notes && notes.length > 0) && (
-        <div className="grid grid-cols-3 border-y border-black/10 py-6">
+        <div className="grid grid-cols-3 border-y border-white/20 py-6">
           {noteGroups.map(([label, notes]) => (
             <div key={label} className="pr-4">
               <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#8d7448]">
                 {label}
               </p>
-              <p className="mt-2 text-xs leading-5 text-black/55">
+              <p className="mt-2 text-xs leading-5 text-white/65">
                 {notes.join(", ")}
               </p>
             </div>
@@ -134,11 +134,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   );
 
   return (
-    <section className="page-shell py-8 sm:py-14">
+    <section className="page-shell py-8 text-white sm:py-14">
       <JsonLd data={[productSchema, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Parfums", item: absoluteUrl("/store") }, { "@type": "ListItem", position: 3, name: product.name, item: productUrl }] }]} />
       <Link
         href="/store"
-        className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 hover:text-black"
+        className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65 hover:text-white"
       >
         <ArrowLeft className="size-4" /> Retour à la collection
       </Link>
@@ -158,10 +158,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="py-2 lg:sticky lg:top-8 self-start">
           <div className="w-full max-w-lg">
             <p className="eyebrow">{product.categoryName ?? product.size}</p>
-            <h1 className="display-title mt-3 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-black break-words">
+            <h1 className="display-title mt-3 text-3xl font-extrabold text-white break-words sm:text-5xl lg:text-6xl">
               {product.name}
             </h1>
-            <p className="mt-5 text-2xl font-extrabold text-black">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
+            <p className="mt-5 text-2xl font-extrabold text-white">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
             <p className="mt-2 text-xs font-semibold text-[#8b1e24]">4,9/5 · Plus de 400 avis de notre communauté Instagram</p>
 
             {/* 1. Form Under the Price */}

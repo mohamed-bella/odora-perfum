@@ -3,9 +3,9 @@ import { Header } from "@/components/storefront/header";
 
 export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="storefront-shell flex min-h-screen flex-col overflow-x-hidden bg-[#74161c] text-white">
       <Header />
-      <main className="flex-1 w-full overflow-x-hidden">{children}</main>
+      <main className="storefront-main flex-1 w-full overflow-x-hidden">{children}</main>
       <Footer />
     </div>
   );

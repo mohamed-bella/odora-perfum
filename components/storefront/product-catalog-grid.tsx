@@ -38,7 +38,7 @@ export function ProductCatalogGrid({ products }: { products: ProductCardData[] }
 
       {visibleCount < products.length && (
         <div ref={loadMoreRef} className="flex flex-col items-center gap-3 py-12">
-          <p className="text-xs text-black/50">
+          <p className="text-xs text-white/60">
             {visibleCount} sur {products.length} parfums
           </p>
           <button

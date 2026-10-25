@@ -16,14 +16,14 @@ export function ProductReviewsSection({ reviews }: ProductReviewsSectionProps) {
   }
 
   return (
-    <section className="mt-14 sm:mt-20 border-t border-black/10 pt-10 sm:pt-14">
+    <section className="mt-14 border-t border-white/20 pt-10 sm:mt-20 sm:pt-14">
       {/* Pure Grid of Review Screenshots */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4">
         {reviews.map((rev) => (
           <div
             key={rev.id}
             onClick={() => setActiveLightbox(rev.image)}
-            className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-black/10 bg-[#faf8f5] shadow-xs cursor-pointer transition-all hover:border-black/30 hover:shadow-md"
+            className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/20 bg-white shadow-xs cursor-pointer transition-all hover:border-white hover:shadow-md"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

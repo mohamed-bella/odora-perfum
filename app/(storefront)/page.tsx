@@ -32,8 +32,8 @@ export default async function HomePage() {
     <>
       <Hero />
 
-      <section className="bg-[#f1edf6]">
-        <div className="page-shell grid divide-y divide-black/10 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="bg-[#5b1118] text-white">
+        <div className="page-shell grid divide-y divide-white/15 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <Benefit icon={CreditCard} title="Paiement à la livraison" detail="Réglez sereinement à la réception" />
           <Benefit icon={Truck} title="Livraison gratuite" detail="Dès 700 MAD d'achats partout au Maroc" />
           <Benefit icon={ShieldCheck} title="100% Authentique" detail="Parfums d'origine garantis" />
@@ -79,7 +79,7 @@ export default async function HomePage() {
                       </div>
                     )}
                   </div>
-                  <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-black/85 transition-colors group-hover:text-[#d71920]">
+                  <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-white/90 transition-colors group-hover:text-[#f3b6b9]">
                     {category.name}
                   </p>
                 </Link>
@@ -138,7 +138,7 @@ export default async function HomePage() {
 
       {/* Curated Gift sets */}
       <section id="gifts" className="page-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-3xl sm:text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-black/50">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
+        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-3xl sm:text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-white/65">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {products.slice(0, 3).map((product) => (
             <Link
@@ -161,7 +161,7 @@ export default async function HomePage() {
       </section>
 
       {/* Guarantees & Services */}
-      <section className="bg-[#f2f2f2] py-10 sm:py-12">
+      <section className="bg-[#5b1118] py-10 text-white sm:py-12">
         <div className="page-shell grid grid-cols-2 gap-4 text-center sm:grid-cols-4 sm:gap-5">
           <Service icon={Truck} title="Livraison Rapide" />
           <Service icon={ShieldCheck} title="Paiement Sécurisé" />
@@ -176,10 +176,10 @@ export default async function HomePage() {
 function Benefit({ icon: Icon, title, detail }: { icon: typeof CreditCard; title: string; detail: string }) {
   return (
     <div className="flex items-center justify-center gap-3 px-5 py-5">
-      <Icon className="size-5 text-[#d71920]" />
+      <Icon className="size-5 text-[#f3b6b9]" />
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.08em]">{title}</p>
-        <p className="mt-0.5 text-[10px] text-black/45">{detail}</p>
+        <p className="mt-0.5 text-[10px] text-white/60">{detail}</p>
       </div>
     </div>
   );
@@ -189,7 +189,7 @@ function ShopButton({ label }: { label: string }) {
   return (
     <Link
       href="/store"
-      className="mt-7 inline-flex border border-black px-6 py-3 text-[9px] font-bold uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white"
+      className="mt-7 inline-flex border border-white/70 px-6 py-3 text-[9px] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#74161c]"
     >
       {label}
     </Link>
@@ -199,7 +199,7 @@ function ShopButton({ label }: { label: string }) {
 function Service({ icon: Icon, title }: { icon: typeof Truck; title: string }) {
   return (
     <div className="flex items-center justify-center gap-3">
-      <Icon className="size-5 text-[#d71920]" />
+      <Icon className="size-5 text-[#f3b6b9]" />
       <span className="text-[10px] font-bold uppercase tracking-[0.12em]">{title}</span>
     </div>
   );
