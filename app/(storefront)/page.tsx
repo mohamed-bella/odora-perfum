@@ -91,7 +91,7 @@ export default async function HomePage() {
 
       {/* 1. First Section: Slider containing ALL perfumes + View All button */}
       <ProductSlider
-        title="Tous les Parfums"
+        title="Parfum Completes"
         eyebrow="Collection Complète de Parfums"
         products={products}
         viewAllHref="/store"
