@@ -1,21 +1,46 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 import { getAdminSession } from "@/lib/auth/session";
 import { db } from "@/lib/db/client";
 import {
   deletePreviewProduct,
   getPreviewProducts,
+  savePreviewProducts,
   togglePreviewActive,
   togglePreviewFeatured,
   updatePreviewStock,
   upsertPreviewProduct,
   type StoreProduct,
 } from "@/lib/db/products";
+import { getPreviewCategories } from "@/lib/db/categories";
 import { productSchema, type ProductInput } from "@/lib/validation/product";
 
 export type ProductActionResult = { ok: boolean; message: string; product?: StoreProduct };
+export type BulkProductOperation =
+  | { type: "set-stock"; stock: number }
+  | { type: "adjust-stock"; delta: number }
+  | { type: "set-active"; active: boolean }
+  | { type: "set-featured"; featured: boolean }
+  | { type: "set-category"; categoryId: string | null }
+  | { type: "delete" };
+export type BulkProductActionResult = { ok: boolean; message: string; updated?: number };
+
+const bulkProductIdsSchema = z
+  .array(z.string().trim().min(1).max(128))
+  .min(1, "Sélectionnez au moins un produit.")
+  .max(5_000, "Vous pouvez modifier au maximum 5 000 produits à la fois.");
+
+const bulkProductOperationSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("set-stock"), stock: z.number().int().min(0).max(999_999) }),
+  z.object({ type: z.literal("adjust-stock"), delta: z.number().int().min(-999_999).max(999_999) }),
+  z.object({ type: z.literal("set-active"), active: z.boolean() }),
+  z.object({ type: z.literal("set-featured"), featured: z.boolean() }),
+  z.object({ type: z.literal("set-category"), categoryId: z.string().trim().min(1).max(128).nullable() }),
+  z.object({ type: z.literal("delete") }),
+]);
 
 function slugify(name: string): string {
   const s = name
@@ -325,5 +350,149 @@ export async function toggleProductActive(productId: string): Promise<ProductAct
   } catch (err) {
     console.error(err);
     return { ok: false, message: "Impossible de modifier l'état actif." };
+  }
+}
+
+export async function bulkUpdateProducts(
+  productIds: string[],
+  operation: BulkProductOperation,
+): Promise<BulkProductActionResult> {
+  const session = await getAdminSession();
+  if (!session) return { ok: false, message: "Votre session a expiré. Veuillez vous reconnecter." };
+
+  const parsedIds = bulkProductIdsSchema.safeParse(productIds);
+  if (!parsedIds.success) {
+    return { ok: false, message: parsedIds.error.issues[0]?.message ?? "Sélection invalide." };
+  }
+
+  const parsedOperation = bulkProductOperationSchema.safeParse(operation);
+  if (!parsedOperation.success) {
+    return { ok: false, message: parsedOperation.error.issues[0]?.message ?? "Action groupée invalide." };
+  }
+
+  const ids = [...new Set(parsedIds.data)];
+  const nextOperation = parsedOperation.data;
+
+  if (process.env.USE_DEMO_DATA === "true") {
+    const selectedIds = new Set(ids);
+    const currentProducts = getPreviewProducts();
+    const updated = currentProducts.filter((product) => selectedIds.has(product.id)).length;
+
+    if (nextOperation.type === "delete") {
+      savePreviewProducts(currentProducts.filter((product) => !selectedIds.has(product.id)));
+    } else {
+      let categoryName: string | null = null;
+      if (nextOperation.type === "set-category" && nextOperation.categoryId) {
+        const category = getPreviewCategories().find((item) => item.id === nextOperation.categoryId);
+        if (!category) return { ok: false, message: "La catégorie sélectionnée est introuvable." };
+        categoryName = category.name;
+      }
+
+      savePreviewProducts(currentProducts.map((product) => {
+        if (!selectedIds.has(product.id)) return product;
+
+        switch (nextOperation.type) {
+          case "set-stock":
+            return { ...product, stock: nextOperation.stock };
+          case "adjust-stock":
+            return { ...product, stock: Math.max(0, product.stock + nextOperation.delta) };
+          case "set-active":
+            return { ...product, active: nextOperation.active };
+          case "set-featured":
+            return { ...product, featured: nextOperation.featured };
+          case "set-category":
+            return { ...product, categoryId: nextOperation.categoryId, categoryName };
+        }
+      }));
+    }
+
+    revalidateAll();
+    const message = nextOperation.type === "delete"
+      ? `${updated} produit${updated === 1 ? "" : "s"} supprimé${updated === 1 ? "" : "s"}.`
+      : `${updated} produit${updated === 1 ? "" : "s"} mis à jour.`;
+    return { ok: true, message, updated };
+  }
+
+  try {
+    let updated = 0;
+
+    switch (nextOperation.type) {
+      case "set-stock": {
+        const result = await db.product.updateMany({
+          where: { id: { in: ids } },
+          data: { stock: nextOperation.stock },
+        });
+        updated = result.count;
+        break;
+      }
+      case "adjust-stock": {
+        if (nextOperation.delta >= 0) {
+          const result = await db.product.updateMany({
+            where: { id: { in: ids } },
+            data: { stock: { increment: nextOperation.delta } },
+          });
+          updated = result.count;
+        } else {
+          const decrease = Math.abs(nextOperation.delta);
+          const [zeroed, decreased] = await db.$transaction([
+            db.product.updateMany({
+              where: { id: { in: ids }, stock: { lt: decrease } },
+              data: { stock: 0 },
+            }),
+            db.product.updateMany({
+              where: { id: { in: ids }, stock: { gte: decrease } },
+              data: { stock: { decrement: decrease } },
+            }),
+          ]);
+          updated = zeroed.count + decreased.count;
+        }
+        break;
+      }
+      case "set-active": {
+        const result = await db.product.updateMany({
+          where: { id: { in: ids } },
+          data: { active: nextOperation.active },
+        });
+        updated = result.count;
+        break;
+      }
+      case "set-featured": {
+        const result = await db.product.updateMany({
+          where: { id: { in: ids } },
+          data: { featured: nextOperation.featured },
+        });
+        updated = result.count;
+        break;
+      }
+      case "set-category": {
+        if (nextOperation.categoryId) {
+          const category = await db.category.findUnique({
+            where: { id: nextOperation.categoryId },
+            select: { id: true },
+          });
+          if (!category) return { ok: false, message: "La catégorie sélectionnée est introuvable." };
+        }
+        const result = await db.product.updateMany({
+          where: { id: { in: ids } },
+          data: { categoryId: nextOperation.categoryId },
+        });
+        updated = result.count;
+        break;
+      }
+      case "delete": {
+        const result = await db.product.deleteMany({ where: { id: { in: ids } } });
+        updated = result.count;
+        break;
+      }
+    }
+
+    revalidateAll();
+    const message = nextOperation.type === "delete"
+      ? `${updated} produit${updated === 1 ? "" : "s"} supprimé${updated === 1 ? "" : "s"}.`
+      : `${updated} produit${updated === 1 ? "" : "s"} mis à jour.`;
+    return { ok: true, message, updated };
+  } catch (err) {
+    console.error("Bulk product update failed", err);
+    return { ok: false, message: "Impossible d’appliquer cette action groupée. Réessayez." };
   }
 }
