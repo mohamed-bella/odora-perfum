@@ -13,9 +13,9 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_rgba(0,0,0,0.08)]">
+      <header className="sticky top-0 z-40 bg-[#7f1d1d] text-white shadow-[0_4px_18px_rgba(76,5,25,0.2)]">
         {/* Top Announcement Bar */}
-        <div className="bg-[#111] text-white">
+        <div className="bg-[#5b1118] text-white">
           <div className="page-shell flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/80 overflow-hidden">
             <div className="flex items-center gap-2 truncate">
               <ShieldCheck className="size-3.5 text-[#d71920] shrink-0" />
@@ -46,38 +46,38 @@ export function Header() {
         </div>
 
         {/* Main Navbar */}
-        <div className="page-shell flex h-[68px] items-center justify-between gap-2 sm:gap-4">
+        <div className="page-shell flex min-h-[68px] items-center justify-between gap-2 py-2 sm:gap-4">
           {/* Brand Logo */}
           <div className="flex items-center gap-8 min-w-0">
             <Link
               href="/"
-              className="flex items-center gap-2 shrink-0 transition-transform hover:scale-[1.02]"
+              className="flex shrink-0 items-center rounded-lg bg-white p-1 shadow-sm ring-1 ring-white/30 transition-transform hover:scale-[1.02]"
               aria-label="Accueil ODORA"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
                 alt="ODORA PARFUM"
-                className="h-10 sm:h-12 w-auto object-contain"
+                className="h-9 w-auto object-contain sm:h-11"
               />
             </Link>
 
             {/* Desktop Simple Navigation */}
-            <nav className="hidden items-center gap-7 text-[11px] font-bold uppercase tracking-[0.16em] lg:flex" aria-label="Navigation principale">
-              <Link href="/store" className="text-black/80 hover:text-[#d71920] transition-colors">
+            <nav className="hidden items-center gap-6 text-[11px] font-bold uppercase tracking-[0.14em] lg:flex xl:gap-7" aria-label="Navigation principale">
+              <Link href="/store" className="text-white/90 hover:text-white transition-colors">
                 Tous les parfums
               </Link>
-              <Link href="/store?category=femmes" className="text-black/80 hover:text-[#d71920] transition-colors">
+              <Link href="/store?category=femmes" className="text-white/90 hover:text-white transition-colors">
                 Femmes
               </Link>
-              <Link href="/store?category=hommes" className="text-black/80 hover:text-[#d71920] transition-colors">
+              <Link href="/store?category=hommes" className="text-white/90 hover:text-white transition-colors">
                 Hommes
               </Link>
-              <Link href="/authenticity" className="text-black/80 hover:text-[#d71920] transition-colors flex items-center gap-1">
+              <Link href="/authenticity" className="flex items-center gap-1 text-white/90 hover:text-white transition-colors">
                 <span>Authenticité</span>
-                <span className="rounded-full bg-emerald-100 text-emerald-800 px-1.5 py-0.2 text-[8px] font-semibold">100%</span>
+                <span className="rounded-full bg-emerald-100 px-1.5 py-0.2 text-[8px] font-semibold text-emerald-800">100%</span>
               </Link>
-              <Link href="/contact" className="text-black/80 hover:text-[#d71920] transition-colors">
+              <Link href="/contact" className="text-white/90 hover:text-white transition-colors">
                 Contact
               </Link>
             </nav>
@@ -89,9 +89,9 @@ export function Header() {
             <button
               type="button"
               onClick={() => setRequestModalOpen(true)}
-              className="group flex items-center gap-1.5 sm:gap-2 rounded-full border border-black/15 bg-[#faf8f5] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-black shadow-xs transition-all hover:border-[#d71920] hover:bg-[#d71920] hover:text-white cursor-pointer shrink-0"
+              className="group flex min-h-10 items-center gap-1.5 rounded-full border border-white/70 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[#7f1d1d] shadow-sm transition-all hover:border-[#fbe7e9] hover:bg-[#fbe7e9] hover:text-[#5b1118] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-wider"
             >
-              <Sparkles className="size-3.5 text-[#d71920] transition-colors group-hover:text-white shrink-0" />
+              <Sparkles className="size-3.5 shrink-0 text-[#8b1e24] transition-colors group-hover:text-[#5b1118]" />
               <span className="hidden sm:inline">Demander un parfum</span>
               <span className="sm:hidden">Demande</span>
             </button>
@@ -103,8 +103,10 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 text-black lg:hidden cursor-pointer shrink-0"
-              aria-label="Ouvrir le menu de navigation"
+              className="grid size-10 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
+              aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -113,33 +115,33 @@ export function Header() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-black/10 bg-white px-6 py-5 lg:hidden">
-            <nav className="flex flex-col gap-4 text-xs font-bold uppercase tracking-[0.16em]">
+          <div id="mobile-navigation" className="border-t border-white/15 bg-[#6f171e] px-4 py-5 sm:px-6 lg:hidden">
+            <nav className="flex flex-col gap-1 text-xs font-bold uppercase tracking-[0.14em]">
               <Link
                 href="/store"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-black/80 hover:text-[#d71920]"
+                className="min-h-11 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Tous les parfums
               </Link>
               <Link
                 href="/store?category=femmes"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-black/80 hover:text-[#d71920]"
+                className="min-h-11 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Collection Femme
               </Link>
               <Link
                 href="/store?category=hommes"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-black/80 hover:text-[#d71920]"
+                className="min-h-11 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Collection Homme
               </Link>
               <Link
                 href="/authenticity"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-black/80 hover:text-[#d71920] flex items-center justify-between"
+                className="flex min-h-11 items-center justify-between rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <span>Authenticité & Stock Direct</span>
                 <span className="rounded bg-emerald-100 px-2 py-0.5 text-[9px] text-emerald-800">Garantie</span>
@@ -147,20 +149,20 @@ export function Header() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-black/80 hover:text-[#d71920]"
+                className="min-h-11 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Nous contacter
               </Link>
             </nav>
 
-            <div className="mt-5 pt-4 border-t border-black/10 flex flex-col gap-3">
+            <div className="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setRequestModalOpen(true);
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded bg-[#d71920] py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xs"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-xs font-bold uppercase tracking-wider text-[#7f1d1d] shadow-sm transition-colors hover:bg-[#fbe7e9]"
               >
                 <Sparkles className="size-4" />
                 Demander un parfum
@@ -171,19 +173,19 @@ export function Header() {
                   href="https://wa.me/212705221916"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 py-2.5 font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-300/50 bg-emerald-500 py-2.5 font-bold text-white shadow-sm transition-colors hover:bg-emerald-600"
                 >
-                  <MessageSquare className="size-4 text-emerald-600" />
+                  <MessageSquare className="size-4 text-white" />
                   <span>WhatsApp : 07 05 22 19 16</span>
                 </a>
                 <a
                   href="tel:+212705221916"
-                  className="flex items-center justify-center gap-2 text-[11px] font-semibold text-black/70 hover:text-black"
+                    className="flex min-h-10 items-center justify-center gap-2 text-[11px] font-semibold text-white/80 hover:text-white"
                 >
-                  <Phone className="size-3.5 text-black/50" />
+                  <Phone className="size-3.5 text-white/60" />
                   <span>+212 705 221 916</span>
                 </a>
-                <a href="mailto:contact@parfumodora.com" className="block text-[11px] text-black/50 hover:text-black">
+                <a href="mailto:contact@parfumodora.com" className="block py-2 text-[11px] text-white/65 hover:text-white">
                   contact@parfumodora.com
                 </a>
               </div>
