@@ -178,9 +178,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/15 bg-white text-xs font-bold uppercase tracking-wider text-black transition-all hover:border-black hover:bg-black/5"
+                className="whatsapp-cta flex h-14 w-full items-center justify-center gap-2 rounded-full border text-sm font-extrabold uppercase tracking-[0.08em] transition-all"
               >
-                <MessageCircle className="size-4 text-emerald-600" />
+                <MessageCircle className="size-5" />
                 <span>Commander directement sur WhatsApp</span>
               </a>
             </div>

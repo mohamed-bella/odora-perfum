@@ -115,6 +115,42 @@
     font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
     @apply font-semibold tracking-[-0.03em];
   }
+
+  .whatsapp-cta {
+    background: #25d366;
+    border-color: #25d366;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgb(37 211 102 / 24%);
+    animation: whatsapp-shake 3.4s ease-in-out infinite;
+  }
+
+  .whatsapp-cta:hover {
+    background: #1da851;
+    border-color: #1da851;
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgb(29 168 81 / 34%);
+    transform: translateY(-1px) scale(1.01);
+  }
+
+  .whatsapp-cta:focus-visible {
+    outline: 3px solid rgb(37 211 102 / 35%);
+    outline-offset: 3px;
+  }
+
+  @keyframes whatsapp-shake {
+    0%, 72%, 100% { transform: translateX(0); }
+    75% { transform: translateX(-2px) rotate(-0.5deg); }
+    77% { transform: translateX(2px) rotate(0.5deg); }
+    79% { transform: translateX(-2px) rotate(-0.5deg); }
+    81% { transform: translateX(2px) rotate(0.5deg); }
+    83% { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-cta {
+      animation: none;
+    }
+  }
 }
 
 ::selection {
