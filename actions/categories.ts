@@ -9,6 +9,15 @@ import { categorySchema, type CategoryInput } from "@/lib/validation/category";
 
 export type CategoryActionResult = { ok: boolean; message: string; category?: StoreCategory };
 
+function categoryErrorMessage(error: unknown, operation: "create" | "update") {
+  if (error && typeof error === "object" && "code" in error && error.code === "P2002") {
+    return "Impossible de créer la catégorie : ce slug est déjà utilisé.";
+  }
+
+  console.error(`Category ${operation} failed`, error);
+  return "La base de données est indisponible depuis Vercel. Vérifiez la connexion PostgreSQL puis réessayez.";
+}
+
 function revalidate() {
   revalidatePath("/admin/categories");
   revalidatePath("/admin/dashboard");
@@ -54,8 +63,7 @@ export async function createCategory(input: CategoryInput): Promise<CategoryActi
       category: { id: row.id, slug: row.slug, name: row.name, image: row.image, sortOrder: row.sortOrder, active: row.active },
     };
   } catch (err) {
-    console.error(err);
-    return { ok: false, message: "Impossible de créer la catégorie. Vérifiez que le slug est unique." };
+    return { ok: false, message: categoryErrorMessage(err, "create") };
   }
 }
 
@@ -91,8 +99,7 @@ export async function updateCategory(id: string, input: CategoryInput): Promise<
       category: { id: row.id, slug: row.slug, name: row.name, image: row.image, sortOrder: row.sortOrder, active: row.active },
     };
   } catch (err) {
-    console.error(err);
-    return { ok: false, message: "Impossible de mettre à jour la catégorie." };
+    return { ok: false, message: categoryErrorMessage(err, "update") };
   }
 }
 
