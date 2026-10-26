@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Mail, ShieldCheck, MapPin, Phone, MessageSquare, CheckCircle2 } from "lucide-react";
+import { ODORA_PHONE_DISPLAY, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 export function Footer() {
   const [subscribed, setSubscribed] = useState(false);
@@ -113,21 +114,21 @@ export function Footer() {
             </a>
 
             <a
-              href="https://wa.me/212705221916"
+              href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
             >
               <MessageSquare className="size-3.5 shrink-0" />
-              <span>WhatsApp: +212 705 221 916</span>
+              <span>WhatsApp: {ODORA_PHONE_DISPLAY}</span>
             </a>
 
             <a
-              href="tel:+212705221916"
+              href={`tel:+${ODORA_WHATSAPP_NUMBER}`}
               className="flex items-center gap-2 text-black/70 hover:text-black font-semibold transition-colors"
             >
               <Phone className="size-3.5 text-black/40 shrink-0" />
-              <span>+212 705 221 916</span>
+              <span>{ODORA_PHONE_DISPLAY}</span>
             </a>
 
             <div className="flex items-start gap-2 text-black/60 pt-1">

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { ContactForm } from "@/components/storefront/contact-form";
+import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contactez-nous & Support Authenticité | ODORA Parfums",
@@ -44,13 +45,13 @@ export default function ContactPage() {
               contact@parfumodora.com
             </a>
             <a
-              href="https://wa.me/212705221916"
+              href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
             >
               <MessageSquare className="size-3.5 text-emerald-600" />
-              WhatsApp : +212 705 221 916
+              WhatsApp : {ODORA_PHONE_DISPLAY}
             </a>
           </div>
         </div>
@@ -138,11 +139,11 @@ export default function ContactPage() {
                   <Phone className="size-4 text-[#d71920] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-black">Service Client & WhatsApp</p>
-                    <a href="tel:+212705221916" className="text-black/70 hover:text-black font-medium block">
-                      +212 705 221 916
+                    <a href={`tel:+${ODORA_WHATSAPP_NUMBER}`} className="text-black/70 hover:text-black font-medium block">
+                      {ODORA_PHONE_DISPLAY}
                     </a>
-                    <a href="https://wa.me/212705221916" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:text-emerald-800 text-xs font-semibold block mt-0.5">
-                      Écrire sur WhatsApp (07 05 22 19 16) →
+                    <a href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:text-emerald-800 text-xs font-semibold block mt-0.5">
+                      Écrire sur WhatsApp ({ODORA_PHONE_NATIONAL}) →
                     </a>
                   </div>
                 </div>

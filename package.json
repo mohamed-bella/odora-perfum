@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "prisma generate",
     "build": "next build --webpack",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build --webpack",
     "build:worker": "next build --webpack && opennextjs-cloudflare build --skipBuild",
     "deploy": "next build --webpack && opennextjs-cloudflare build --skipBuild && wrangler deploy",
     "start": "next start",

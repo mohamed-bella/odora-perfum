@@ -4,7 +4,7 @@ import { formatMoney } from "@/lib/format";
 import { OWNER_WHATSAPP_NUMBER } from "@/lib/constants";
 
 
-export const CONSTANT_OWNER_WHATSAPP = OWNER_WHATSAPP_NUMBER; // "212705221916"
+export const CONSTANT_OWNER_WHATSAPP = OWNER_WHATSAPP_NUMBER; // "212645443231"
 const DEFAULT_GATEWAY_HOST = "oh7zhjgm4frt4vhfzpslame9.46.225.98.116.sslip.io";
 const GATEWAY_FALLBACK_IP = "46.225.98.116";
 const DEFAULT_TOKEN = "dev_token";
@@ -12,7 +12,7 @@ const DEFAULT_TOKEN = "dev_token";
 
 
 /**
- * Normalise a phone number for the WhatsApp Gateway (digits only, e.g. 212705221916).
+ * Normalise a phone number for the WhatsApp Gateway (digits only, e.g. 212645443231).
  */
 export function normalizeWhatsAppNumber(raw: string): string {
   let cleaned = raw.replace(/[^0-9]/g, "");
@@ -143,7 +143,7 @@ export async function sendWhatsAppOrderNotification(order: Order): Promise<{
   messageId?: string;
   error?: string;
 }> {
-  const ownerNumber = OWNER_WHATSAPP_NUMBER; // "+212705221916"
+  const ownerNumber = OWNER_WHATSAPP_NUMBER; // "+212645443231"
   const message = formatOrderOwnerMessage(order);
 
 

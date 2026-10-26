@@ -200,12 +200,19 @@ export function EditProductDialog({
 
     const compareNum = compareAtPrice.trim() ? Number(compareAtPrice) : null;
     const allImages = Array.from(new Set([image, ...images].filter(Boolean)));
+    const categoryIds = product?.categoryIds?.length
+      ? product.categoryIds
+      : product?.categoryId
+        ? [product.categoryId]
+        : [];
 
     const payload = {
       name: name.trim(),
       slug: slug.trim(),
       subtitle: subtitle.trim() || undefined,
       category: category.trim(),
+      categoryId: categoryIds[0] ?? null,
+      categoryIds,
       size: size.trim(),
       price: Number(price),
       compareAtPrice: compareNum && compareNum > 0 ? compareNum : null,

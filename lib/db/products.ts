@@ -58,6 +58,7 @@ export type StoreProduct = {
   image: string;
   images: string[];
   categoryId: string | null;
+  categoryIds?: string[];
   categoryName: string | null; // denormalised for display
   size: string;
   topNotes: string[];
@@ -445,7 +446,7 @@ function toStoreProduct(row: {
   categories?: string[]; sourceTags?: string[]; sourceImages?: string[]; variants?: unknown;
   subtitle: string | null; description: string;
   price: { toNumber(): number } | number; compareAtPrice: { toNumber(): number } | number | null;
-  stock: number; images: string[]; categoryId: string | null;
+  stock: number; images: string[]; categoryId: string | null; categoryIds?: string[];
   category?: { name: string } | null;
   size: string; topNotes: string[]; heartNotes: string[]; baseNotes: string[];
   featured: boolean; active: boolean;
@@ -474,6 +475,7 @@ function toStoreProduct(row: {
     image: images[0],
     images,
     categoryId: row.categoryId,
+    categoryIds: row.categoryIds ?? (row.categoryId ? [row.categoryId] : []),
     categoryName: row.category?.name ?? null,
     size: row.size,
     topNotes: row.topNotes,
@@ -506,16 +508,17 @@ export async function getProducts(options?: {
       if (options?.categorySlug) {
         if (!targetCat) return false;
         const matchesId = p.categoryId === targetCat.id;
+        const matchesSelectedCategory = p.categoryIds?.includes(targetCat.id) ?? false;
         const matchesName = p.categoryName?.toLowerCase() === targetCat.name.toLowerCase();
         const matchesCategoryList = p.categories?.some((name) => name.toLowerCase() === targetCat.name.toLowerCase()) ?? false;
-        if (!matchesId && !matchesName && !matchesCategoryList) return false;
+        if (!matchesId && !matchesSelectedCategory && !matchesName && !matchesCategoryList) return false;
       }
       return true;
     });
   }
   try {
     const targetCategory = options?.categorySlug
-      ? await db.category.findUnique({ where: { slug: options.categorySlug }, select: { name: true } })
+      ? await db.category.findUnique({ where: { slug: options.categorySlug }, select: { id: true, name: true } })
       : null;
     const rows = await db.product.findMany({
       where: {
@@ -525,6 +528,7 @@ export async function getProducts(options?: {
         ...(options?.categorySlug ? {
           OR: [
             { category: { slug: options.categorySlug } },
+            ...(targetCategory ? [{ categoryIds: { has: targetCategory.id } }] : []),
             ...(targetCategory ? [{ categories: { has: targetCategory.name } }] : []),
           ],
         } : {}),
@@ -547,9 +551,10 @@ export async function getProducts(options?: {
       if (options?.categorySlug) {
         if (!targetCat) return false;
         const matchesId = p.categoryId === targetCat.id;
+        const matchesSelectedCategory = p.categoryIds?.includes(targetCat.id) ?? false;
         const matchesName = p.categoryName?.toLowerCase() === targetCat.name.toLowerCase();
         const matchesCategoryList = p.categories?.some((name) => name.toLowerCase() === targetCat.name.toLowerCase()) ?? false;
-        if (!matchesId && !matchesName && !matchesCategoryList) return false;
+        if (!matchesId && !matchesSelectedCategory && !matchesName && !matchesCategoryList) return false;
       }
       return true;
     });

@@ -20,6 +20,7 @@ import { createOrderAction } from "@/actions/orders";
 import type { Order } from "@/lib/db/orders";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/format";
+import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 import { useCartStore } from "@/lib/stores/cart";
 
 const MOROCCO_CITIES = [
@@ -73,7 +74,7 @@ export default function CartPage() {
 
   // Order Success Screen
   if (placedOrder) {
-    const whatsappLink = `https://wa.me/212705221916?text=${encodeURIComponent(
+    const whatsappLink = `https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
       `Bonjour ODORA, j'ai passé la commande n°${placedOrder.orderNumber} pour un montant de ${formatMoney(
         placedOrder.total
       )}. Merci de confirmer ma livraison.`
@@ -335,7 +336,7 @@ export default function CartPage() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Ex. 07 05 22 19 16 ou +212 705 221916"
+                  placeholder="Ex. 06 45 44 32 31 ou +212 645 443 231"
                   className="h-10 w-full rounded-lg border border-black/15 bg-white px-3 text-xs outline-none focus:border-black"
                 />
               </div>

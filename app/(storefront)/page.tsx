@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CreditCard, Headphones, ShieldCheck, Truck } from "lucide-react";
 
 import { Hero } from "@/components/storefront/hero";
+import { HomePerfumeSearch } from "@/components/storefront/home-perfume-search";
 import { ProductSlider } from "@/components/storefront/product-slider";
 import { getCategories } from "@/lib/db/categories";
 import { getProducts } from "@/lib/db/products";
@@ -27,6 +28,17 @@ export default async function HomePage() {
     getProducts(),
     getCategories({ includeInactive: false }),
   ]);
+  const productCards = products.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    image: product.image,
+    categoryName: product.categoryName,
+    size: product.size,
+    price: product.price,
+    compareAtPrice: product.compareAtPrice,
+    featured: product.featured,
+  }));
 
   return (
     <>
@@ -89,11 +101,13 @@ export default async function HomePage() {
         </section>
       )}
 
+      <HomePerfumeSearch products={productCards} />
+
       {/* 1. First Section: Slider containing ALL perfumes + View All button */}
       <ProductSlider
         title="Parfum Completes"
         eyebrow="Collection Complète de Parfums"
-        products={products}
+        products={productCards}
         viewAllHref="/store"
         viewAllLabel="Voir tous les parfums"
         sectionTone="white"
@@ -104,6 +118,8 @@ export default async function HomePage() {
         const categoryProducts = products.filter(
           (p) =>
             p.categoryId === category.id ||
+            p.categoryIds?.includes(category.id) ||
+            p.categories?.some((name) => name.toLowerCase() === category.name.toLowerCase()) ||
             (p.categoryName && p.categoryName.toLowerCase() === category.name.toLowerCase())
         );
 
@@ -114,7 +130,17 @@ export default async function HomePage() {
             key={category.id}
             title={category.name}
             eyebrow="Sélection par catégorie"
-            products={categoryProducts}
+            products={categoryProducts.map((product) => ({
+              id: product.id,
+              slug: product.slug,
+              name: product.name,
+              image: product.image,
+              categoryName: product.categoryName,
+              size: product.size,
+              price: product.price,
+              compareAtPrice: product.compareAtPrice,
+              featured: product.featured,
+            }))}
             viewAllHref={`/store?category=${category.slug}`}
             viewAllLabel={`Tout voir dans ${category.name}`}
             sectionTone={index % 2 === 0 ? "light" : "white"}

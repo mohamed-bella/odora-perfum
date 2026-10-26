@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ODORA_PHONE_DISPLAY } from "@/lib/constants";
 import { coreKeywords, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -75,11 +76,11 @@ export default function RootLayout({
               url: SITE_URL,
               logo: `${SITE_URL}/icons/icon-512.png`,
               email: "contact@parfumodora.com",
-              telephone: "+212705221916",
+              telephone: ODORA_PHONE_DISPLAY,
               areaServed: { "@type": "Country", name: "Morocco" },
               currenciesAccepted: "MAD",
               paymentAccepted: "Cash on delivery",
-              contactPoint: { "@type": "ContactPoint", telephone: "+212705221916", contactType: "customer service", availableLanguage: ["fr", "ar"] },
+              contactPoint: { "@type": "ContactPoint", telephone: ODORA_PHONE_DISPLAY, contactType: "customer service", availableLanguage: ["fr", "ar"] },
             },
           ]}
         />

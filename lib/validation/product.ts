@@ -12,6 +12,7 @@ export const productSchema = z.object({
   compareAtPrice: z.preprocess((v) => (v === "" || v === null || v === undefined ? null : Number(v)), z.number().positive().nullable()),
   stock: z.preprocess((v) => Number(v), z.number().int().min(0, "Le stock ne peut pas être négatif")),
   categoryId: z.string().nullable().optional(),
+  categoryIds: z.array(z.string().trim().min(1)).max(12, "Sélectionnez au maximum 12 catégories.").default([]),
   size: z.string().trim().min(1, "La contenance est requise"),
   images: z.array(z.string()).default([]),
   topNotes: z.array(z.string()).optional().default([]),

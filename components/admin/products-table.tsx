@@ -59,6 +59,18 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
   const [isPending, startTransition] = useTransition();
   const pageSelectionRef = useRef<HTMLInputElement>(null);
   const productNames = useMemo(() => products.map((product) => product.name), [products]);
+  const categoryLabels = useCallback((product: StoreProduct) => {
+    const ids = product.categoryIds?.length
+      ? product.categoryIds
+      : product.categoryId
+        ? [product.categoryId]
+        : [];
+    const labels = ids
+      .map((id) => categories.find((category) => category.id === id)?.name)
+      .filter((name): name is string => Boolean(name));
+
+    return labels.length > 0 ? labels : product.categoryName ? [product.categoryName] : [];
+  }, [categories]);
   const handleSearchChange = useCallback((value: string) => {
     setSearch(value);
     setPage(1);
@@ -75,9 +87,14 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
     .filter((p) => {
       if (search) {
         const q = search.toLowerCase();
-        if (!p.name.toLowerCase().includes(q) && !(p.categoryName ?? "").toLowerCase().includes(q)) return false;
+        const matchesCategory = categoryLabels(p).some((category) => category.toLowerCase().includes(q));
+        if (!p.name.toLowerCase().includes(q) && !matchesCategory) return false;
       }
-      if (filterCategory !== "all" && p.categoryId !== filterCategory) return false;
+      if (
+        filterCategory !== "all" &&
+        p.categoryId !== filterCategory &&
+        !p.categoryIds?.includes(filterCategory)
+      ) return false;
       if (filterStatus === "active" && !p.active) return false;
       if (filterStatus === "hidden" && p.active) return false;
       if (filterStatus === "featured" && !p.featured) return false;
@@ -89,7 +106,7 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
       if (sortKey === "name") val = a.name.localeCompare(b.name);
       else if (sortKey === "price") val = a.price - b.price;
       else if (sortKey === "stock") val = a.stock - b.stock;
-      else if (sortKey === "category") val = (a.categoryName ?? "").localeCompare(b.categoryName ?? "");
+      else if (sortKey === "category") val = categoryLabels(a).join(", ").localeCompare(categoryLabels(b).join(", "));
       else if (sortKey === "status") val = Number(b.active) - Number(a.active);
       return sortDir === "asc" ? val : -val;
     });
@@ -188,7 +205,12 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
               case "set-featured":
                 return { ...product, featured: operation.featured };
               case "set-category":
-                return { ...product, categoryId: operation.categoryId, categoryName };
+                return {
+                  ...product,
+                  categoryId: operation.categoryId,
+                  categoryIds: operation.categoryId ? [operation.categoryId] : [],
+                  categoryName,
+                };
             }
           });
         });
@@ -526,9 +548,27 @@ export function ProductsTable({ products, categories, onEdit, onAddNew, onProduc
 
                   {/* Category */}
                   <td className="border-r border-slate-200 px-4 py-3 align-middle whitespace-nowrap">
-                    <span className="inline-block rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs">
-                      {p.categoryName ?? "Non catégorisé"}
-                    </span>
+                    {(() => {
+                      const labels = categoryLabels(p);
+                      return labels.length > 0 ? (
+                        <div className="flex max-w-52 flex-wrap gap-1">
+                          {labels.slice(0, 2).map((label) => (
+                            <span key={label} className="inline-block rounded border border-slate-300 bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700 shadow-2xs">
+                              {label}
+                            </span>
+                          ))}
+                          {labels.length > 2 ? (
+                            <span className="inline-block rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold text-slate-600">
+                              +{labels.length - 2}
+                            </span>
+                          ) : null}
+                        </div>
+                      ) : (
+                        <span className="inline-block rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 shadow-2xs">
+                          Non catégorisé
+                        </span>
+                      );
+                    })()}
                   </td>
 
                   {/* Price */}

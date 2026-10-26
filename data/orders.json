@@ -2,6 +2,56 @@
   {
     "customerName": "MOHAMED BELLA",
     "phone": "+212704969534",
+    "city": "Casablanca",
+    "address": "ساحة باب الحد, Rabat, Bab Elhed",
+    "paymentMethod": "CASH_ON_DELIVERY",
+    "items": [
+      {
+        "productId": "marionnaud-6839457153229",
+        "name": "EMPORIO ARMANI - STRONGER WITH YOU ABSOLUTELY",
+        "size": "50ML",
+        "price": 950,
+        "quantity": 1,
+        "image": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790528801/odora/marionnaud/4677d5c7e2b76546968056a39c017630.png"
+      }
+    ],
+    "subtotal": 950,
+    "deliveryFee": 0,
+    "total": 950,
+    "status": "PENDING",
+    "id": "ord-1790676551454",
+    "orderNumber": "OD-1454-5078",
+    "createdAt": "2026-09-29T10:09:11.454Z",
+    "updatedAt": "2026-09-29T10:09:11.454Z"
+  },
+  {
+    "customerName": "Hamid El Maimouni",
+    "phone": "+212662734636",
+    "city": "Casablanca",
+    "address": "Zawiya of Sidi Bel Abbas, Marrakesh, Morocco",
+    "paymentMethod": "CASH_ON_DELIVERY",
+    "items": [
+      {
+        "productId": "marionnaud-6839457153229",
+        "name": "EMPORIO ARMANI - STRONGER WITH YOU ABSOLUTELY",
+        "size": "50ML",
+        "price": 950,
+        "quantity": 5,
+        "image": "https://res.cloudinary.com/dxg2nsnkj/image/upload/c_pad,b_rgb:ffffff,w_1200,h_1200,f_auto,q_auto/v1790528801/odora/marionnaud/4677d5c7e2b76546968056a39c017630.png"
+      }
+    ],
+    "subtotal": 4750,
+    "deliveryFee": 0,
+    "total": 4750,
+    "status": "PENDING",
+    "id": "ord-1790676526633",
+    "orderNumber": "OD-6633-4665",
+    "createdAt": "2026-09-29T10:08:46.633Z",
+    "updatedAt": "2026-09-29T10:08:46.633Z"
+  },
+  {
+    "customerName": "MOHAMED BELLA",
+    "phone": "+212704969534",
     "email": "mohamedbella235@gmail.com",
     "city": "Casablanca",
     "address": "ساحة باب الحد",

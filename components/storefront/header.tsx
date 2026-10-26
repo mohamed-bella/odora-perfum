@@ -6,6 +6,7 @@ import { Sparkles, Menu, X, ShieldCheck, Mail, MessageSquare, Phone } from "luci
 
 import { CartIndicator } from "@/components/storefront/cart-indicator";
 import { RequestPerfumeModal } from "@/components/storefront/request-perfume-modal";
+import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 export function Header() {
   const [requestModalOpen, setRequestModalOpen] = useState(false);
@@ -23,13 +24,13 @@ export function Header() {
             </div>
             <div className="hidden sm:flex items-center gap-4 text-white/70 shrink-0">
               <a
-                href="https://wa.me/212705221916"
+                href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
               >
                 <MessageSquare className="size-3 text-emerald-400" />
-                <span>WhatsApp: 07 05 22 19 16</span>
+                <span>WhatsApp: {ODORA_PHONE_NATIONAL}</span>
               </a>
               <span className="text-white/30">|</span>
               <a
@@ -170,20 +171,20 @@ export function Header() {
 
               <div className="pt-2 text-center text-xs space-y-2">
                 <a
-                  href="https://wa.me/212705221916"
+                  href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-300/50 bg-emerald-500 py-2.5 font-bold text-white shadow-sm transition-colors hover:bg-emerald-600"
                 >
                   <MessageSquare className="size-4 text-white" />
-                  <span>WhatsApp : 07 05 22 19 16</span>
+                  <span>WhatsApp : {ODORA_PHONE_NATIONAL}</span>
                 </a>
                 <a
-                  href="tel:+212705221916"
+                  href={`tel:+${ODORA_WHATSAPP_NUMBER}`}
                     className="flex min-h-10 items-center justify-center gap-2 text-[11px] font-semibold text-white/80 hover:text-white"
                 >
                   <Phone className="size-3.5 text-white/60" />
-                  <span>+212 705 221 916</span>
+                  <span>{ODORA_PHONE_DISPLAY}</span>
                 </a>
                 <a href="mailto:contact@parfumodora.com" className="block py-2 text-[11px] text-white/65 hover:text-white">
                   contact@parfumodora.com

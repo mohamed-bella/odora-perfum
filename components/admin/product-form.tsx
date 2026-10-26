@@ -54,6 +54,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
       compareAtPrice: undefined,
       stock: 0,
       categoryId: null,
+      categoryIds: [],
       size: "100 ml",
       images: [],
       topNotes: [],
@@ -76,6 +77,11 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         compareAtPrice: product.compareAtPrice ?? undefined,
         stock: product.stock,
         categoryId: product.categoryId ?? null,
+        categoryIds: product.categoryIds?.length
+          ? product.categoryIds
+          : product.categoryId
+            ? [product.categoryId]
+            : [],
         size: product.size,
         images: product.images,
         topNotes: product.topNotes,
@@ -94,6 +100,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         compareAtPrice: undefined,
         stock: 0,
         categoryId: null,
+        categoryIds: [],
         size: "100 ml",
         images: [],
         topNotes: [],
@@ -162,29 +169,55 @@ export function ProductForm({ product, categories }: ProductFormProps) {
               </Field>
             </Section>
 
-            {/* — Section: Category — */}
-            <Section title="Catégorie">
+            {/* — Section: Categories — */}
+            <Section title="Catégories">
+              <p className="mb-3 text-[11px] leading-5 text-slate-500">
+                Sélectionnez toutes les collections dans lesquelles ce parfum doit apparaître. La première sélection devient la catégorie principale.
+              </p>
               <Controller
-                name="categoryId"
+                name="categoryIds"
                 control={control}
                 render={({ field }) => (
-                  <div className="relative">
-                    <select
-                      value={field.value ?? ""}
-                      onChange={(e) => field.onChange(e.target.value || null)}
-                      className="h-10 w-full appearance-none rounded border border-slate-300 bg-white pl-3 pr-8 text-xs font-semibold outline-none focus:border-blue-500 shadow-xs"
-                    >
-                      <option value="">Aucune catégorie (Non assignée)</option>
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-3 top-3 size-4 text-black/40" />
-                  </div>
+                  <fieldset className="grid gap-2 sm:grid-cols-2">
+                    <legend className="sr-only">Catégories du produit</legend>
+                    {categories.map((category) => {
+                      const selectedIds = field.value ?? [];
+                      const isSelected = selectedIds.includes(category.id);
+
+                      return (
+                        <label
+                          key={category.id}
+                          className={`flex min-h-10 cursor-pointer items-center gap-2 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
+                            isSelected
+                              ? "border-[#8b1e24] bg-[#fff0f1] text-[#74161c]"
+                              : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => {
+                              field.onChange(
+                                isSelected
+                                  ? selectedIds.filter((id) => id !== category.id)
+                                  : [...selectedIds, category.id]
+                              );
+                            }}
+                            className="size-4 accent-[#8b1e24]"
+                          />
+                          <span className="min-w-0 flex-1 truncate">{category.name}</span>
+                          {isSelected && selectedIds[0] === category.id ? (
+                            <span className="rounded bg-[#8b1e24] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+                              Principale
+                            </span>
+                          ) : null}
+                        </label>
+                      );
+                    })}
+                  </fieldset>
                 )}
               />
+              {errors.categoryIds && <p className="mt-2 text-xs font-bold text-red-600">{errors.categoryIds.message}</p>}
             </Section>
 
             {/* — Section: Description — */}

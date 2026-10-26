@@ -17,12 +17,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 interface StorePageProps {
-  searchParams?: Promise<{ category?: string }>;
+  searchParams?: Promise<{ category?: string; q?: string }>;
 }
 
 export default async function StorePage({ searchParams }: StorePageProps) {
   const resolvedParams = await searchParams;
   const activeCategorySlug = resolvedParams?.category;
+  const initialSearch = resolvedParams?.q?.trim() ?? "";
 
   const [categories, products] = await Promise.all([
     getCategories({ includeInactive: false }),
@@ -89,7 +90,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
       )}
 
       {cardProducts.length > 0 ? (
-        <ProductCatalogGrid key={activeCategorySlug ?? "all"} products={cardProducts} />
+        <ProductCatalogGrid key={`${activeCategorySlug ?? "all"}:${initialSearch}`} products={cardProducts} initialSearch={initialSearch} />
       ) : (
         <div className="mt-12 py-16 text-center text-white/60">
           <p className="text-base font-medium">Aucun parfum trouvé dans cette catégorie.</p>

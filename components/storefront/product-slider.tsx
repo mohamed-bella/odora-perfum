@@ -4,13 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { ProductCard } from "@/components/storefront/product-card";
-import type { StoreProduct } from "@/lib/db/products";
+import { ProductCard, type ProductCardData } from "@/components/storefront/product-card";
 
 interface ProductSliderProps {
   title: string;
   eyebrow?: string;
-  products: StoreProduct[];
+  products: ProductCardData[];
   viewAllHref: string;
   viewAllLabel?: string;
   sectionTone?: "white" | "light";
@@ -115,7 +114,7 @@ export function ProductSlider({
         {/* Scrollable Track */}
         <div
           ref={trackRef}
-          className="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+          className="flex items-stretch gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
         >
           {products.map((product) => (
             <div

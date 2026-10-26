@@ -98,7 +98,19 @@ function cleanArr(arr?: string[]): string[] {
   return (arr ?? []).map((s) => s.trim()).filter(Boolean);
 }
 
-function buildStoreProduct(id: string, slug: string, data: Omit<ProductInput, "id">, categoryName: string | null): StoreProduct {
+function selectedCategoryIds(data: Pick<ProductInput, "categoryId" | "categoryIds">): string[] {
+  const selected = cleanArr(data.categoryIds);
+  const fallback = data.categoryId ? [data.categoryId] : [];
+  return [...new Set(selected.length > 0 ? selected : fallback)];
+}
+
+function buildStoreProduct(
+  id: string,
+  slug: string,
+  data: Omit<ProductInput, "id">,
+  categoryIds: string[],
+  categoryName: string | null,
+): StoreProduct {
   const imgs = (data.images ?? []).filter(Boolean);
   return {
     id,
@@ -111,7 +123,8 @@ function buildStoreProduct(id: string, slug: string, data: Omit<ProductInput, "i
     stock: data.stock,
     image: imgs[0] ?? "/images/odora-bottle-real.png",
     images: imgs.length ? imgs : ["/images/odora-bottle-real.png"],
-    categoryId: data.categoryId ?? null,
+    categoryId: categoryIds[0] ?? null,
+    categoryIds,
     categoryName,
     size: data.size,
     topNotes: cleanArr(data.topNotes),
@@ -132,15 +145,28 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { id: _id, ...data } = parsed.data;
   const uniqueSlug = await generateUniqueSlug(data.name);
+  const categoryIds = selectedCategoryIds(data);
 
   if (process.env.USE_DEMO_DATA === "true") {
-    const product = buildStoreProduct(`prod-${Date.now()}`, uniqueSlug, data, data.categoryId ?? null);
+    const selectedCategories = getPreviewCategories().filter((category) => categoryIds.includes(category.id));
+    if (selectedCategories.length !== categoryIds.length) {
+      return { ok: false, message: "Une catégorie sélectionnée est introuvable." };
+    }
+    const product = buildStoreProduct(`prod-${Date.now()}`, uniqueSlug, data, categoryIds, selectedCategories[0]?.name ?? null);
     upsertPreviewProduct(product);
     revalidateAll();
     return { ok: true, message: "Parfum créé avec succès.", product };
   }
 
   try {
+    const selectedCategories = categoryIds.length
+      ? await db.category.findMany({ where: { id: { in: categoryIds } }, select: { id: true, name: true } })
+      : [];
+    if (selectedCategories.length !== categoryIds.length) {
+      return { ok: false, message: "Une catégorie sélectionnée est introuvable." };
+    }
+    const categoryById = new Map(selectedCategories.map((category) => [category.id, category]));
+
     const created = await db.product.create({
       data: {
         slug: uniqueSlug,
@@ -151,7 +177,8 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
         compareAtPrice: data.compareAtPrice ?? null,
         stock: data.stock,
         images: (data.images ?? []).filter(Boolean),
-        categoryId: data.categoryId ?? null,
+        categoryId: categoryIds[0] ?? null,
+        categoryIds,
         size: data.size,
         topNotes: cleanArr(data.topNotes),
         heartNotes: cleanArr(data.heartNotes),
@@ -179,7 +206,8 @@ export async function createProduct(input: ProductInput): Promise<ProductActionR
         image: imgs[0],
         images: imgs,
         categoryId: created.categoryId,
-        categoryName: created.category?.name ?? null,
+        categoryIds: created.categoryIds,
+        categoryName: categoryById.get(categoryIds[0] ?? "")?.name ?? created.category?.name ?? null,
         size: created.size,
         topNotes: created.topNotes,
         heartNotes: created.heartNotes,
@@ -204,15 +232,28 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { id: _id, ...data } = parsed.data;
   const uniqueSlug = await generateUniqueSlug(data.name, productId);
+  const categoryIds = selectedCategoryIds(data);
 
   if (process.env.USE_DEMO_DATA === "true") {
-    const product = buildStoreProduct(productId, uniqueSlug, data, data.categoryId ?? null);
+    const selectedCategories = getPreviewCategories().filter((category) => categoryIds.includes(category.id));
+    if (selectedCategories.length !== categoryIds.length) {
+      return { ok: false, message: "Une catégorie sélectionnée est introuvable." };
+    }
+    const product = buildStoreProduct(productId, uniqueSlug, data, categoryIds, selectedCategories[0]?.name ?? null);
     upsertPreviewProduct(product);
     revalidateAll();
     return { ok: true, message: `"${data.name}" mis à jour avec succès.`, product };
   }
 
   try {
+    const selectedCategories = categoryIds.length
+      ? await db.category.findMany({ where: { id: { in: categoryIds } }, select: { id: true, name: true } })
+      : [];
+    if (selectedCategories.length !== categoryIds.length) {
+      return { ok: false, message: "Une catégorie sélectionnée est introuvable." };
+    }
+    const categoryById = new Map(selectedCategories.map((category) => [category.id, category]));
+
     const updated = await db.product.update({
       where: { id: productId },
       data: {
@@ -224,7 +265,8 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
         compareAtPrice: data.compareAtPrice ?? null,
         stock: data.stock,
         images: (data.images ?? []).filter(Boolean),
-        categoryId: data.categoryId ?? null,
+        categoryId: categoryIds[0] ?? null,
+        categoryIds,
         size: data.size,
         topNotes: cleanArr(data.topNotes),
         heartNotes: cleanArr(data.heartNotes),
@@ -252,7 +294,8 @@ export async function updateProduct(productId: string, input: ProductInput): Pro
         image: imgs[0],
         images: imgs,
         categoryId: updated.categoryId,
-        categoryName: updated.category?.name ?? null,
+        categoryIds: updated.categoryIds,
+        categoryName: categoryById.get(categoryIds[0] ?? "")?.name ?? updated.category?.name ?? null,
         size: updated.size,
         topNotes: updated.topNotes,
         heartNotes: updated.heartNotes,
@@ -401,7 +444,12 @@ export async function bulkUpdateProducts(
           case "set-featured":
             return { ...product, featured: nextOperation.featured };
           case "set-category":
-            return { ...product, categoryId: nextOperation.categoryId, categoryName };
+            return {
+              ...product,
+              categoryId: nextOperation.categoryId,
+              categoryIds: nextOperation.categoryId ? [nextOperation.categoryId] : [],
+              categoryName,
+            };
         }
       }));
     }
@@ -474,7 +522,10 @@ export async function bulkUpdateProducts(
         }
         const result = await db.product.updateMany({
           where: { id: { in: ids } },
-          data: { categoryId: nextOperation.categoryId },
+          data: {
+            categoryId: nextOperation.categoryId,
+            categoryIds: nextOperation.categoryId ? [nextOperation.categoryId] : [],
+          },
         });
         updated = result.count;
         break;

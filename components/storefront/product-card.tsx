@@ -33,7 +33,7 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
       initial={false}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25 }}
-      className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#8b1e24]/60 hover:shadow-[0_0_20px_rgba(139,30,36,0.28)]"
+      className="group relative flex h-full min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#8b1e24]/60 hover:shadow-[0_0_20px_rgba(139,30,36,0.28)] sm:min-h-[430px]"
     >
       {/* Product Image Container: Pure White Background, No Colored Tones */}
       <Link

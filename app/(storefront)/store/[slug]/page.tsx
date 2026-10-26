@@ -13,6 +13,7 @@ import { getProductBySlug } from "@/lib/db/products";
 import { getReviews } from "@/lib/db/reviews";
 import { formatMoney } from "@/lib/format";
 import { absoluteUrl, plainText } from "@/lib/seo";
+import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
@@ -173,7 +174,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="space-y-3 pt-1">
               <AddToCart product={product} />
               <a
-                href={`https://wa.me/212705221916?text=${encodeURIComponent(
+                href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                   `Bonjour ODORA, je souhaite connaître le prix et la disponibilité du parfum ${product.name} (${product.size}).`
                 )}`}
                 target="_blank"

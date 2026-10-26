@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ban, CheckCircle2, Truck, AlertTriangle, Scale } from "lucide-react";
+import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Conditions Générales de Vente & Politique Anti-Revendeurs | ODORA Parfums",
@@ -140,12 +141,12 @@ export default function TermsPage() {
               <p>
                 WhatsApp Concierge :{" "}
                 <a
-                  href="https://wa.me/212705221916"
+                  href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-emerald-700 underline"
                 >
-                  +212 705 221 916 (07 05 22 19 16)
+                  {ODORA_PHONE_DISPLAY} ({ODORA_PHONE_NATIONAL})
                 </a>
               </p>
               <p>Siège : Casablanca, Maroc</p>
