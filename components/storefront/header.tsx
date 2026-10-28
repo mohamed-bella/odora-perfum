@@ -2,11 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Menu, X, ShieldCheck, Mail, MessageSquare, Phone } from "lucide-react";
+import { Sparkles, Menu, X, ShieldCheck, Mail, MessageCircle, MessageSquare, Phone, PhoneCall, ShoppingBag } from "lucide-react";
 
 import { CartIndicator } from "@/components/storefront/cart-indicator";
 import { RequestPerfumeModal } from "@/components/storefront/request-perfume-modal";
 import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
+
+function GoldLogo() {
+  return (
+    <span className="relative block h-[72px] w-[180px] overflow-hidden" aria-hidden="true">
+      {/* The supplied artwork is square, so this crops its red surround while retaining the complete gold mark. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/odora-logo-gold-red.png"
+        alt=""
+        className="absolute left-1/2 top-[-40px] h-[180px] w-[180px] max-w-none -translate-x-1/2"
+      />
+    </span>
+  );
+}
 
 export function Header() {
   const [requestModalOpen, setRequestModalOpen] = useState(false);
@@ -46,25 +60,44 @@ export function Header() {
           </div>
         </div>
 
-        {/* Main Navbar */}
-        <div className="page-shell flex min-h-[68px] items-center justify-between gap-2 py-2 sm:gap-4">
-          {/* Brand Logo */}
-          <div className="flex items-center gap-8 min-w-0">
-            <Link
-              href="/"
-              className="flex shrink-0 items-center rounded-lg bg-white p-1 shadow-sm ring-1 ring-white/30 transition-transform hover:scale-[1.02]"
-              aria-label="Accueil ODORA"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://res.cloudinary.com/dxg2nsnkj/image/upload/v1789860230/odora-logo_rkadjy.png"
-                alt="ODORA PARFUM"
-                className="h-9 w-auto object-contain sm:h-11"
-              />
-            </Link>
+        {/* Mobile navbar: WhatsApp, centered supplied logo, then menu. */}
+        <div className="page-shell grid min-h-[80px] grid-cols-[1fr_auto_1fr] items-center lg:hidden">
+          <a
+            href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grid size-11 place-items-center justify-self-start rounded-full border border-[#e4bd62]/65 text-[#f4d47b] shadow-[0_0_14px_rgba(228,189,98,0.16)] transition-all hover:scale-105 hover:bg-[#e4bd62]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
+            aria-label="Nous écrire sur WhatsApp"
+          >
+            <span className="relative grid size-5 place-items-center" aria-hidden="true">
+              <MessageCircle className="size-5" strokeWidth={2.1} />
+              <PhoneCall className="absolute size-2.5 fill-[#7f1d1d] stroke-[#f4d47b]" strokeWidth={2.7} />
+            </span>
+          </a>
 
-            {/* Desktop Simple Navigation */}
-            <nav className="hidden items-center gap-6 text-[11px] font-bold uppercase tracking-[0.14em] lg:flex xl:gap-7" aria-label="Navigation principale">
+          <Link
+            href="/"
+            className="rounded-md transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
+            aria-label="Accueil ODORA PARFUM"
+          >
+            <GoldLogo />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="grid size-11 place-items-center justify-self-end rounded-full border border-[#e4bd62]/65 text-[#f4d47b] shadow-[0_0_14px_rgba(228,189,98,0.16)] transition-all hover:scale-105 hover:bg-[#e4bd62]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
+            aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+
+        {/* Desktop navbar keeps the full navigation while using the same supplied ODORA artwork. */}
+        <div className="page-shell hidden min-h-[82px] grid-cols-[1fr_auto_1fr] items-center gap-5 lg:grid">
+          <nav className="flex items-center gap-5 text-[11px] font-bold uppercase tracking-[0.14em] xl:gap-7" aria-label="Navigation principale">
               <Link href="/store" className="text-white/90 hover:text-white transition-colors">
                 Tous les parfums
               </Link>
@@ -81,11 +114,17 @@ export function Header() {
               <Link href="/contact" className="text-white/90 hover:text-white transition-colors">
                 Contact
               </Link>
-            </nav>
-          </div>
+          </nav>
 
-          {/* Right Section: CTA Button + Cart + Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <Link
+            href="/"
+            className="rounded-md transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
+            aria-label="Accueil ODORA PARFUM"
+          >
+            <GoldLogo />
+          </Link>
+
+          <div className="flex items-center justify-end gap-3">
             {/* Prominent CTA Button: "Demander un parfum" */}
             <button
               type="button"
@@ -99,18 +138,6 @@ export function Header() {
 
             {/* Shopping Cart Indicator */}
             <CartIndicator />
-
-            {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="grid size-10 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
-              aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
-            >
-              {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-            </button>
           </div>
         </div>
 
@@ -153,6 +180,14 @@ export function Header() {
                 className="min-h-11 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               >
                 Nous contacter
+              </Link>
+              <Link
+                href="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-3 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <ShoppingBag className="size-4 text-[#f4d47b]" />
+                Panier
               </Link>
             </nav>
 
