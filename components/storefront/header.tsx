@@ -10,13 +10,12 @@ import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from
 
 function GoldLogo() {
   return (
-    <span className="relative block h-[72px] w-[180px] overflow-hidden" aria-hidden="true">
-      {/* The supplied artwork is square, so this crops its red surround while retaining the complete gold mark. */}
+    <span className="grid h-[80px] w-[190px] place-items-center" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/odora-logo-gold-red.png"
+        src="/images/odora-logo-transparent.png"
         alt=""
-        className="absolute left-1/2 top-[-40px] h-[180px] w-[180px] max-w-none -translate-x-1/2"
+        className="block h-auto w-[174px] max-w-none object-contain"
       />
     </span>
   );

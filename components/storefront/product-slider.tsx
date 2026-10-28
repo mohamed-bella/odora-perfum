@@ -119,7 +119,7 @@ export function ProductSlider({
           {products.map((product) => (
             <div
               key={product.id}
-              className="h-full w-[240px] min-w-[240px] shrink-0 snap-start sm:w-[270px] sm:min-w-[270px] md:w-[290px] md:min-w-[290px] lg:w-[310px] lg:min-w-[310px]"
+              className="flex self-stretch w-[240px] min-w-[240px] shrink-0 snap-start sm:w-[270px] sm:min-w-[270px] md:w-[290px] md:min-w-[290px] lg:w-[310px] lg:min-w-[310px]"
             >
               <ProductCard product={product} />
             </div>

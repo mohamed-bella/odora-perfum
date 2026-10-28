@@ -33,7 +33,7 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
       initial={false}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25 }}
-      className="group relative flex h-full min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#8b1e24]/60 hover:shadow-[0_0_20px_rgba(139,30,36,0.28)] sm:min-h-[430px]"
+      className="group relative flex h-full min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#8b1e24]/60 hover:shadow-[0_0_20px_rgba(139,30,36,0.28)] sm:min-h-[430px]"
     >
       {/* Product Image Container: Pure White Background, No Colored Tones */}
       <Link
@@ -86,10 +86,10 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
       </Link>
 
       {/* Info Section: Title & Price */}
-      <div className="pt-4 text-center">
+      <div className="min-h-[7.5rem] pt-4 text-center">
         <Link
           href={`/store/${product.slug}`}
-          className="block font-sans text-base font-bold text-black transition-colors hover:text-[#d71920] line-clamp-1"
+          className="block min-h-[4.125rem] font-sans text-base font-bold leading-snug text-black transition-colors hover:text-[#d71920] line-clamp-3"
           title={product.name}
         >
           {product.name}
