@@ -28,9 +28,9 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
   }
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-3">
+    <div className="mx-auto w-full max-w-none space-y-4">
       {/* Main Feature Image Container — Smaller, compact height */}
-      <div className="group relative h-[300px] sm:h-[360px] w-full overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xs">
+      <div className="group relative h-[360px] w-full overflow-hidden rounded-[1.75rem] border border-[#e4d8bf] bg-[#fffdf8] shadow-[0_12px_30px_rgba(61,35,10,0.08)] sm:h-[500px]">
         <Image
           key={currentImage}
           src={currentImage}
@@ -39,7 +39,7 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
           priority={activeIndex === 0}
           unoptimized={!currentImage.startsWith("/") && !currentImage.includes("res.cloudinary.com")}
           sizes="(max-width: 640px) 100vw, 420px"
-          className="object-contain p-6 drop-shadow-md transition-all duration-500 ease-out"
+          className="object-contain p-8 drop-shadow-[0_18px_18px_rgba(44,21,7,0.18)] transition-all duration-500 ease-out sm:p-12"
         />
 
         {/* Previous / Next Arrow Controls (shown when > 1 image) */}
@@ -49,7 +49,7 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
               type="button"
               onClick={prevImage}
               aria-label="Previous photo"
-              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-black shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-[#d9c08b] bg-[#fffaf0]/95 p-2 text-[#5b3510] shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -57,13 +57,13 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
               type="button"
               onClick={nextImage}
               aria-label="Next photo"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-black shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-[#d9c08b] bg-[#fffaf0]/95 p-2 text-[#5b3510] shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
             >
               <ChevronRight className="size-4" />
             </button>
 
             {/* Indicator pill */}
-            <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-bold tracking-wider text-white backdrop-blur-xs">
+            <div className="absolute bottom-4 right-4 rounded-full bg-[#29180b]/80 px-2.5 py-1 text-[9px] font-bold tracking-wider text-[#f7e6b6] backdrop-blur-xs">
               {activeIndex + 1} / {allImages.length}
             </div>
           </>
@@ -83,8 +83,8 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
                 aria-label={`View photo ${idx + 1}`}
                 className={`relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border transition-all cursor-pointer ${
                   isActive
-                    ? "border-black ring-2 ring-black/25 bg-white shadow-xs scale-105"
-                    : "border-black/10 bg-white hover:border-black/30 opacity-70 hover:opacity-100"
+                    ? "border-[#a9782d] ring-2 ring-[#d7b872]/35 bg-[#fffaf0] shadow-xs scale-105"
+                    : "border-[#e1d5bd] bg-[#fffdf8] hover:border-[#b9924a] opacity-75 hover:opacity-100"
                 }`}
               >
                 <Image

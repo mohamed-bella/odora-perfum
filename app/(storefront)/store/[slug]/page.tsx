@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MessageCircle, ShieldCheck, Truck, PackageCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MessageCircle, ShieldCheck, Truck, PackageCheck } from "lucide-react";
 
 import { AddToCart } from "@/components/storefront/add-to-cart";
 import { ProductMediaGallery } from "@/components/storefront/product-media-gallery";
@@ -73,27 +73,27 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   // Reusable Description, Notes, and USPs block
   const ProductDetailsAndUsps = () => (
-    <div className="space-y-8">
+    <div className="space-y-8 text-[#29180b]">
       {/* Description */}
-      <div className="border-t border-white/20 pt-8">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
+      <div className="border-t border-[#ddcda9] pt-8">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9b6d2c]">
           Description & Détails
         </p>
         <div
-          className="mt-4 prose prose-sm text-white/75 leading-relaxed"
+          className="prose prose-sm mt-4 max-w-none leading-relaxed text-[#5f4a32]"
           dangerouslySetInnerHTML={{ __html: product.description }}
         />
       </div>
 
       {/* Fragrance Composition / Notes (rendered if available) */}
       {noteGroups.some(([, notes]) => notes && notes.length > 0) && (
-        <div className="grid grid-cols-3 border-y border-white/20 py-6">
+        <div className="grid grid-cols-1 gap-5 border-y border-[#ddcda9] py-6 sm:grid-cols-3 sm:gap-0">
           {noteGroups.map(([label, notes]) => (
-            <div key={label} className="pr-4">
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#8d7448]">
+            <div key={label} className="pr-4 sm:border-r sm:border-[#eadfc6] sm:last:border-r-0">
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#9b6d2c]">
                 {label}
               </p>
-              <p className="mt-2 text-xs leading-5 text-white/65">
+              <p className="mt-2 text-xs leading-5 text-[#5f4a32]">
                 {notes.join(", ")}
               </p>
             </div>
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       )}
 
       {/* Luxury USPs Card */}
-      <div className="rounded-2xl border border-black/8 bg-white p-5 shadow-xs space-y-3.5">
+      <div className="space-y-3.5 rounded-2xl border border-[#e4d7bc] bg-white p-5 shadow-[0_12px_30px_rgba(61,35,10,0.08)]">
         <div className="flex items-start gap-3">
           <ShieldCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
@@ -135,35 +135,49 @@ export default async function ProductPage({ params }: ProductPageProps) {
   );
 
   return (
-    <section className="page-shell py-8 text-white sm:py-14">
+    <section className="page-shell py-8 text-white sm:py-12">
       <JsonLd data={[productSchema, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Parfums", item: absoluteUrl("/store") }, { "@type": "ListItem", position: 3, name: product.name, item: productUrl }] }]} />
-      <Link
-        href="/store"
-        className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65 hover:text-white"
-      >
-        <ArrowLeft className="size-4" /> Retour à la collection
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link
+          href="/store"
+          className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-white"
+        >
+          <ArrowLeft className="size-4" /> Retour à la collection
+        </Link>
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#d7b872]/35 bg-black/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-[#f0d797]">
+          <ShieldCheck className="size-3.5" /> Stock direct vérifié
+        </span>
+      </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 items-start">
+      <div className="mt-7 grid items-start gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
         {/* Left Column: Gallery + (On Desktop: Description & USPs under gallery) */}
         <div>
-          <ProductMediaGallery images={product.images} name={product.name} />
+          <div className="rounded-[2rem] border border-[#e2c98e]/45 bg-[#fffaf0] p-2 shadow-[0_22px_55px_rgba(30,8,8,0.25)] sm:p-4">
+            <ProductMediaGallery images={product.images} name={product.name} />
+          </div>
 
           {/* Desktop Only: Description and USPs under the gallery */}
-          <div className="hidden lg:block mt-12">
+          <div className="mt-8 hidden rounded-[2rem] border border-[#e2c98e]/35 bg-[#fffaf0] p-6 shadow-[0_16px_40px_rgba(30,8,8,0.16)] lg:block sm:p-8">
             <ProductDetailsAndUsps />
           </div>
         </div>
 
         {/* Right Column: Title, Price, Direct Order Form, Actions (Sticky on Desktop) */}
         <div className="py-2 lg:sticky lg:top-8 self-start">
-          <div className="w-full max-w-lg">
-            <p className="eyebrow">{product.categoryName ?? product.size}</p>
-            <h1 className="display-title mt-3 text-3xl font-extrabold text-white break-words sm:text-5xl lg:text-6xl">
+          <div className="w-full max-w-xl rounded-[2rem] border border-[#e2c98e]/45 bg-[#fffaf0] p-5 text-[#29180b] shadow-[0_22px_55px_rgba(30,8,8,0.22)] sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="eyebrow !text-[#9b6d2c]">{product.categoryName ?? product.size}</p>
+              <span className="rounded-full bg-[#f1e3c4] px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-[#79531f]">
+                {product.stock > 0 ? "Disponible" : "Sur commande"}
+              </span>
+            </div>
+            <h1 className="display-title mt-4 break-words text-3xl font-extrabold leading-[1.05] text-[#29180b] sm:text-5xl">
               {product.name}
             </h1>
-            <p className="mt-5 text-2xl font-extrabold text-white">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
-            <p className="mt-2 text-xs font-semibold text-[#8b1e24]">4,9/5 · Plus de 400 avis de notre communauté Instagram</p>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-b border-[#e4d7bc] pb-5">
+              <p className="text-2xl font-extrabold tracking-tight text-[#9b6d2c]">{product.price > 0 ? formatMoney(product.price) : "Prix sur demande"}</p>
+              <p className="text-right text-[10px] font-semibold leading-4 text-[#795f3b]">★ 4,9/5<br />400+ avis clients</p>
+            </div>
 
             {/* 1. Form Under the Price */}
             <div className="mt-3">
@@ -179,15 +193,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="whatsapp-cta flex h-14 w-full items-center justify-center gap-2 rounded-full border text-sm font-extrabold uppercase tracking-[0.08em] transition-all"
+                className="whatsapp-cta flex min-h-[68px] w-full items-center gap-3 rounded-2xl border px-4 text-left transition-all sm:px-5"
               >
-                <MessageCircle className="size-5" />
-                <span>Commander directement sur WhatsApp</span>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20 shadow-inner">
+                  <MessageCircle className="size-6" />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.08em]">Commander sur WhatsApp</span>
+                  <span className="mt-1 text-[10px] font-semibold normal-case tracking-normal text-white/85">Réponse rapide · {ODORA_WHATSAPP_NUMBER.replace("212", "0")}</span>
+                </span>
+                <ArrowUpRight className="size-5 shrink-0" />
               </a>
             </div>
 
             {/* Mobile Only: Description and USPs underneath actions on mobile screens */}
-            <div className="block lg:hidden mt-10">
+            <div className="mt-10 rounded-2xl border border-[#e2d5bb] bg-white p-5 lg:hidden">
               <ProductDetailsAndUsps />
             </div>
           </div>

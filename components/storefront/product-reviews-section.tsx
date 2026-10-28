@@ -17,6 +17,16 @@ export function ProductReviewsSection({ reviews }: ProductReviewsSectionProps) {
 
   return (
     <section className="mt-14 border-t border-white/20 pt-10 sm:mt-20 sm:pt-14">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#f0d797]">Preuves sociales</p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Ils ont choisi ODORA</h2>
+        </div>
+        <span className="rounded-full border border-[#d7b872]/35 bg-black/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f0d797]">
+          ★ 4,9/5 · 400+ avis
+        </span>
+      </div>
+
       {/* Pure Grid of Review Screenshots */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4">
         {reviews.map((rev) => (
