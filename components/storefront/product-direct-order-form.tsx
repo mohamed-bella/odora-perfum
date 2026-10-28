@@ -359,7 +359,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
         <Button
           type="submit"
           disabled={isPending}
-          className="h-12 sm:h-13 w-full rounded-full bg-[#d71920] hover:bg-[#b5141a] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer gap-2"
+          className="premium-gold-button h-12 sm:h-13 w-full rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer gap-2"
         >
           {isPending ? (
             <>

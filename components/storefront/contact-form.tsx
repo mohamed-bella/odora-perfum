@@ -179,7 +179,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={isPending}
-              className="flex h-11 items-center justify-center gap-2 rounded bg-[#d71920] px-6 text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:bg-[#b5141a] transition-colors disabled:opacity-50 cursor-pointer"
+              className="premium-gold-button flex h-11 items-center justify-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
             >
               {isPending ? (
                 <>

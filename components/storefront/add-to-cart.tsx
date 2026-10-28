@@ -25,8 +25,8 @@ export function AddToCart({ product, compact = false }: { product: StoreProduct;
       }
       className={
         compact
-          ? "h-9 rounded-full bg-black text-white hover:bg-[#d71920] px-4 text-xs font-bold uppercase tracking-wider transition-colors"
-          : "h-12 w-full rounded-full bg-black text-white hover:bg-[#d71920] text-xs font-bold uppercase tracking-wider shadow-xs transition-all active:scale-[0.98]"
+          ? "premium-gold-button h-9 rounded-full px-4 text-xs font-bold uppercase tracking-wider"
+          : "premium-gold-button h-12 w-full rounded-full text-xs font-bold uppercase tracking-wider"
       }
     >
       <ShoppingBag className="size-4" aria-hidden="true" />

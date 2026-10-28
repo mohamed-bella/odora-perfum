@@ -70,22 +70,22 @@ export function MobileStickyOrderBar({
       <button
         type="button"
         onClick={handleScrollToForm}
-        className="flex h-13 w-full items-center justify-between rounded-full bg-[#d71920] px-6 text-white shadow-[0_10px_35px_rgba(215,25,32,0.45)] active:scale-[0.98] transition-all cursor-pointer"
+        className="premium-gold-button flex h-13 w-full items-center justify-between rounded-full px-6 cursor-pointer"
         aria-label="Retour au formulaire de commande"
       >
         <div className="flex items-center gap-2 text-left">
-          <PackageCheck className="size-5 shrink-0 text-white" />
+          <PackageCheck className="size-5 shrink-0 text-[#5b3510]" />
           <div className="leading-tight">
-            <p className="text-[10px] uppercase font-bold tracking-wider text-white/80">
+            <p className="text-[10px] uppercase font-bold tracking-wider text-[#5b3510]/75">
               Paiement à la livraison
             </p>
-            <p className="text-xs font-extrabold text-white">
+            <p className="text-xs font-extrabold text-[#29180b]">
               Commander · {formatMoney(price)}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-full bg-white/20 py-1.5 px-3 text-[11px] font-extrabold uppercase tracking-wider text-white">
+        <div className="flex items-center gap-1.5 rounded-full bg-[#5b3510]/12 py-1.5 px-3 text-[11px] font-extrabold uppercase tracking-wider text-[#29180b]">
           <span>Commander</span>
           <ArrowUp className="size-3.5" />
         </div>

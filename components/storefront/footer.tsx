@@ -50,7 +50,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="h-11 shrink-0 bg-[#d71920] px-5 sm:px-6 text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white hover:bg-[#b5141a] transition-colors cursor-pointer"
+                className="premium-gold-button h-11 shrink-0 rounded-full px-5 sm:px-6 text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] cursor-pointer"
               >
                 S&apos;inscrire
               </button>

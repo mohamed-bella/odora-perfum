@@ -116,7 +116,7 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
       <div className="pt-4">
         <Link
           href={`/store/${product.slug}`}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#8b1e24] py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all hover:bg-[#74161c] active:scale-[0.98]"
+          className="premium-gold-button flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider"
         >
           <span>Voir les détails</span>
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

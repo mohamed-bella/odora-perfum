@@ -10,12 +10,12 @@ import { ODORA_PHONE_DISPLAY, ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from
 
 function GoldLogo() {
   return (
-    <span className="grid h-[80px] w-[190px] place-items-center" aria-hidden="true">
+    <span className="flex h-[92px] w-[190px] items-center justify-center pb-3" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/odora-logo-transparent.png"
         alt=""
-        className="block h-auto w-[174px] max-w-none object-contain"
+        className="block h-auto w-[160px] max-w-none object-contain"
       />
     </span>
   );
@@ -95,8 +95,16 @@ export function Header() {
         </div>
 
         {/* Desktop navbar keeps the full navigation while using the same supplied ODORA artwork. */}
-        <div className="page-shell hidden min-h-[82px] grid-cols-[1fr_auto_1fr] items-center gap-5 lg:grid">
-          <nav className="flex items-center gap-5 text-[11px] font-bold uppercase tracking-[0.14em] xl:gap-7" aria-label="Navigation principale">
+        <div className="page-shell hidden min-h-[92px] grid-cols-[auto_1fr_auto] items-center gap-5 lg:grid">
+          <Link
+            href="/"
+            className="order-first rounded-md transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
+            aria-label="Accueil ODORA PARFUM"
+          >
+            <GoldLogo />
+          </Link>
+
+          <nav className="flex items-center justify-self-center gap-5 text-[11px] font-bold uppercase tracking-[0.14em] xl:gap-7" aria-label="Navigation principale">
               <Link href="/store" className="text-white/90 hover:text-white transition-colors">
                 Tous les parfums
               </Link>
@@ -115,22 +123,14 @@ export function Header() {
               </Link>
           </nav>
 
-          <Link
-            href="/"
-            className="rounded-md transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d47b]"
-            aria-label="Accueil ODORA PARFUM"
-          >
-            <GoldLogo />
-          </Link>
-
           <div className="flex items-center justify-end gap-3">
             {/* Prominent CTA Button: "Demander un parfum" */}
             <button
               type="button"
               onClick={() => setRequestModalOpen(true)}
-              className="group flex min-h-10 items-center gap-1.5 rounded-full border border-white/70 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[#7f1d1d] shadow-sm transition-all hover:border-[#fbe7e9] hover:bg-[#fbe7e9] hover:text-[#5b1118] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-wider"
+              className="premium-gold-button group flex min-h-10 items-center gap-1.5 rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-[0.08em] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-wider"
             >
-              <Sparkles className="size-3.5 shrink-0 text-[#8b1e24] transition-colors group-hover:text-[#5b1118]" />
+              <Sparkles className="size-3.5 shrink-0 text-[#5b3510]" />
               <span className="hidden sm:inline">Demander un parfum</span>
               <span className="sm:hidden">Demande</span>
             </button>
@@ -197,7 +197,7 @@ export function Header() {
                   setMobileMenuOpen(false);
                   setRequestModalOpen(true);
                 }}
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-xs font-bold uppercase tracking-wider text-[#7f1d1d] shadow-sm transition-colors hover:bg-[#fbe7e9]"
+                className="premium-gold-button flex min-h-11 w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold uppercase tracking-wider"
               >
                 <Sparkles className="size-4" />
                 Demander un parfum

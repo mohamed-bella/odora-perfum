@@ -67,7 +67,7 @@ export function ProductCatalogGrid({ products, initialSearch = "" }: { products:
           <button
             type="button"
             onClick={() => setVisibleCount((count) => Math.min(count + NEXT_BATCH, search.results.length))}
-            className="rounded-full border border-[#8b1e24]/30 bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#8b1e24] transition-colors hover:bg-[#8b1e24] hover:text-white"
+            className="premium-gold-button rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider"
           >
             Voir plus de parfums
           </button>

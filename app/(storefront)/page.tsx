@@ -215,7 +215,7 @@ function ShopButton({ label }: { label: string }) {
   return (
     <Link
       href="/store"
-      className="mt-7 inline-flex border border-white/70 px-6 py-3 text-[9px] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#74161c]"
+      className="premium-gold-button mt-7 inline-flex items-center rounded-full px-6 py-3 text-[9px] font-bold uppercase tracking-[0.2em]"
     >
       {label}
     </Link>
