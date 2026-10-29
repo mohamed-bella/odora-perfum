@@ -8,7 +8,6 @@ import { ProductCard, type ProductCardData } from "@/components/storefront/produ
 
 interface ProductSliderProps {
   title: string;
-  eyebrow?: string;
   products: ProductCardData[];
   viewAllHref: string;
   viewAllLabel?: string;
@@ -17,7 +16,6 @@ interface ProductSliderProps {
 
 export function ProductSlider({
   title,
-  eyebrow,
   products,
   viewAllHref,
   viewAllLabel,
@@ -73,12 +71,7 @@ export function ProductSlider({
         {/* Section Header */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            {eyebrow && (
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d71920]">
-                {eyebrow}
-              </p>
-            )}
-            <div className="mt-1 flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <h2 className="text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl lg:text-4xl">
                 {title}
               </h2>

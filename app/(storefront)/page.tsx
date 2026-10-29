@@ -103,17 +103,7 @@ export default async function HomePage() {
 
       <HomePerfumeSearch products={productCards} />
 
-      {/* 1. First Section: Slider containing ALL perfumes + View All button */}
-      <ProductSlider
-        title="Parfum Completes"
-        eyebrow="Collection Complète de Parfums"
-        products={productCards}
-        viewAllHref="/store"
-        viewAllLabel="Voir tous les parfums"
-        sectionTone="white"
-      />
-
-      {/* 2. Category Sections: A slider for EACH category + View All button for that category */}
+      {/* Category Sections: A slider for EACH category + View All button for that category */}
       {categories.map((category, index) => {
         const categoryProducts = products.filter(
           (p) =>
@@ -129,7 +119,6 @@ export default async function HomePage() {
           <ProductSlider
             key={category.id}
             title={category.name}
-            eyebrow="Sélection par catégorie"
             products={categoryProducts.map((product) => ({
               id: product.id,
               slug: product.slug,
@@ -152,7 +141,6 @@ export default async function HomePage() {
       <section className="page-shell py-8 sm:py-12">
         <div className="relative min-h-[380px] sm:min-h-[400px] overflow-hidden bg-[radial-gradient(circle_at_65%_40%,#fff8e9_0%,#ead9bb_50%,#d1b88c_100%)] px-6 py-10 sm:px-14 sm:py-12">
           <div className="relative z-20 max-w-md py-4 sm:py-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9a6b25]">Édition Prestige</p>
             <h2 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-[-0.035em]">Collection<br />Orientale & Arabe</h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-black/55">Oud somptueux, ambre chaleureux et épices précieuses dans des compositions contemporaines raffinées.</p>
             <ShopButton label="Explorer la collection" />
@@ -164,7 +152,7 @@ export default async function HomePage() {
 
       {/* Curated Gift sets */}
       <section id="gifts" className="page-shell grid gap-8 py-12 sm:py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-        <div className="max-w-sm"><p className="eyebrow">Sélection exclusive</p><h2 className="mt-3 text-3xl sm:text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-white/65">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
+        <div className="max-w-sm"><h2 className="text-3xl sm:text-4xl font-extrabold uppercase leading-none">Coffrets<br />& Idées Cadeaux</h2><p className="mt-5 text-sm leading-7 text-white/65">Associez des sillages signatures pour vos célébrations, des cadeaux d'exception ou votre garde-robe olfactive personnelle.</p><ShopButton label="Découvrir les coffrets" /></div>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {products.slice(0, 3).map((product) => (
             <Link
@@ -195,6 +183,15 @@ export default async function HomePage() {
           <Service icon={CreditCard} title="Paiement à la Livraison" />
         </div>
       </section>
+
+      {/* Full collection is intentionally the last storefront section. */}
+      <ProductSlider
+        title="Parfum Completes"
+        products={productCards}
+        viewAllHref="/store"
+        viewAllLabel="Voir tous les parfums"
+        sectionTone="white"
+      />
     </>
   );
 }

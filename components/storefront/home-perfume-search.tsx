@@ -15,8 +15,7 @@ export function HomePerfumeSearch({ products }: { products: ProductCardData[] })
   return (
     <section className="page-shell py-8 sm:py-10" aria-label="Recherche de parfum">
       <div className="mx-auto max-w-3xl rounded-3xl border border-white/15 bg-black/10 p-4 shadow-[0_18px_45px_rgba(28,0,4,0.2)] sm:p-6">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.22em] text-[#f3b6b9]">Trouver votre signature</p>
-        <h2 className="mt-2 text-center text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">Cherchez votre parfum</h2>
+        <h2 className="text-center text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl">Cherchez votre parfum</h2>
         <div className="mt-5">
           <PerfumeSearchField
             id="home-perfume-search"
