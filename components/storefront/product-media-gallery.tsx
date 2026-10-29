@@ -29,8 +29,8 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
 
   return (
     <div className="mx-auto w-full max-w-none space-y-4">
-      {/* Main Feature Image Container — Smaller, compact height */}
-      <div className="group relative h-[360px] w-full overflow-hidden rounded-[1.75rem] border border-[#e4d8bf] bg-[#fffdf8] shadow-[0_12px_30px_rgba(61,35,10,0.08)] sm:h-[500px]">
+      {/* One quiet image surface keeps the gallery focused on the product. */}
+      <div className="group relative h-[360px] w-full overflow-hidden rounded-2xl bg-[#fffaf0] sm:h-[500px]">
         <Image
           key={currentImage}
           src={currentImage}
@@ -49,7 +49,7 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
               type="button"
               onClick={prevImage}
               aria-label="Previous photo"
-              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-[#d9c08b] bg-[#fffaf0]/95 p-2 text-[#5b3510] shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#5b3510] shadow-sm opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -57,7 +57,7 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
               type="button"
               onClick={nextImage}
               aria-label="Next photo"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-[#d9c08b] bg-[#fffaf0]/95 p-2 text-[#5b3510] shadow-md backdrop-blur-xs opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#5b3510] shadow-sm opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 cursor-pointer"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -81,7 +81,7 @@ export function ProductMediaGallery({ images, name }: ProductMediaGalleryProps) 
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View photo ${idx + 1}`}
-                className={`relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border transition-all cursor-pointer ${
+              className={`relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border transition-all cursor-pointer ${
                   isActive
                     ? "border-[#a9782d] ring-2 ring-[#d7b872]/35 bg-[#fffaf0] shadow-xs scale-105"
                     : "border-[#e1d5bd] bg-[#fffdf8] hover:border-[#b9924a] opacity-75 hover:opacity-100"

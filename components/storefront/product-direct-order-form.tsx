@@ -7,10 +7,8 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
-  Truck,
   ShieldCheck,
   MessageCircle,
-  PackageCheck,
   Phone,
   UserRound,
   MapPin,
@@ -48,8 +46,8 @@ function IconField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-12 w-full overflow-hidden rounded-md border border-black/20 bg-white transition-colors focus-within:border-[#8b1e24] focus-within:ring-2 focus-within:ring-[#8b1e24]/10">
-      <span aria-hidden="true" className="flex w-12 shrink-0 items-center justify-center border-r border-black/15 bg-black/[0.06] text-black/80">
+    <div className="flex min-h-12 w-full overflow-hidden rounded-lg border border-white/20 bg-white/[0.06] transition-colors focus-within:border-[#f0d797]/70 focus-within:bg-white/[0.1]">
+      <span aria-hidden="true" className="flex w-11 shrink-0 items-center justify-center text-white/55">
         <Icon className="size-[18px]" />
       </span>
       {children}
@@ -83,7 +81,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
 
   if (product.price <= 0) {
     return (
-      <div className="rounded-xl border border-black/10 bg-white p-4 text-sm text-black/60">
+      <div className="border-t border-white/15 pt-6 text-sm leading-6 text-white/65">
         Prix et disponibilité à confirmer auprès de notre équipe.
       </div>
     );
@@ -150,89 +148,83 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
     )}`;
 
     return (
-      <div className="my-6 rounded-2xl border border-emerald-200 bg-[#fafcf9] p-6 shadow-md text-center space-y-4 animate-in fade-in zoom-in-95 duration-300">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+      <section className="border-t border-white/15 pt-7 text-white animate-in fade-in duration-300">
+        <div className="flex size-12 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
           <CheckCircle2 className="size-7" />
         </div>
 
-        <div>
-          <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800 border border-emerald-200 uppercase tracking-wider">
-            Commande Confirmée · Paiement à la livraison
-          </span>
-          <h3 className="text-xl font-extrabold text-black mt-2">
+        <div className="mt-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Commande confirmée</p>
+          <h3 className="mt-2 text-xl font-extrabold">
             Merci, {placedOrder.customerName} !
           </h3>
-          <p className="text-xs text-black/60 mt-1">
-            Votre commande <strong className="text-black font-mono">#{placedOrder.orderNumber}</strong> a été enregistrée avec succès.
+          <p className="mt-2 text-xs text-white/60">
+            Votre commande <strong className="font-mono text-white">#{placedOrder.orderNumber}</strong> a été enregistrée.
           </p>
         </div>
 
         {/* Client & Order details summary */}
-        <div className="rounded-xl bg-white p-4 text-left border border-black/8 space-y-2 text-xs">
-          <div className="flex justify-between border-b border-black/5 pb-1.5">
-            <span className="text-black/60">Article :</span>
-            <span className="font-bold text-black">{quantity}x {product.name}</span>
+        <dl className="mt-6 divide-y divide-white/15 border-y border-white/15 text-left text-xs">
+          <div className="flex justify-between gap-5 py-3">
+            <dt className="text-white/55">Article</dt>
+            <dd className="text-right font-bold">{quantity}x {product.name}</dd>
           </div>
-          <div className="flex justify-between border-b border-black/5 pb-1.5">
-            <span className="text-black/60">Destination :</span>
-            <span className="font-bold text-black">{placedOrder.city}, {placedOrder.address}</span>
+          <div className="flex justify-between gap-5 py-3">
+            <dt className="text-white/55">Destination</dt>
+            <dd className="text-right font-bold">{placedOrder.city}, {placedOrder.address}</dd>
           </div>
-          <div className="flex justify-between border-b border-black/5 pb-1.5">
-            <span className="text-black/60">WhatsApp client :</span>
-            <span className="font-bold text-black">{placedOrder.phone}</span>
+          <div className="flex justify-between gap-5 py-3">
+            <dt className="text-white/55">WhatsApp client</dt>
+            <dd className="text-right font-bold">{placedOrder.phone}</dd>
           </div>
-          <div className="flex justify-between pt-1 font-bold text-sm">
-            <span className="text-black/80">Total à régler à la livraison :</span>
-            <span className="text-[#d71920] font-extrabold">{formatMoney(placedOrder.total)}</span>
+          <div className="flex justify-between gap-5 py-3 text-sm font-bold">
+            <dt className="text-white/75">Total à la livraison</dt>
+            <dd className="text-[#f0d797]">{formatMoney(placedOrder.total)}</dd>
           </div>
-        </div>
+        </dl>
 
-        <div className="space-y-2 pt-1">
+        <div className="pt-5">
           <a
             href={ownerWhatsAppLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider transition-colors hover:bg-[#1EBE5D]"
           >
             <MessageCircle className="size-4" />
             <span>Suivre ma commande sur WhatsApp</span>
           </a>
         </div>
 
-        <p className="text-[11px] text-black/45 leading-relaxed">
+        <p className="mt-4 text-[11px] leading-relaxed text-white/45">
           Une alerte a été transmise en temps réel au responsable ODORA sur WhatsApp. Notre livreur vous contactera par téléphone avant l'arrivée du colis.
         </p>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div
+    <section
       id="direct-order-form"
-      className="my-6 rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-[0_18px_45px_rgba(0,0,0,0.12)] space-y-4 scroll-mt-20"
+      className="scroll-mt-20"
     >
-      {/* Header Banner */}
-      <div className="flex items-center justify-between border-b border-black/8 pb-3">
-        <div className="flex items-center gap-2">
-          <PackageCheck className="size-4 text-[#d71920]" />
-          <span className="text-xs font-extrabold uppercase tracking-wider text-black">
-            Commande Express · Paiement à la livraison
-          </span>
+      <div className="border-t border-white/15 pt-7">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f0d797]">Commander maintenant</p>
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">Livraison à domicile</h2>
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">Paiement à la livraison</span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-          <Truck className="size-3 text-emerald-600" />
-          Livraison Gratuite
-        </span>
       </div>
 
       {errorMsg && (
-        <div className="flex items-center gap-2 rounded-lg bg-red-50 p-2.5 text-[11px] text-red-700">
+        <div className="mt-5 flex items-center gap-2 border border-red-300/25 bg-red-950/30 p-3 text-[11px] text-red-100">
           <AlertCircle className="size-3.5 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-3">
         <div>
           <label htmlFor="order-customer-name" className="sr-only">Nom complet *</label>
           <IconField icon={UserRound}>
@@ -244,7 +236,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Nom complet *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
             />
           </IconField>
         </div>
@@ -260,10 +252,10 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={whatsappNumber}
               onChange={(e) => setWhatsappNumber(e.target.value)}
               placeholder="Numéro WhatsApp *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
             />
           </IconField>
-          <p className="mt-1.5 ml-1 text-[11px] text-black/50">
+          <p className="mt-1.5 ml-1 text-[11px] text-white/50">
             Ce numéro servira à confirmer la commande et organiser la livraison.
           </p>
         </div>
@@ -275,7 +267,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               id="order-city"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-12 min-w-0 flex-1 cursor-pointer border-0 bg-transparent px-4 text-sm text-black outline-none"
+              className="h-12 min-w-0 flex-1 cursor-pointer border-0 bg-transparent px-3 text-sm text-white outline-none"
             >
               {MOROCCO_CITIES.map((c) => (
                 <option key={c} value={c}>
@@ -298,7 +290,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
                 value={customCity}
                 onChange={(e) => setCustomCity(e.target.value)}
                 placeholder="Précisez votre ville *"
-                className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+                className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
               />
             </IconField>
           </div>
@@ -315,30 +307,30 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Quartier, rue et numéro *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
             />
           </IconField>
         </div>
 
         {/* Quantity */}
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-black/60 mb-1 ml-1">
+          <label className="mb-1 ml-1 block text-[11px] font-bold uppercase tracking-wider text-white/60">
             Quantité
           </label>
-          <div className="flex h-11 w-full items-center justify-between rounded-xl border border-black/20 bg-white px-4">
+          <div className="flex h-11 w-full items-center justify-between rounded-lg border border-white/20 bg-white/[0.06] px-4">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="text-black/60 hover:text-black cursor-pointer p-1 transition-colors"
+              className="cursor-pointer p-1 text-white/60 transition-colors hover:text-white"
               aria-label="Diminuer"
             >
               <Minus className="size-4" />
             </button>
-            <span className="text-sm font-bold text-black">{quantity} flacon{quantity > 1 ? "s" : ""}</span>
+            <span className="text-sm font-bold text-white">{quantity} flacon{quantity > 1 ? "s" : ""}</span>
             <button
               type="button"
               onClick={() => setQuantity((q) => q + 1)}
-              className="text-black/60 hover:text-black cursor-pointer p-1 transition-colors"
+              className="cursor-pointer p-1 text-white/60 transition-colors hover:text-white"
               aria-label="Augmenter"
             >
               <Plus className="size-4" />
@@ -347,12 +339,12 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
         </div>
 
         {/* Total info */}
-        <div className="flex items-center justify-between rounded-xl bg-[#faf8f5] px-4 py-2.5 text-xs">
+        <div className="flex items-center justify-between border-y border-white/15 py-3 text-xs">
           <div>
-            <span className="text-black/50 block text-[10px] uppercase font-bold tracking-wider">Total à la livraison</span>
-            <span className="text-emerald-700 font-semibold text-[11px]">Livraison offerte partout au Maroc</span>
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-white/55">Total à la livraison</span>
+            <span className="text-[11px] font-semibold text-emerald-300">Livraison offerte partout au Maroc</span>
           </div>
-          <span className="font-extrabold text-base text-[#d71920]">{formatMoney(total)}</span>
+          <span className="text-base font-extrabold text-[#f0d797]">{formatMoney(total)}</span>
         </div>
 
         {/* Submit Button */}
@@ -373,11 +365,11 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
           )}
         </Button>
 
-        <div className="flex items-center justify-center gap-2 text-[10px] text-black/45 pt-1">
-          <ShieldCheck className="size-3.5 text-emerald-600" />
+        <div className="flex items-center justify-center gap-2 pt-1 text-[10px] text-white/45">
+          <ShieldCheck className="size-3.5 text-emerald-300" />
           <span>Règlement en espèces à la livraison après inspection du flacon</span>
         </div>
       </form>
-    </div>
+    </section>
   );
 }
