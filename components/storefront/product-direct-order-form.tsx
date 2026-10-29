@@ -46,7 +46,7 @@ function IconField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-12 w-full overflow-hidden rounded-lg border border-white/20 bg-white/[0.06] transition-colors focus-within:border-[#f0d797]/70 focus-within:bg-white/[0.1]">
+    <div className="flex min-h-12 w-full overflow-hidden rounded-[0.65rem] border border-white/20 bg-white/[0.06] transition-colors focus-within:border-[#f0d797]/70 focus-within:bg-white/[0.1]">
       <span aria-hidden="true" className="flex w-11 shrink-0 items-center justify-center text-white/55">
         <Icon className="size-[18px]" />
       </span>
@@ -188,7 +188,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
             href={ownerWhatsAppLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider transition-colors hover:bg-[#1EBE5D]"
+            className="whatsapp-cta flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-center text-sm font-bold leading-5 transition-colors"
           >
             <MessageCircle className="size-4" />
             <span>Suivre ma commande sur WhatsApp</span>
@@ -205,7 +205,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
   return (
     <section
       id="direct-order-form"
-      className="scroll-mt-20"
+      className="scroll-mt-32"
     >
       <div className="border-t border-white/15 pt-7">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -236,7 +236,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Nom complet *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-base text-white outline-none placeholder:text-white/50 sm:text-sm"
             />
           </IconField>
         </div>
@@ -252,7 +252,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={whatsappNumber}
               onChange={(e) => setWhatsappNumber(e.target.value)}
               placeholder="Numéro WhatsApp *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-base text-white outline-none placeholder:text-white/50 sm:text-sm"
             />
           </IconField>
           <p className="mt-1.5 ml-1 text-[11px] text-white/50">
@@ -267,10 +267,10 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               id="order-city"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-12 min-w-0 flex-1 cursor-pointer border-0 bg-transparent px-3 text-sm text-white outline-none"
+              className="h-12 min-w-0 flex-1 cursor-pointer border-0 bg-transparent px-3 text-base text-white outline-none sm:text-sm"
             >
               {MOROCCO_CITIES.map((c) => (
-                <option key={c} value={c}>
+                <option key={c} value={c} className="bg-white text-[#29180b]">
                   {c}
                 </option>
               ))}
@@ -290,7 +290,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
                 value={customCity}
                 onChange={(e) => setCustomCity(e.target.value)}
                 placeholder="Précisez votre ville *"
-                className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
+                className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-base text-white outline-none placeholder:text-white/50 sm:text-sm"
               />
             </IconField>
           </div>
@@ -307,7 +307,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Quartier, rue et numéro *"
-              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white outline-none placeholder:text-white/50"
+              className="h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-base text-white outline-none placeholder:text-white/50 sm:text-sm"
             />
           </IconField>
         </div>
@@ -317,11 +317,11 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
           <label className="mb-1 ml-1 block text-[11px] font-bold uppercase tracking-wider text-white/60">
             Quantité
           </label>
-          <div className="flex h-11 w-full items-center justify-between rounded-lg border border-white/20 bg-white/[0.06] px-4">
+          <div className="flex h-11 w-full items-center justify-between rounded-[0.65rem] border border-white/20 bg-white/[0.06] px-4">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="cursor-pointer p-1 text-white/60 transition-colors hover:text-white"
+              className="flex size-10 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
               aria-label="Diminuer"
             >
               <Minus className="size-4" />
@@ -330,7 +330,7 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
             <button
               type="button"
               onClick={() => setQuantity((q) => q + 1)}
-              className="cursor-pointer p-1 text-white/60 transition-colors hover:text-white"
+              className="flex size-10 cursor-pointer items-center justify-center text-white/70 transition-colors hover:text-white"
               aria-label="Augmenter"
             >
               <Plus className="size-4" />
@@ -339,28 +339,29 @@ export function ProductDirectOrderForm({ product }: ProductDirectOrderFormProps)
         </div>
 
         {/* Total info */}
-        <div className="flex items-center justify-between border-y border-white/15 py-3 text-xs">
+        <div className="flex items-center justify-between gap-3 border-y border-white/15 py-3 text-xs">
           <div>
             <span className="block text-[10px] font-bold uppercase tracking-wider text-white/55">Total à la livraison</span>
             <span className="text-[11px] font-semibold text-emerald-300">Livraison offerte partout au Maroc</span>
           </div>
-          <span className="text-base font-extrabold text-[#f0d797]">{formatMoney(total)}</span>
+          <span className="shrink-0 whitespace-nowrap text-base font-extrabold text-[#f0d797]">{formatMoney(total)}</span>
         </div>
 
         {/* Submit Button */}
         <Button
           type="submit"
+          variant="ghost"
           disabled={isPending}
-          className="premium-gold-button h-12 sm:h-13 w-full rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer gap-2"
+          className="premium-gold-button min-h-12 w-full gap-2 rounded-full border-[#f4d47b]/80 px-4 py-3 text-sm font-bold leading-5 hover:bg-[#d8bb7d] hover:text-[#29180b]"
         >
           {isPending ? (
             <>
               <Loader2 className="size-4 animate-spin" />
-              <span>Enregistrement de la commande…</span>
+              <span>Confirmation en cours…</span>
             </>
           ) : (
             <>
-              <span>Confirmer ma Commande · {formatMoney(total)}</span>
+              <span>Confirmer ma commande</span>
             </>
           )}
         </Button>

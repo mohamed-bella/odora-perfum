@@ -121,23 +121,22 @@
   }
 
   .whatsapp-cta {
-    background: #25d366;
-    border-color: #25d366;
+    background: #176b4d;
+    border-color: rgb(240 215 151 / 45%);
     color: #ffffff;
-    box-shadow: 0 10px 24px rgb(37 211 102 / 24%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), inset 0 -2px 0 rgb(0 0 0 / 12%);
     animation: whatsapp-shake 3.4s ease-in-out infinite;
   }
 
   .whatsapp-cta:hover {
-    background: #1da851;
-    border-color: #1da851;
+    background: #1d7a58;
+    border-color: rgb(240 215 151 / 70%);
     color: #ffffff;
-    box-shadow: 0 12px 28px rgb(29 168 81 / 34%);
-    transform: translateY(-1px) scale(1.01);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), inset 0 -2px 0 rgb(0 0 0 / 12%);
   }
 
   .whatsapp-cta:focus-visible {
-    outline: 3px solid rgb(37 211 102 / 35%);
+    outline: 3px solid rgb(240 215 151 / 60%);
     outline-offset: 3px;
   }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, MessageCircle, ShieldCheck, Truck, PackageCheck } from "lucide-react";
+import { ArrowLeft, MessageCircle, ShieldCheck, Truck, PackageCheck } from "lucide-react";
 
 import { AddToCart } from "@/components/storefront/add-to-cart";
 import { ProductMediaGallery } from "@/components/storefront/product-media-gallery";
@@ -13,7 +13,7 @@ import { getProductBySlug } from "@/lib/db/products";
 import { getReviews } from "@/lib/db/reviews";
 import { formatMoney } from "@/lib/format";
 import { absoluteUrl, plainText } from "@/lib/seo";
-import { ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
+import { ODORA_PHONE_NATIONAL, ODORA_WHATSAPP_NUMBER } from "@/lib/constants";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
@@ -137,7 +137,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(340px,0.78fr)] lg:gap-16">
         <div className="min-w-0">
-          <ProductMediaGallery images={product.images} name={product.name} />
+          <ProductMediaGallery key={product.id} images={product.images} name={product.name} />
         </div>
 
         <div className="min-w-0 lg:sticky lg:top-8">
@@ -155,27 +155,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           <p className="mt-6 max-w-xl text-sm leading-7 text-white/70">{shortDescription}{plainText(product.description).length > 190 ? "…" : ""}</p>
 
-          <div className="mt-8 space-y-3">
+          <div id="product-actions" className="mt-8 space-y-3">
             <a
               href={`https://wa.me/${ODORA_WHATSAPP_NUMBER}?text=${encodeURIComponent(
                 `Bonjour ODORA, je souhaite commander le parfum ${product.name} (${product.size}).`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="whatsapp-cta flex min-h-14 w-full items-center gap-3 rounded-xl border px-4 text-left transition-all sm:px-5"
+              className="whatsapp-cta flex min-h-16 w-full items-center gap-2 rounded-full border px-3 py-2 text-left transition-all min-[320px]:gap-3 min-[320px]:px-4 sm:px-5"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/20 shadow-inner">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/15 min-[320px]:size-10">
                 <MessageCircle className="size-5" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-xs font-extrabold uppercase tracking-[0.08em]">Commander sur WhatsApp</span>
-                <span className="mt-1 text-[10px] font-semibold normal-case tracking-normal text-white/85">Réponse rapide · {ODORA_WHATSAPP_NUMBER.replace("212", "0")}</span>
+                <span className="break-normal text-xs font-bold leading-5 min-[320px]:text-[13px] sm:text-sm">Commander sur WhatsApp</span>
+                <span className="mt-0.5 text-[11px] leading-4 text-white/80">{ODORA_PHONE_NATIONAL}</span>
               </span>
-              <ArrowUpRight className="size-5 shrink-0" />
             </a>
             <AddToCart
               product={product}
-              className="h-11 w-full rounded-xl border border-[#f0d797]/50 bg-transparent text-xs font-bold uppercase tracking-wider text-[#f0d797] hover:bg-[#f0d797]/10"
+              className="min-h-11 w-full rounded-full border border-[#f0d797]/50 bg-transparent px-4 text-xs font-bold uppercase tracking-wider text-[#f0d797] hover:bg-[#f0d797]/10"
             />
           </div>
 
@@ -196,7 +195,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductReviewsSection reviews={reviews} />
 
       {/* Mobile Fixed Button to Scroll Back to Form */}
-      <MobileStickyOrderBar price={product.price} targetId="direct-order-form" />
+      <MobileStickyOrderBar key={product.id} price={product.price} targetId="direct-order-form" />
     </section>
   );
 }

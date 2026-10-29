@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, PackageCheck } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { formatMoney } from "@/lib/format";
 
 interface MobileStickyOrderBarProps {
@@ -16,48 +16,35 @@ export function MobileStickyOrderBar({
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const targetElement = document.getElementById(targetId);
-    if (!targetElement) return;
-
-    // Use IntersectionObserver to detect when the order form is outside the viewport
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Show fixed button when the form is NOT currently intersecting the screen
-        // and user has scrolled down past the top of the page
-        const isBelow = window.scrollY > 300;
-        setIsVisible(!entry.isIntersecting && isBelow);
-      },
-      {
-        threshold: 0.1,
+    const updateVisibility = () => {
+      const target = document.getElementById(targetId);
+      const actions = document.getElementById("product-actions");
+      if (!target?.querySelector("form") || !actions) {
+        setIsVisible(false);
+        return;
       }
-    );
 
-    observer.observe(targetElement);
-
-    const handleScroll = () => {
-      const rect = targetElement.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight && rect.bottom > 0;
-      const scrolledEnough = window.scrollY > 250;
-      setIsVisible(!inView && scrolledEnough);
+      const formRect = target.getBoundingClientRect();
+      const formInView = formRect.top < window.innerHeight && formRect.bottom > 0;
+      const actionsAboveViewport = actions.getBoundingClientRect().bottom < 100;
+      setIsVisible(actionsAboveViewport && !formInView);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
     };
   }, [targetId]);
 
   function handleScrollToForm() {
     const el = document.getElementById(targetId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      // Optional focus on the name input
-      const firstInput = el.querySelector("input");
-      if (firstInput) {
-        setTimeout(() => firstInput.focus(), 400);
-      }
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -66,29 +53,18 @@ export function MobileStickyOrderBar({
   }
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-40 lg:hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+    <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-4 right-4 z-40 lg:hidden animate-in fade-in slide-in-from-bottom-4 duration-300 motion-reduce:animate-none">
       <button
         type="button"
         onClick={handleScrollToForm}
-        className="premium-gold-button flex h-13 w-full items-center justify-between rounded-full px-6 cursor-pointer"
-        aria-label="Retour au formulaire de commande"
+        className="premium-gold-button flex min-h-14 w-full items-center justify-between gap-3 rounded-full px-5"
+        aria-label={`Aller au formulaire de commande, prix unitaire ${formatMoney(price)}`}
       >
-        <div className="flex items-center gap-2 text-left">
-          <PackageCheck className="size-5 shrink-0 text-[#5b3510]" />
-          <div className="leading-tight">
-            <p className="text-[10px] uppercase font-bold tracking-wider text-[#5b3510]/75">
-              Paiement à la livraison
-            </p>
-            <p className="text-xs font-extrabold text-[#29180b]">
-              Commander · {formatMoney(price)}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 rounded-full bg-[#5b3510]/12 py-1.5 px-3 text-[11px] font-extrabold uppercase tracking-wider text-[#29180b]">
-          <span>Commander</span>
-          <ArrowUp className="size-3.5" />
-        </div>
+        <span className="flex min-w-0 items-center gap-2 text-left">
+          <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate text-sm font-bold">Commander</span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap text-sm font-extrabold">{formatMoney(price)}</span>
       </button>
     </div>
   );
